@@ -33,7 +33,6 @@ next-dev.*.log
 next-start.*.log
 
 # env files (can opt-in for committing if needed)
-.env*
 
 # vercel
 .vercel
@@ -41,3 +40,4 @@ next-start.*.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+config.bat
