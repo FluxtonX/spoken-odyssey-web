@@ -56,8 +56,8 @@ export default function LandingFooter() {
     {
       title: "Support",
       links: [
-        { label: "Help Centre", href: "#" },
-        { label: "Contact Us", href: "#" },
+        { label: "Help Centre", href: "/support" },
+        { label: "Contact Us", href: "/support" },
         { label: "FAQs", href: "#" },
         { label: "System Status", href: "#" },
       ],

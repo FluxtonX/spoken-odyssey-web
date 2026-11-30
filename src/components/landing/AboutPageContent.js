@@ -16,7 +16,7 @@ const people = [
 const footerColumns = [
   ["Product", [["How it works", "/how-it-works"], ["Explore", "/explore"], ["For Families", "/for-families"], ["Store", "/store"], ["Pricing", "/pricing"]]],
   ["Company", [["About Us", "/about"], ["Our Mission", "/about"], ["Blog", "#"], ["Careers", "#"]]],
-  ["Support", [["Help Centre", "#"], ["Contact Us", "#"], ["FAQs", "#"], ["System Status", "#"]]],
+  ["Support", [["Help Centre", "/support"], ["Contact Us", "/support"], ["FAQs", "#"], ["System Status", "#"]]],
 ];
 
 function Brand({ light = false }) {
