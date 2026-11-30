@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { resolveGlass3DIcon } from "@/components/ui/Glass3DIcons";
 import { useAuth } from "@/context/AuthProvider";
 import { isPublicRoute } from "@/lib/routes";
-import { Plus, Home, Archive, Clock, Image as ImageIcon, Users, Sparkles, Globe, Settings, CreditCard, User, ChevronRight, Repeat2 } from "lucide-react";
+import { Plus, Home, Archive, Clock, Image as ImageIcon, Users, Sparkles, Globe, Settings, CreditCard, User, ChevronRight, Repeat2, LifeBuoy } from "lucide-react";
 
 import { getFamilyInvitations, getFamilySharedMemories, getFamilyBadgeCount, markFamilySeen, normalizeMediaUrl } from "@/services/backend";
 
@@ -90,12 +90,13 @@ export default function NavBar() {
 
   const accountItems = [
     { name: "Subscription", href: "/subscription", icon: CreditCard },
+    { name: "Support", href: "/support", icon: LifeBuoy },
     { name: "Settings", href: "/settings", icon: Settings },
     { name: "My Profile", href: "/profile", icon: User },
   ];
 
   // For the mobile bottom nav, we just take the first 4 main items
-  const mobileNavItems = menuItems.slice(0, 4);
+  const mobileNavItems = [...menuItems.slice(0, 4), { name: "Support", href: "/support", icon: LifeBuoy }];
 
   if (isPublicRoute(pathname) || !isAuthenticated) {
     return null;

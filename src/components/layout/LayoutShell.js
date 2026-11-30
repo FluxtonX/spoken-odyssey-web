@@ -20,29 +20,30 @@ export default function LayoutShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const { isAuthenticated, loading } = useAuth();
+  const guestAccessibleSupportRoute = pathname === "/support" || pathname?.startsWith("/support/");
 
   useEffect(() => {
     if (loading) {
       return;
     }
 
-    if (!isAuthenticated && !isPublicRoute(pathname)) {
+    if (!isAuthenticated && !isPublicRoute(pathname) && !guestAccessibleSupportRoute) {
       router.replace("/auth");
     }
-  }, [isAuthenticated, loading, pathname, router]);
+  }, [isAuthenticated, loading, pathname, router, guestAccessibleSupportRoute]);
 
   if (loading) {
     return <LoadingScreen />;
   }
 
   const publicRoute = isPublicRoute(pathname);
-  const shouldRedirect = !isAuthenticated && !publicRoute;
+  const shouldRedirect = !isAuthenticated && !publicRoute && !guestAccessibleSupportRoute;
 
   if (shouldRedirect) {
     return <LoadingScreen />;
   }
 
-  if (!isAuthenticated || publicRoute) {
+  if (!isAuthenticated || (publicRoute && !guestAccessibleSupportRoute)) {
     return <div className="w-full min-h-screen bg-[var(--background)]">{children}</div>;
   }
 
