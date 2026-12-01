@@ -65,10 +65,13 @@
 .footerColumns a { color: white; font-size: clamp(10px,1.05vw,16px); line-height: 1.5; }
 .newsletter { padding: 10px 0 0; }
 .newsletter p { font-size: clamp(10px,1.05vw,16px); line-height: 1.5; letter-spacing: -.02em; }
-.subscribe { display: flex; background: #ffffff1c; border-radius: 8px; margin-top: 10px; overflow: hidden; }
-.subscribe input { width: 0; flex: 1; min-width: 0; padding: 10px 15px; border: 0; outline: none; background: transparent; color: #fff; font-size: 10px; }
-.subscribe input::placeholder { color: #fff; }
+.subscribe { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; margin-top: 10px; background: transparent; overflow: visible; }
+.subscribe input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #ffffff26; border-radius: 8px; outline: none; background: #ffffff1c; color: #fff; font-size: 10px; }
+.subscribe input::placeholder { color: #d9deea; }
+.subscribe .subscriberName { grid-column: 1 / -1; }
 .subscribe button { padding: 11px 15px; font-size: 10px; }
+.subscribe button:disabled { cursor: wait; opacity: .7; }
+.newsletterStatus { margin-top: 8px !important; color: #e2e8f0; font-size: 11px !important; }
 .footerBottom { min-height: 68px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 5.1% 24px; background: #000912cf; border-top: 1px solid #ffffff26; }
 .legal { display: flex; gap: 10px; padding-top: 5px; align-items: center; font-size: clamp(8px,.86vw,13px); white-space: nowrap; }
 .legal a { border-left: 1px solid #ffffffa0; padding-left: 10px; }

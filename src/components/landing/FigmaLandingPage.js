@@ -35,7 +35,6 @@ import {
   X,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import LandingFooter from "./LandingFooter";
 import LandingNav from "./LandingNav";
 import HeroSignInCard from "./HeroSignInCard";
 import RicherLifeSection from "./RicherLifeSection";
@@ -1337,7 +1336,6 @@ export default function FigmaLandingPage() {
       {/* <IntelligenceSection /> */}
       {/* <SecuritySection /> */}
       {/* <CTASection /> */}
-      <LandingFooter />
     </main>
   );
 }

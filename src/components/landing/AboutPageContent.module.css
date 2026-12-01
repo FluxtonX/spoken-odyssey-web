@@ -65,11 +65,14 @@
 .newsletter h3 { font-size:clamp(16px,1.8vw,28px); line-height:1.1; letter-spacing:-.035em; font-weight:600; margin-bottom:.5vw; white-space:nowrap; }
 .newsletter h3 span { color:#0081ff; }
 .newsletter>p { font-size:clamp(10px,1.12vw,17px); line-height:1.6; letter-spacing:-.01em; }
-.emailField { display:flex; margin-top:1.3vw; background:#0c1d30e6; border-radius:4px; overflow:hidden; }
-.emailField input { width:0; min-width:0; flex:1; background:transparent; border:0; padding:1.3vw 1vw; font-size:clamp(10px,1.05vw,16px); color:white; }
+.emailField { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:1.3vw; background:transparent; border-radius:0; overflow:visible; }
+.emailField input { width:100%; min-width:0; background:#0c1d30e6; border:1px solid #ffffff26; border-radius:5px; padding:1.05vw 1vw; font-size:clamp(10px,1.05vw,16px); color:white; }
+.emailField .subscriberName { grid-column:1 / -1; }
 .emailField input::placeholder { color:#b2b8c7; }
-.emailField button { padding:1.3vw 1.2vw; font-size:clamp(10px,1.05vw,16px); }
+.emailField button { padding:1.05vw 1.2vw; font-size:clamp(10px,1.05vw,16px); }
+.emailField button:disabled { cursor:wait; opacity:.7; }
 .emailField svg { width:14px; height:14px; }
+.newsletterStatus { margin-top:.6vw !important; color:#e2e8f0; font-size:clamp(9px,.9vw,13px) !important; line-height:1.5; }
 .footerBottom { display:flex; align-items:center; justify-content:space-between; gap:1.5vw; border-top:1px solid #ffffff1f; padding-top:1.5vw; }
 .legal { display:flex; align-items:center; justify-content:space-between; gap:4vw; font-size:clamp(8px,.91vw,14px); white-space:nowrap; }
 .legal>div { display:flex; align-items:center; gap:1vw; }

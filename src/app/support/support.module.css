@@ -40,9 +40,9 @@
 .ticketSubject { overflow: hidden; color: #27334b; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .ticketRowBottom > span:last-child { color: #98a0b2; font-size: 10px; }
 .statusBadge { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid transparent; border-radius: 999px; font-size: 10px; font-weight: 750; line-height: 1.2; white-space: nowrap; }
-.statusOPEN { border-color: #ddd9ff; color: #5947d8; background: #f4f2ff; }
-.statusWAITING_FOR_SUPPORT { border-color: #ddd9ff; color: #5947d8; background: #f4f2ff; }
-.statusWAITING_FOR_USER { border-color: #f4dfb8; color: #9a6615; background: #fff8e9; }
+.statusOPEN { border-color: #f4dfb8; color: #9a6615; background: #fff8e9; }
+.statusWAITING_FOR_SUPPORT { border-color: #f4dfb8; color: #9a6615; background: #fff8e9; }
+.statusWAITING_FOR_USER { border-color: #cfe9dc; color: #277451; background: #effaf4; }
 .statusSOLVED { border-color: #cfe9dc; color: #277451; background: #effaf4; }
 .statusCLOSED { border-color: #e3e6ec; color: #69758a; background: #f5f6f8; }
 .emptyList { display: grid; justify-items: center; padding: 38px 14px 28px; color: #8f98ab; text-align: center; }
@@ -79,6 +79,7 @@
 .secondaryButton { width: 100%; color: #5545d7; border-color: #dedbff; background: #f6f5ff; }
 .secondaryButton:hover:not(:disabled) { border-color: #bcb4ff; background: #efedff; }
 .guestLayout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); gap: 18px; margin-top: 20px; align-items: stretch; }
+.guestLayoutSingle { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .guestLayout .mainPanel { margin-top: 0; }
 .guestAside { padding: 27px 24px; }
 .asideIcon { display: grid; width: 42px; height: 42px; margin-bottom: 23px; place-items: center; border: 1px solid #e5e1ff; border-radius: 14px; color: #5c4ae7; background: #f4f2ff; }
@@ -88,6 +89,11 @@
 .accessForm { display: grid; gap: 14px; margin-top: 21px; }
 .accessForm label { gap: 7px; font-size: 11px; }
 .accessForm input { height: 42px; font-size: 12px; }
+.guestSecondaryAction { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 15px clamp(18px, 3vw, 34px); border-top: 1px solid #eef0f4; color: #8992a5; font-size: 11px; }
+.guestSecondaryAction button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; color: #5947df; background: transparent; font: inherit; font-weight: 750; cursor: pointer; }
+.guestSecondaryAction button:hover, .guestSignIn a:hover { text-decoration: underline; }
+.guestSignIn { margin-left: auto; }
+.guestSignIn a { color: #5947df; font-weight: 750; text-decoration: none; }
 .asideDivider { height: 1px; margin: 20px 0 15px; background: #eceef3; }
 .guestAside .asideFoot { margin: 0; color: #929aad; font-size: 10px; }
 .asideFoot a { display: inline-flex; align-items: center; gap: 3px; color: #5c4ae7; font-weight: 750; text-decoration: none; }
@@ -104,6 +110,8 @@
 .reference span { color: #828ca0; font-size: 11px; }
 .reference strong { color: #313e58; font-size: 12px; letter-spacing: .05em; }
 .confirmation .smallNote { font-size: 11px !important; }
+.confirmationActions { display: grid; justify-items: start; gap: 12px; margin-top: 21px; }
+.confirmationActions .textButton { margin-top: 0; text-align: left; }
 .textButton { display: inline-flex; align-items: center; gap: 5px; margin-top: 21px; padding: 0; border: 0; color: #5947df; background: none; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
 .conversation { display: flex; min-height: 510px; flex-direction: column; }
 .conversationHeader { padding: 24px 27px 18px; border-bottom: 1px solid #edf0f4; }

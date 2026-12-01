@@ -44,6 +44,10 @@ export function getSupportRequest(token, ticketId) {
   return supportFetch(`requests/${encodeURIComponent(ticketId)}`, { token });
 }
 
+export function getSupportRequestByNumber(token, ticketNumber) {
+  return supportFetch(`requests/by-number/${encodeURIComponent(ticketNumber)}`, { token });
+}
+
 export function createSupportRequest(token, request) {
   return supportFetch(token ? "requests" : "guest/requests", {
     method: "POST",
