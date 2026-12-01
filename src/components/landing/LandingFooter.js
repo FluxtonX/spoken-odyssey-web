@@ -2,36 +2,10 @@
 
 import Link from "next/link";
 import { ArrowRight, Globe, ChevronDown } from "lucide-react";
-import { useState } from "react";
-import { subscribeToNewsletter } from "@/services/backend";
+import useNewsletterSignup from "@/hooks/useNewsletterSignup";
 
 export default function LandingFooter() {
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subscriptionStatus, setSubscriptionStatus] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    if (isSubmitting) return;
-
-    setIsSubmitting(true);
-    setSubscriptionStatus("");
-    try {
-      const response = await subscribeToNewsletter(fullName, email);
-      setSubscriptionStatus(response?.message || "Successfully subscribed to the newsletter.");
-      setFullName("");
-      setEmail("");
-    } catch (error) {
-      setSubscriptionStatus(
-        error?.status
-          ? error.message
-          : "Could not reach the server. Check your connection and try again."
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const { fullName, email, subscriptionStatus, isSubmitting, setFullName, setEmail, handleSubscribe } = useNewsletterSignup();
 
   const navColumns = [
     {
@@ -65,24 +39,23 @@ export default function LandingFooter() {
   ];
 
   return (
-    <footer className="relative overflow-hidden w-full bg-[#030712] text-white pt-16 sm:pt-20 pb-8 sm:pb-10">
+    <footer className="relative isolate w-full overflow-hidden bg-[#030712] text-white pt-12 pb-7 sm:pt-16 sm:pb-8 lg:pt-20">
       {/* ── Panoramic Space Earth Background: footer.png ── */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src="/footer.png"
           alt="Spoken Odyssey Footer Background"
-          className="w-full h-full object-cover object-[center_top] sm:object-center"
+          className="w-full h-full object-cover object-[center_35%]"
         />
         {/* Subtle bottom dark gradient for clean text readability on rocky surface */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#020510]/95 via-[#020510]/30 to-transparent pointer-events-none" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 w-full">
-        {/* ── Main Top Row: Left Brand, Middle Nav Columns, Right Newsletter ── */}
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-6">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-9 md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-[minmax(180px,0.8fr)_minmax(390px,1.55fr)_minmax(270px,1fr)] lg:gap-10">
           
           {/* Left Column: Brand Logo & Tagline */}
-          <div className="max-w-xs space-y-4">
+          <div className="max-w-xs space-y-4 md:pr-4">
             <Link href="/" className="inline-flex items-center gap-3">
               {/* Glowing circular icon extracted cleanly */}
               <div className="relative h-11 w-11 sm:h-12 sm:w-12 overflow-hidden shrink-0">
@@ -113,13 +86,11 @@ export default function LandingFooter() {
           </div>
 
           {/* Middle Nav Columns with Vertical Borders */}
-          <div className="flex items-center gap-6 xl:gap-8 w-full lg:w-auto justify-between lg:justify-start">
-            <div className="hidden lg:block w-px h-36 bg-white/15" aria-hidden="true" />
-            
-            <div className="grid grid-cols-3 gap-6 sm:gap-10 xl:gap-12">
+          <div className="w-full">
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 xl:gap-10">
               {navColumns.map((col) => (
                 <div key={col.title}>
-                  <h4 className="text-sm font-bold text-white mb-3 sm:mb-4">
+                  <h4 className="mb-3 text-sm font-bold text-white sm:mb-4">
                     {col.title}
                   </h4>
                   <ul className="space-y-2 sm:space-y-2.5">
@@ -127,7 +98,7 @@ export default function LandingFooter() {
                       <li key={link.label}>
                         <Link
                           href={link.href}
-                          className="text-xs sm:text-[13px] text-slate-300 transition-colors hover:text-white font-medium"
+                          className="inline-flex min-h-7 items-center text-[13px] font-medium text-slate-300 transition-colors hover:text-white"
                         >
                           {link.label}
                         </Link>
@@ -138,19 +109,18 @@ export default function LandingFooter() {
               ))}
             </div>
 
-            <div className="hidden lg:block w-px h-36 bg-white/15" aria-hidden="true" />
           </div>
 
           {/* Right Column: Newsletter Subscription */}
-          <div className="max-w-md w-full lg:w-auto space-y-2.5">
-            <h3 className="text-xl sm:text-2xl font-bold text-white">
+          <div className="w-full max-w-md space-y-2.5 md:col-span-2 lg:col-span-1">
+            <h3 className="text-xl font-bold text-white sm:text-2xl">
               Stay in the <span className="text-[#3B82F6]">journey</span>
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-sm">
+            <p className="max-w-sm text-sm font-normal leading-relaxed text-slate-300">
               Get product updates, new features and inspiring stories straight to your inbox.
             </p>
 
-            <form onSubmit={handleSubscribe} className="pt-2 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-stretch gap-2.5">
+            <form onSubmit={handleSubscribe} className="grid grid-cols-1 items-stretch gap-2.5 pt-2 sm:grid-cols-[minmax(0,1fr)_auto]">
               <input
                 type="text"
                 required
@@ -160,7 +130,7 @@ export default function LandingFooter() {
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Your full name"
                 aria-label="Your full name"
-                className="w-full rounded-xl border border-slate-700/70 bg-[#081226]/80 px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#0055FF] backdrop-blur-sm shadow-inner sm:col-span-2"
+                className="min-h-11 w-full rounded-xl border border-slate-700/70 bg-[#081226]/80 px-4 py-2.5 text-sm text-white shadow-inner placeholder:text-slate-400 focus:border-[#6d7cff] focus:outline-none focus:ring-2 focus:ring-[#6d7cff]/30 backdrop-blur-sm sm:col-span-2"
               />
               <input
                 type="email"
@@ -171,13 +141,13 @@ export default function LandingFooter() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 aria-label="Your email address"
-                className="w-full rounded-xl border border-slate-700/70 bg-[#081226]/80 px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#0055FF] backdrop-blur-sm shadow-inner"
+                className="min-h-11 w-full rounded-xl border border-slate-700/70 bg-[#081226]/80 px-4 py-2.5 text-sm text-white shadow-inner placeholder:text-slate-400 focus:border-[#6d7cff] focus:outline-none focus:ring-2 focus:ring-[#6d7cff]/30 backdrop-blur-sm"
               />
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0055FF] via-[#3346FF] to-[#7C3AED] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_4px_16px_rgba(0,85,255,0.4)] transition-all hover:opacity-95 active:scale-95 disabled:cursor-wait disabled:opacity-70 shrink-0"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0055FF] via-[#3346FF] to-[#7C3AED] px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_16px_rgba(0,85,255,0.4)] transition-opacity hover:opacity-95 disabled:cursor-wait disabled:opacity-70"
               >
                 <span>{isSubmitting ? "Submitting…" : "Subscribe"}</span>
                 <ArrowRight size={14} strokeWidth={2.5} />
@@ -193,18 +163,18 @@ export default function LandingFooter() {
         </div>
 
         {/* ── Horizontal Divider ── */}
-        <div className="border-t border-white/15 my-6 sm:my-8" />
+        <div className="my-7 border-t border-white/15 sm:my-9" />
 
         {/* ── Bottom Bar: Copyright, Legal Links, Badges & Language ── */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-slate-400">
+        <div className="grid grid-cols-1 items-center gap-5 text-xs text-slate-400 lg:grid-cols-[auto_1fr_auto] lg:gap-6">
           
           {/* Copyright */}
-          <p className="font-normal text-slate-400 text-center lg:text-left">
+          <p className="text-center font-normal text-slate-400 lg:text-left">
             &copy; 2026 Spoken Odyssey. All rights reserved.
           </p>
 
           {/* Legal Links with Pipe Separators */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 font-normal text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-normal text-slate-400 lg:justify-start">
             <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
             <span className="text-slate-600">|</span>
             <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
@@ -217,7 +187,7 @@ export default function LandingFooter() {
           </div>
 
           {/* Store Badges & Language Dropdown */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-end">
             {/* Google Play Badge */}
             <a
               href="#"

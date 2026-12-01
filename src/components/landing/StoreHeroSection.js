@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Camera, Brain, Feather, Truck, ShieldCheck, Gift, Globe, ChevronDown } from "lucide-react";
+import { ArrowRight, Camera, Brain, Feather, Truck, ShieldCheck, Gift } from "lucide-react";
 import styles from "./StoreHeroSection.module.css";
 
 const heroEase = [0.22, 1, 0.36, 1];
@@ -17,19 +16,6 @@ const moments = [
   ["family", "Family", "Keep the everyday", "moments that matter.", "A father wearing AI glasses carrying his daughter on his shoulders"],
   ["events", "Life events", "Relive the energy", "and the people.", "A woman wearing AI glasses enjoying a live concert"],
 ];
-const columns = [
-  ["Product", [["How it works", "/how-it-works"], ["Explore", "/explore"], ["For Families", "/for-families"], ["Store", "/store"], ["Pricing", "/pricing"]]],
-  ["Company", [["About Us", "/about"], ["Our Mission", "/about"], ["Blog", "#"], ["Careers", "#"]]],
-  ["Support", [["Help Centre", "/support"], ["Contact Us", "/support"], ["FAQs", "#"], ["System Status", "#"]]],
-];
-
-function Brand({ light = false }) {
-  return <Link href="/" className={`${styles.brand} ${light ? styles.lightBrand : ""}`} aria-label="Spoken Odyssey home">
-    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><defs><linearGradient id={light ? "store-logo-light" : "store-logo"} x1="3" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse"><stop stopColor="#0055ff"/><stop offset=".5" stopColor="#2544ff"/><stop offset="1" stopColor="#8500ff"/></linearGradient></defs><ellipse cx="22" cy="22" rx="18.7" ry="20" stroke={`url(#${light ? "store-logo-light" : "store-logo"})`} strokeWidth="3.6" transform="rotate(-25 22 22)"/><ellipse cx="22" cy="22" rx="13.5" ry="14.8" stroke={`url(#${light ? "store-logo-light" : "store-logo"})`} strokeWidth="3.4" transform="rotate(28 22 22)"/></svg>
-    <span>SPOKEN<br/><strong>ODYSSEY</strong></span>
-  </Link>;
-}
-
 export default function StoreHeroSection() {
   return <div className={styles.store}>
     <section className={styles.hero} aria-labelledby="store-heading">
@@ -75,16 +61,5 @@ export default function StoreHeroSection() {
       </div>
     </section>
 
-    <footer className={styles.footer}>
-      <div className={styles.footerTop}>
-        <div className={styles.footerBrand}><Brand light/><p>Every life is an Odyssey.<br/>Start capturing yours.</p></div>
-        <div className={styles.footerColumns}>{columns.map(([title, items]) => <div key={title}><h3>{title}</h3><ul>{items.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul></div>)}</div>
-        <div className={styles.newsletter}><h3>Stay in the journey.</h3><p>Get product updates, new features and inspiring stories straight to your inbox.</p><div className={styles.subscribe}><input type="email" aria-label="Your email address" placeholder="Your email address"/><button type="button" className={styles.gradientButton}>Subscribe <ArrowRight/></button></div></div>
-      </div>
-      <div className={styles.footerBottom}>
-        <div className={styles.legal}><span>© 2026 Spoken Odyssey. All rights reserved.</span>{["Privacy Policy", "Terms of Service", "Cookies", "Legal", "Sitemap"].map(label => <Link href="#" key={label}>{label}</Link>)}</div>
-        <div className={styles.badges}><img src="/play-store-badge.svg" alt="Get it on Google Play" width="90" height="29"/><img src="/app-store-badge.svg" alt="Download on the App Store" width="88" height="29"/><span className={styles.language}><Globe/> English <ChevronDown/></span></div>
-      </div>
-    </footer>
   </div>;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -28,6 +28,7 @@ import {
   exchangeGuestSupportLink,
   getGuestSupportRequest,
   getSupportRequest,
+  getSupportRequestByNumber,
   listSupportRequests,
   replyToGuestSupportRequest,
   replyToSupportRequest,
@@ -44,9 +45,9 @@ const TOPICS = [
 ];
 
 const STATUS_LABELS = {
-  OPEN: "Open",
-  WAITING_FOR_USER: "Waiting for your reply",
-  WAITING_FOR_SUPPORT: "Open",
+  OPEN: "Unresponded",
+  WAITING_FOR_USER: "Responded",
+  WAITING_FOR_SUPPORT: "Unresponded",
   SOLVED: "Solved",
   CLOSED: "Closed",
 };
@@ -77,6 +78,8 @@ export default function SupportCenter() {
   const { jwtToken, loading: authLoading } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const routeQuery = searchParams.toString();
   const isAccessLinkPage = pathname === "/support/guest/access";
   const [form, setForm] = useState(() => makeInitialForm(null));
   const [accessForm, setAccessForm] = useState({ ticketNumber: "", email: "" });
@@ -84,6 +87,7 @@ export default function SupportCenter() {
   const [activeTicket, setActiveTicket] = useState(null);
   const [reply, setReply] = useState("");
   const [view, setView] = useState("new");
+  const [showGuestAccess, setShowGuestAccess] = useState(false);
   const [guestTicketNumber, setGuestTicketNumber] = useState("");
   const [guestRequestNumber, setGuestRequestNumber] = useState("");
   const [linkStatus, setLinkStatus] = useState("idle");
@@ -101,16 +105,23 @@ export default function SupportCenter() {
     setNotice(null);
   }, []);
 
-  const loadRegisteredRequests = useCallback(async (selectFirst = false) => {
+  const loadRegisteredRequests = useCallback(async (selectFirst = false, targetTicketNumber = "") => {
     if (!jwtToken) return;
     try {
       const result = await listSupportRequests(jwtToken);
       const list = result.data || [];
       setRequests(list);
-      if (selectFirst && list.length > 0) {
+      if (targetTicketNumber) {
+        const ticket = await getSupportRequestByNumber(jwtToken, targetTicketNumber);
+        setView("thread");
+        setActiveTicket(ticket.data);
+      } else if (selectFirst && list.length > 0) {
         setView("thread");
         const ticket = await getSupportRequest(jwtToken, list[0].id);
         setActiveTicket(ticket.data);
+      } else if (selectFirst) {
+        setView("new");
+        setActiveTicket(null);
       }
     } catch (requestError) {
       showError(requestError.message);
@@ -137,6 +148,7 @@ export default function SupportCenter() {
       setGuestTicketNumber(ticketNumber);
       setAccessForm((current) => ({ ...current, ticketNumber }));
       setLinkStatus("expired");
+      setShowGuestAccess(true);
       showError(requestError.message);
     } finally {
       if (sequence === requestSequence.current) setIsLoading(false);
@@ -145,7 +157,7 @@ export default function SupportCenter() {
 
   useEffect(() => {
     if (authLoading) return;
-    const query = new URLSearchParams(window.location.search);
+    const query = new URLSearchParams(routeQuery);
     const token = query.get("token");
     const ticketNumber = query.get("ticket") || query.get("guestTicket");
 
@@ -159,6 +171,11 @@ export default function SupportCenter() {
         .then((result) => {
           const exchangedTicket = result.data?.ticketNumber || ticketNumber;
           if (!exchangedTicket) throw new Error("The support link did not include a request number.");
+          if (result.data?.requiresLogin) {
+            const returnTo = `/support?ticket=${encodeURIComponent(exchangedTicket)}`;
+            router.replace(`/auth?redirect=${encodeURIComponent(returnTo)}`);
+            return;
+          }
           window.history.replaceState(null, "", `/support/guest/access?ticket=${encodeURIComponent(exchangedTicket)}`);
           setLinkStatus("ready");
           loadGuestTicket(exchangedTicket);
@@ -166,6 +183,8 @@ export default function SupportCenter() {
         .catch((requestError) => {
           setLinkStatus("expired");
           setIsLoading(false);
+          setAccessForm((current) => ({ ...current, ticketNumber: ticketNumber || current.ticketNumber }));
+          setShowGuestAccess(true);
           showError(requestError.message);
         });
       return;
@@ -174,8 +193,20 @@ export default function SupportCenter() {
     if (isAccessLinkPage && exchangeStarted.current && !token) return;
 
     if (isRegistered) {
-      const timer = window.setTimeout(() => loadRegisteredRequests(true), 0);
+      const timer = window.setTimeout(() => {
+        if (!ticketNumber) {
+          setView("new");
+          setActiveTicket(null);
+        }
+        loadRegisteredRequests(Boolean(ticketNumber), ticketNumber || "");
+      }, 0);
       return () => window.clearTimeout(timer);
+    }
+
+    if (!isAccessLinkPage && ticketNumber && /^SO-\d{8}-[A-F0-9]{16}$/i.test(ticketNumber)) {
+      const returnTo = `/support?ticket=${encodeURIComponent(ticketNumber.toUpperCase())}`;
+      router.replace(`/auth?redirect=${encodeURIComponent(returnTo)}`);
+      return;
     }
 
     if (ticketNumber) {
@@ -184,7 +215,17 @@ export default function SupportCenter() {
     }
     const timer = window.setTimeout(() => setIsLoading(false), 0);
     return () => window.clearTimeout(timer);
-  }, [authLoading, isRegistered, isAccessLinkPage, loadRegisteredRequests, loadGuestTicket, showError]);
+  }, [authLoading, isRegistered, isAccessLinkPage, loadRegisteredRequests, loadGuestTicket, router, routeQuery, showError]);
+
+  useEffect(() => {
+    const handleSupportRefresh = (event) => {
+      const ticketNumber = event.detail?.ticket || "";
+      if (isRegistered && ticketNumber) loadRegisteredRequests(false, ticketNumber);
+      else if (guestTicketNumber) loadGuestTicket(guestTicketNumber);
+    };
+    window.addEventListener("support:refresh", handleSupportRefresh);
+    return () => window.removeEventListener("support:refresh", handleSupportRefresh);
+  }, [guestTicketNumber, isRegistered, loadGuestTicket, loadRegisteredRequests]);
 
   const updateForm = (key, value) => setForm((current) => ({ ...current, [key]: value }));
 
@@ -199,6 +240,14 @@ export default function SupportCenter() {
       showError(requestError.message);
     }
   }, [activeTicket, guestTicketNumber, isRegistered, jwtToken, showError]);
+
+  useEffect(() => {
+    if (!activeTicket || view !== "thread") return;
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") refreshActiveTicket();
+    }, 20000);
+    return () => window.clearInterval(interval);
+  }, [activeTicket?.id, view, refreshActiveTicket]);
 
   const handleCreateRequest = async (event) => {
     event.preventDefault();
@@ -216,11 +265,13 @@ export default function SupportCenter() {
         setActiveTicket(ticket.data);
         setRequests((current) => [result.data, ...current.filter((item) => item.id !== result.data.id)]);
         setView("thread");
+        router.replace(`/support?ticket=${encodeURIComponent(ticket.data.ticketNumber)}`, { scroll: false });
         setNotice({ type: "success", text: "Your request is in the support queue. We’ll reply here and notify you by email." });
       } else {
         setGuestRequestNumber(result.data.ticketNumber);
+        setShowGuestAccess(false);
         setForm((current) => ({ ...current, subject: "", message: "" }));
-        setNotice({ type: "success", text: result.message || "Check your email for a secure verification link. Your request appears in the inbox after you verify your email." });
+        setNotice(null);
       }
     } catch (requestError) {
       showError(requestError.message);
@@ -264,6 +315,23 @@ export default function SupportCenter() {
     }
   };
 
+  const openGuestAccess = () => {
+    setAccessForm((current) => ({
+      ticketNumber: current.ticketNumber || guestRequestNumber,
+      email: current.email || form.email,
+    }));
+    setShowGuestAccess(true);
+    setGuestRequestNumber("");
+    setError("");
+    setNotice(null);
+  };
+
+  const returnToGuestRequestForm = () => {
+    setShowGuestAccess(false);
+    setError("");
+    setNotice(null);
+  };
+
   const handleGuestSignOut = async () => {
     try {
       await revokeGuestSupportAccess(guestTicketNumber);
@@ -297,7 +365,7 @@ export default function SupportCenter() {
             </div>
             <div className={styles.heroTrust}><ShieldCheck size={18} /><span>Private and secure support</span></div>
           </div>
-          {!isRegistered && <div className={styles.guestNote}><LockKeyhole size={15} /><span>Guests use a one-time email link to verify their address and return to the conversation.</span></div>}
+          {!isRegistered && <div className={styles.guestNote}><LockKeyhole size={15} /><span>No account needed. We’ll email you a secure link to verify and reply.</span></div>}
         </header>
 
         {notice && <div className={`${styles.notice} ${notice.type === "success" ? styles.noticeSuccess : ""}`} role="status"><CheckCircle2 size={18} /><span>{notice.text}</span><button type="button" onClick={() => setNotice(null)} aria-label="Dismiss message">×</button></div>}
@@ -310,7 +378,7 @@ export default function SupportCenter() {
                 <div><p className={styles.panelEyebrow}>YOUR ACCOUNT</p><h2>My requests</h2></div>
                 <button type="button" className={styles.iconButton} onClick={() => loadRegisteredRequests(false)} aria-label="Refresh requests"><RefreshCw size={16} /></button>
               </div>
-              <button type="button" className={`${styles.newRequestButton} ${view === "new" ? styles.newRequestActive : ""}`} onClick={() => { setView("new"); setActiveTicket(null); setError(""); setNotice(null); }}><Plus size={17} /> New request</button>
+              <button type="button" className={`${styles.newRequestButton} ${view === "new" ? styles.newRequestActive : ""}`} onClick={() => { setView("new"); setActiveTicket(null); setError(""); setNotice(null); router.replace("/support", { scroll: false }); }}><Plus size={17} /> New request</button>
               {requests.length === 0 ? (
                 <div className={styles.emptyList}><Inbox size={22} /><p>No requests yet</p><span>Start a conversation with our support team.</span></div>
               ) : (
@@ -318,7 +386,7 @@ export default function SupportCenter() {
                   {requests.map((ticket) => (
                     <button key={ticket.id} type="button" className={`${styles.ticketRow} ${activeTicket?.id === ticket.id ? styles.ticketRowActive : ""}`} onClick={async () => {
                       setError(""); setNotice(null); setIsLoading(true);
-                      try { const result = await getSupportRequest(jwtToken, ticket.id); setActiveTicket(result.data); setView("thread"); }
+                      try { const result = await getSupportRequest(jwtToken, ticket.id); setActiveTicket(result.data); setView("thread"); router.replace(`/support?ticket=${encodeURIComponent(ticket.ticketNumber)}`, { scroll: false }); }
                       catch (requestError) { showError(requestError.message); }
                       finally { setIsLoading(false); }
                     }}>
@@ -336,13 +404,13 @@ export default function SupportCenter() {
               {view === "new" ? (
                 <RequestForm form={form} updateForm={updateForm} onSubmit={handleCreateRequest} isSubmitting={isSubmitting} registered />
               ) : activeTicket ? (
-                <Conversation ticket={activeTicket} topic={selectedTopic} reply={reply} setReply={setReply} onReply={handleReply} onRefresh={refreshActiveTicket} isSubmitting={isSubmitting} canReply={canReply} onBack={() => { setView("new"); setActiveTicket(null); }} showBack={false} />
+                <Conversation ticket={activeTicket} topic={selectedTopic} reply={reply} setReply={setReply} onReply={handleReply} onRefresh={refreshActiveTicket} isSubmitting={isSubmitting} canReply={canReply} onBack={() => { setView("new"); setActiveTicket(null); router.replace("/support", { scroll: false }); }} showBack={false} />
               ) : <div className={styles.emptyMain}><MessageCircle size={30} /><h2>Select a request</h2><p>Choose a conversation or start a new support request.</p></div>}
             </section>
           </div>
         ) : (
-          <div className={styles.guestLayout}>
-            <section className={styles.mainPanel}>
+          <div className={`${styles.guestLayout} ${styles.guestLayoutSingle}`}>
+            <section className={styles.mainPanel} hidden={showGuestAccess && !activeTicket}>
               {isAccessLinkPage && linkStatus === "exchanging" ? (
                 <div className={styles.linkState}><LoaderCircle size={26} className={styles.spin} /><h2>Verifying your secure link</h2><p>This link can only be used once. We’re opening your conversation…</p></div>
               ) : activeTicket && view === "thread" ? (
@@ -352,35 +420,44 @@ export default function SupportCenter() {
                   <div className={styles.confirmationIcon}><Mail size={24} /></div>
                   <p className={styles.panelEyebrow}>REQUEST RECEIVED</p>
                   <h2>Check your inbox</h2>
-                  <p>We sent a secure verification link to <strong>{form.email}</strong>. Verify your email to activate this request and continue the conversation.</p>
+                  <p>We’ll send a secure verification link to <strong>{form.email}</strong>. Open it to verify your email and continue this conversation. You don’t need to create an account.</p>
                   <div className={styles.reference}><span>Request reference</span><strong>{guestRequestNumber}</strong></div>
-                  <p className={styles.smallNote}>Keep this reference. If you need another link, use the access form below.</p>
-                  <button className={styles.textButton} type="button" onClick={() => { setGuestRequestNumber(""); setNotice(null); }}>Submit another request <ArrowUpRight size={15} /></button>
+                  <p className={styles.smallNote}>Keep this reference in case you need a fresh access link later.</p>
+                  <div className={styles.confirmationActions}>
+                    <button className={styles.textButton} type="button" onClick={openGuestAccess}>Already have a request? Get a secure link <ArrowUpRight size={15} /></button>
+                    <button className={styles.textButton} type="button" onClick={() => { setGuestRequestNumber(""); setNotice(null); setShowGuestAccess(false); }}>Send another request <Plus size={15} /></button>
+                  </div>
                 </div>
               ) : (
-                <RequestForm form={form} updateForm={updateForm} onSubmit={handleCreateRequest} isSubmitting={isSubmitting} />
+                <>
+                  <RequestForm form={form} updateForm={updateForm} onSubmit={handleCreateRequest} isSubmitting={isSubmitting} />
+                  <div className={styles.guestSecondaryAction}>
+                    <span>Already sent a request?</span>
+                    <button type="button" onClick={openGuestAccess}>Get a secure access link <ChevronRight size={15} /></button>
+                    <span className={styles.guestSignIn}>Have an account? <Link href="/auth">Sign in</Link></span>
+                  </div>
+                </>
               )}
             </section>
 
-            {!activeTicket && (
+            {!activeTicket && showGuestAccess && (
               <aside className={styles.guestAside}>
                 <div className={styles.asideIcon}><TicketCheck size={21} /></div>
-                <p className={styles.panelEyebrow}>ALREADY CONTACTED US?</p>
-                <h2>Return to your request</h2>
-                <p>Enter your reference and the same email address. We’ll send you a fresh private link if they match.</p>
+                <p className={styles.panelEyebrow}>{linkStatus === "expired" ? "LINK EXPIRED" : "GUEST ACCESS"}</p>
+                <h2>{linkStatus === "expired" ? "Get a fresh access link" : "Return to your request"}</h2>
+                <p>Enter the request reference and the same email address. We’ll email a secure link if they match.</p>
                 <form className={styles.accessForm} onSubmit={handleGuestAccessRequest}>
                   <label>Request reference<input required autoComplete="off" placeholder="SO-20261130-…" value={accessForm.ticketNumber} onChange={(event) => setAccessForm((current) => ({ ...current, ticketNumber: event.target.value.toUpperCase() }))} /></label>
                   <label>Email address<input required type="email" autoComplete="email" placeholder="you@example.com" value={accessForm.email} onChange={(event) => setAccessForm((current) => ({ ...current, email: event.target.value }))} /></label>
                   <button className={styles.secondaryButton} type="submit" disabled={isSubmitting}>{isSubmitting ? <LoaderCircle size={17} className={styles.spin} /> : <Mail size={16} />} Email me a secure link</button>
                 </form>
-                <div className={styles.asideDivider} />
-                <p className={styles.asideFoot}>Have an account? <Link href="/auth">Sign in to manage your requests <ArrowUpRight size={13} /></Link></p>
+                <button className={styles.textButton} type="button" onClick={returnToGuestRequestForm}><ArrowLeft size={15} /> Back to send a request</button>
               </aside>
             )}
           </div>
         )}
 
-        <footer className={styles.footer}><span><Clock3 size={14} /> Replies are sent to your email and saved in this conversation.</span><Link href="/">Back to Spoken Odyssey <ArrowLeft size={14} /></Link></footer>
+        <div className={styles.footer}><span><Clock3 size={14} /> Replies are sent to your email and saved in this conversation.</span><Link href="/">Back to Spoken Odyssey <ArrowLeft size={14} /></Link></div>
       </div>
     </main>
   );

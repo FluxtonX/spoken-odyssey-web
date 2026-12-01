@@ -125,18 +125,14 @@ export default function DashboardHeader({ onSearchChange }) {
 
   // Real-Time Socket.io Connection (Instant Push Without Web Refresh)
   useEffect(() => {
-    const currentUserId = profile?.id || profile?.uid || firebaseUser?.uid;
-    if (!isAuthenticated || !currentUserId) return;
-
-    const backendUrl = getBackendBaseUrl() || "http://localhost:5001";
-    const socket = io(backendUrl, {
+    if (!isAuthenticated) return;
+    const socket = io(getBackendBaseUrl() || "http://localhost:5001", {
+      autoConnect: false,
+      auth: (callback) => {
+        getToken().then((token) => callback({ token })).catch(() => callback({}));
+      },
       transports: ["websocket", "polling"],
     });
-
-    socket.on("connect", () => {
-      socket.emit("join:user_room", currentUserId);
-    });
-
     socket.on("notification:new", (newNotif) => {
       const notificationId = newNotif?.id || newNotif?._id;
       if (notificationId && seenSocketNotificationIdsRef.current.has(notificationId)) return;
@@ -147,27 +143,20 @@ export default function DashboardHeader({ onSearchChange }) {
           seenSocketNotificationIdsRef.current.delete(oldestId);
         }
       }
-
-      // Instantly prepend new notification to state
       setNotifications((prev) => {
-        if (notificationId && prev.some((notification) => (notification.id || notification._id) === notificationId)) {
-          return prev;
-        }
+        if (notificationId && prev.some((notification) => (notification.id || notification._id) === notificationId)) return prev;
         return [newNotif, ...prev.slice(0, 4)];
       });
       setUnreadCount((prev) => prev + 1);
-
-      // Trigger floating live toast banner
       setLiveToast(newNotif);
-      setTimeout(() => {
-        setLiveToast((current) => (current?.id === newNotif.id ? null : current));
-      }, 6000);
+      setTimeout(() => setLiveToast((current) => (current?.id === newNotif.id ? null : current)), 6000);
     });
+    socket.connect();
 
     return () => {
       socket.disconnect();
     };
-  }, [isAuthenticated, profile?.id, profile?.uid, firebaseUser?.uid]);
+  }, [isAuthenticated, getToken]);
 
   const handleHeaderMarkAllRead = async () => {
     try {
@@ -219,6 +208,14 @@ export default function DashboardHeader({ onSearchChange }) {
     }
 
     if (notif.actionUrl) {
+      try {
+        const target = new URL(notif.actionUrl, window.location.origin);
+        const targetUrl = `${target.pathname}${target.search}`;
+        const currentUrl = `${window.location.pathname}${window.location.search}`;
+        if (target.pathname.startsWith("/support") && targetUrl === currentUrl) {
+          window.dispatchEvent(new CustomEvent("support:refresh", { detail: { ticket: target.searchParams.get("ticket") } }));
+        }
+      } catch (_) {}
       router.push(notif.actionUrl);
     } else {
       router.push("/notifications");

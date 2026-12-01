@@ -511,12 +511,13 @@ function MemoryViewModalContent() {
 
     const backendUrl = getBackendBaseUrl() || "http://localhost:5001";
     const socket = io(backendUrl, {
+      autoConnect: false,
+      auth: (callback) => {
+        getToken().then((token) => callback({ token })).catch(() => callback({}));
+      },
       transports: ["websocket", "polling"],
     });
-
-    socket.on("connect", () => {
-      socket.emit("join:memory_room", memId);
-    });
+    socket.on("connect", () => socket.emit("join:memory_room", memId));
 
     // Listen for live comments & replies
     socket.on("comment:new", (eventData) => {
@@ -606,11 +607,13 @@ function MemoryViewModalContent() {
       }
     });
 
+    socket.connect();
+
     return () => {
       socket.emit("leave:memory_room", memId);
       socket.disconnect();
     };
-  }, [isOpen, memory]);
+  }, [isOpen, memory, isAuthenticated, getToken]);
 
   const mediaList = useMemo(() => {
     if (!memory) return [];

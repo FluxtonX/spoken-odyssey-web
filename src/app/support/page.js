@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import SupportCenter from "./SupportCenter";
 
 export const metadata = {
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function SupportPage() {
-  return <SupportCenter />;
+  return <Suspense fallback={<main aria-busy="true">Loading support…</main>}><SupportCenter /></Suspense>;
 }

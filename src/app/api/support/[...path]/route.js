@@ -88,7 +88,21 @@ async function proxy(request, context) {
   const isExchange = path.join("/") === "guest/access/exchange";
   if (isExchange && upstream.ok) {
     const exchanged = payload?.data || {};
-    if (!ticketNumberPattern.test(exchanged.ticketNumber || "") || !exchanged.accessToken) {
+    if (!ticketNumberPattern.test(exchanged.ticketNumber || "")) {
+      return jsonError("The support service returned an invalid access session.", 502);
+    }
+
+    // Registered-user tickets must continue through the account inbox. This
+    // response deliberately has no guest session token and should pass through
+    // without setting a guest cookie.
+    if (exchanged.requiresLogin === true) {
+      return NextResponse.json({
+        ...payload,
+        data: { ticketNumber: exchanged.ticketNumber, requiresLogin: true },
+      }, { status: upstream.status });
+    }
+
+    if (!exchanged.accessToken) {
       return jsonError("The support service returned an invalid access session.", 502);
     }
 
