@@ -1,74 +1,75 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 export default function AuthLayout({ children, view = "login" }) {
-  const isSignIn = view === "login" || view === "reset";
+  const isSignUp = view === "signup";
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex flex-col md:flex-row w-full text-slate-800 antialiased overflow-x-hidden">
-      
-      {/* Left Column - Onboarding & Artwork (Visible only on md+) */}
-      <div className="hidden md:flex md:w-1/2 bg-[#3b2dd1] text-white relative flex-col p-12 overflow-hidden border-r border-slate-200/10 min-h-screen">
-        
-        {/* Brand Header */}
-        <div className="absolute top-12 left-12 z-20 flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-            <img src="/odysseyLogo.png" alt="Spoken Odyssey Logo" className="h-8 w-auto object-contain brightness-0 invert" />
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-ink-800 antialiased md:flex-row">
+      {/* Left — editorial panel (md+) */}
+      <aside className="relative isolate hidden min-h-screen overflow-hidden bg-ink-950 text-white md:flex md:w-[46%] md:flex-col md:justify-between md:p-10 lg:w-1/2 lg:p-14">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <img
+            src={isSignUp ? "/brand/auth-signup.jpg" : "/families/hero-astronaut.png"}
+            alt=""
+            className="h-full w-full object-cover opacity-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/50 to-ink-950/40" />
+          <div className="absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(74,58,255,0.45),transparent)] blur-2xl" />
+        </div>
+
+        <Link href="/" className="inline-flex w-fit items-center transition-opacity hover:opacity-90" aria-label="Spoken Odyssey home">
+          <BrandLogo tone="light" size="md" />
+        </Link>
+
+        <div className="max-w-md">
+          <h2 className="text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] lg:text-[52px]">
+            Your life deserves
+            <span className="font-display block italic text-white/75">to be remembered truthfully.</span>
+          </h2>
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">
+            Join thousands preserving their voice, stories, and memories for the generations who come after them.
+          </p>
+
+          <figure className="mt-10 rounded-[24px] border border-white/10 bg-white/[0.07] p-6 backdrop-blur-xl">
+            <blockquote className="font-display text-[20px] leading-[1.35] text-white/90">
+              &ldquo;I started recording my life story for my children. Now, two years later, I have 400 memories that will outlast me. This is the greatest gift I&apos;ve ever given my family.&rdquo;
+            </blockquote>
+            <figcaption className="mt-5 flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-[13px] font-semibold">E</span>
+              <span>
+                <span className="block text-[13px] font-semibold leading-none">Eleanor Voss</span>
+                <span className="mt-1 block text-[12px] text-white/55">Retired teacher &middot; 71</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </aside>
+
+      {/* Right — forms */}
+      <main className="relative flex min-h-screen flex-1 flex-col bg-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(74,58,255,0.06),transparent)]" />
+
+        <div className="relative flex items-center justify-between px-6 pt-6 md:px-10 md:pt-8">
+          <Link href="/" className="md:hidden" aria-label="Spoken Odyssey home">
+            <BrandLogo size="sm" />
+          </Link>
+          <Link
+            href="/"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-medium text-ink-500 transition hover:bg-ink-50 hover:text-ink-900"
+          >
+            <ArrowLeft size={15} />
+            Back to home
           </Link>
         </div>
 
-        {/* Top-Right Circle Image (Smiling woman taking selfie) - Reduced by 30% */}
-        <div className="absolute top-[-50px] right-[-50px] w-[260px] h-[260px] lg:w-[320px] lg:h-[320px] rounded-full overflow-hidden z-10">
-          <img 
-            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" 
-            alt="Selfie" 
-            className="w-full h-full object-cover object-center scale-[1.01]" 
-          />
+        <div className="relative flex flex-1 flex-col justify-center px-6 pb-16 pt-10 md:px-12 lg:px-20">
+          {children}
         </div>
-
-        {/* Slogan and description (Center-Left) - Reduced heading text size */}
-        <div className="absolute left-12 top-[44%] -translate-y-1/2 z-20 max-w-sm lg:max-w-md pr-4">
-          <h2 className="text-2xl lg:text-3xl font-black tracking-tight text-white mb-3 leading-tight font-sans">
-            Your life deserves to be<br />remembered truthfully.
-          </h2>
-          <p className="text-xs lg:text-[14px] font-medium text-white/75 leading-relaxed max-w-[320px]">
-            Join thousands preserving their voice, stories, and memories for the generations who come after them.
-          </p>
-        </div>
-
-        {/* Bottom-Left Circle Image (Close-up eye with glasses) - Reduced by 30% */}
-        <div className="absolute bottom-[-30px] left-[-30px] w-[240px] h-[240px] lg:w-[280px] lg:h-[280px] rounded-full overflow-hidden z-10">
-          <img 
-            src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=600&q=80" 
-            alt="One side eye with glasses" 
-            className="w-full h-full object-cover object-center scale-[1.01]" 
-          />
-        </div>
-
-        {/* Bottom Testimonial Card overlaying bottom-left image */}
-        <div className="absolute bottom-12 left-12 right-12 z-20 max-w-[380px] bg-white/10 backdrop-blur-md border border-white/10 p-5 rounded-2xl shadow-xl">
-          <p className="text-xs lg:text-[13px] font-medium text-white leading-relaxed mb-4">
-            &ldquo;I started recording my life story for my children. Now, two years later, I have 400 memories that will outlast me. This is the greatest gift I've ever given my family.&rdquo;
-          </p>
-          <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs text-white">
-              E
-            </div>
-            <div>
-              <p className="text-xs font-bold text-white leading-none">Eleanor Voss</p>
-              <p className="text-[10px] text-white/70 mt-1">Retired teacher &middot; 71</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      {/* Right Column - Children (Login / Sign Up Forms) */}
-      <div className="flex-1 flex flex-col justify-start pt-[12%] pb-12 px-6 md:px-12 lg:px-20 relative bg-white min-h-screen">
-        {children}
-      </div>
-
+      </main>
     </div>
   );
 }

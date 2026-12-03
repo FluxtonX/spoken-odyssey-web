@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
-import { resolveGlass3DIcon } from "@/components/ui/Glass3DIcons";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { useAuth } from "@/context/AuthProvider";
 import { isPublicRoute } from "@/lib/routes";
 import { Plus, Home, Archive, Clock, Image as ImageIcon, Users, Sparkles, Globe, Settings, CreditCard, User, ChevronRight, Repeat2, LifeBuoy } from "lucide-react";
@@ -102,170 +102,157 @@ export default function NavBar() {
     return null;
   }
 
+  const isActiveRoute = (href) => pathname === href || (href !== "/" && pathname?.startsWith(href));
+  const avatarFallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=4A3AFF&color=fff`;
+
+  const renderItem = (item, { onClick } = {}) => {
+    const active = isActiveRoute(item.href);
+    return (
+      <Link
+        key={item.name}
+        href={item.href}
+        onClick={onClick}
+        title={item.name}
+        aria-current={active ? "page" : undefined}
+        className={clsx(
+          "group relative mx-auto mb-0.5 flex h-10 w-12 items-center justify-center gap-3 rounded-xl text-[13.5px] transition-all duration-200 lg:mx-0 lg:w-full lg:justify-start lg:px-3",
+          active
+            ? "bg-white font-semibold text-ink-900 shadow-[0_1px_2px_rgba(11,14,36,0.06),0_0_0_1px_rgba(11,14,36,0.06)]"
+            : "font-medium text-ink-500 hover:bg-ink-900/[0.04] hover:text-ink-900"
+        )}
+      >
+        {active && <span className="absolute -left-3 top-1/2 hidden h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand-500 lg:block" />}
+        <item.icon
+          size={18}
+          strokeWidth={active ? 2.2 : 1.8}
+          className={clsx("shrink-0 transition-colors", active ? "text-brand-500" : "text-ink-400 group-hover:text-ink-700")}
+        />
+        <span className="hidden truncate lg:block">{item.name}</span>
+        {item.badge && (
+          <>
+            <span className="ml-auto hidden h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-500 px-1.5 text-[10.5px] font-semibold text-white animate-fade-in lg:flex">
+              {item.badge}
+            </span>
+            <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-white animate-fade-in lg:hidden" />
+          </>
+        )}
+      </Link>
+    );
+  };
+
   return (
     <>
       {/* Mobile Bottom Nav */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border)] bg-white/90 pb-safe shadow-lg backdrop-blur-md md:hidden">
-        <div className="relative flex items-center justify-around px-1 py-2.5">
+      <nav
+        aria-label="Primary"
+        className="fixed bottom-0 left-0 right-0 z-50 border-t border-ink-900/[0.06] bg-white/90 pb-safe shadow-[0_-8px_30px_-12px_rgba(11,14,36,0.18)] backdrop-blur-xl md:hidden"
+      >
+        <div className="relative flex items-center justify-around px-1 pb-1.5 pt-2">
           {mobileNavItems.map((item) => {
-            const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
-
+            const active = isActiveRoute(item.href);
             return (
               <Link
                 key={item.name}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "relative flex h-12 w-14 flex-col items-center justify-center transition-all duration-300",
-                  isActive ? "scale-105 text-[var(--brand)]" : "text-stone-500 opacity-60 hover:opacity-100"
+                  "relative flex h-12 w-14 flex-col items-center justify-center gap-1 rounded-xl transition-colors duration-200",
+                  active ? "text-brand-500" : "text-ink-400 hover:text-ink-800"
                 )}
               >
-                {isActive && <span className="absolute -top-2.5 h-1 w-6 rounded-full bg-[var(--brand)]" />}
-                <item.icon size={20} strokeWidth={isActive ? 2.5 : 2} className="mb-1" />
-                <span className="mt-0.5 text-[8px] font-black tracking-wide truncate max-w-[50px] text-center">{item.name}</span>
+                <item.icon size={20} strokeWidth={active ? 2.2 : 1.8} />
+                <span className={clsx("max-w-[56px] truncate text-center text-[10px]", active ? "font-semibold" : "font-medium")}>{item.name}</span>
+                {active && <span className="absolute -top-2 h-[3px] w-6 rounded-full bg-brand-500" />}
               </Link>
             );
           })}
-          <div className="relative -top-3.5 flex flex-col items-center">
+          <div className="relative -top-4 flex flex-col items-center">
             <button
               onClick={() => window.dispatchEvent(new Event("openPublishModal"))}
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--brand)] text-white shadow-lg shadow-[var(--brand)]/30 transition-all active:scale-90 cursor-pointer floating-button"
+              className="btn-gradient h-14 w-14 rounded-2xl active:scale-90"
               aria-label="Publish Memory"
             >
-              <Plus size={28} strokeWidth={2.5} />
+              <Plus size={26} strokeWidth={2.4} />
             </button>
           </div>
         </div>
       </nav>
 
       {/* Desktop Sidebar */}
-      <nav className={clsx(
-        "fixed bottom-0 left-0 top-0 hidden w-20 flex-col bg-[#F4F5FF]/15 backdrop-blur-lg border-r border-[#C7D2FE]/30 transition-all duration-300 md:flex lg:w-[260px]",
-        isModalOpen ? "opacity-50 pointer-events-none" : ""
-      )}>
+      <nav
+        aria-label="Primary"
+        className={clsx(
+          "fixed bottom-0 left-0 top-0 z-40 hidden w-20 flex-col border-r border-ink-900/[0.06] bg-[#F9FAFC]/90 backdrop-blur-xl transition-all duration-300 md:flex lg:w-64",
+          isModalOpen ? "pointer-events-none opacity-50" : ""
+        )}
+      >
         {/* Logo */}
-        <div className="mb-8 hidden items-center gap-3 p-6 pb-2 lg:flex">
-          <img src="/odysseyLogo.png" alt="Spoken Odyssey Logo" className="h-8 w-auto object-contain" />
-        </div>
-        <div className="mb-6 mt-2 flex justify-center p-4 lg:hidden">
-          <img src="/odysseyIcon.png" alt="Spoken Odyssey Logo" className="h-9 w-9 object-contain" />
-        </div>
+        <Link href="/home" className="flex h-[72px] shrink-0 items-center justify-center px-5 lg:justify-start" aria-label="Spoken Odyssey home">
+          <span className="hidden lg:block"><BrandLogo size="sm" /></span>
+          <span className="lg:hidden"><BrandLogo size="sm" showWordmark={false} /></span>
+        </Link>
 
         {/* Publish Memory Button */}
-        <div className="px-4 mb-8">
+        <div className="px-4 pb-5 pt-1 lg:px-4">
           <button
             onClick={() => window.dispatchEvent(new Event("openPublishModal"))}
-            className="w-full flex items-center justify-center lg:justify-start gap-2 bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white rounded-[14px] p-3 lg:px-5 transition-all active:scale-95 group"
+            className="btn-gradient group mx-auto h-11 w-12 rounded-xl text-[13.5px] lg:w-full"
+            title="Publish Memory"
           >
-            <Plus size={18} strokeWidth={2.5} className="group-hover:scale-110 transition-transform" />
-            <span className="hidden lg:block font-bold text-sm">Publish Memory</span>
+            <Plus size={18} strokeWidth={2.4} className="transition-transform duration-300 group-hover:rotate-90" />
+            <span className="hidden lg:block">Publish Memory</span>
           </button>
         </div>
 
         {/* Navigation Links */}
-        <div className="flex w-full flex-1 flex-col overflow-y-auto hide-scrollbar pb-4 pr-4">
-          
-          {/* MENU Section */}
-          <div className="w-full mb-6">
-            <div className="hidden lg:block text-[11px] font-bold text-stone-500 tracking-wider pl-8 mb-3 uppercase">MENU</div>
-            {menuItems.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
-              const isFamilyTab = item.name === "Family";
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => {
-                    if (isFamilyTab) {
-                      handleClearFamilyBadge();
-                    }
-                  }}
-                  className={clsx(
-                    "group relative flex items-center justify-center lg:justify-start gap-4 py-2.5 px-4 lg:px-5 lg:mx-3 transition-all mb-1 rounded-[14px] w-[calc(100%-24px)] mx-auto",
-                    isActive
-                      ? "figma-card text-[var(--brand)] font-bold"
-                      : "text-stone-500 hover:bg-[#EAEBFF]/40 font-medium border border-transparent"
-                  )}
-                >
-                  <item.icon size={18} strokeWidth={isActive ? 2.5 : 2} className={clsx(isActive ? "text-[var(--brand)] drop-shadow-sm" : "text-stone-400 group-hover:text-stone-600")} />
-                  <span className="hidden text-[14px] lg:block">{item.name}</span>
-                  {item.badge && (
-                    <span className="hidden lg:flex ml-auto mr-4 h-5 min-w-[20px] px-1.5 items-center justify-center rounded-full bg-[#4A3AFF] text-[10px] font-bold text-white shadow-xs animate-fade-in">
-                      {item.badge}
-                    </span>
-                  )}
-                  {item.badge && (
-                    <span className="lg:hidden absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-[#4A3AFF] ring-2 ring-white animate-fade-in" />
-                  )}
-                </Link>
-              );
-            })}
+        <div className="hide-scrollbar flex w-full flex-1 flex-col overflow-y-auto px-4 pb-4">
+          <p className="mb-2 hidden px-3 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-400 lg:block">Menu</p>
+          <div className="mb-6">
+            {menuItems.map((item) =>
+              renderItem(item, { onClick: item.name === "Family" ? handleClearFamilyBadge : undefined })
+            )}
           </div>
 
-          {/* ACCOUNT Section */}
-          <div className="w-full">
-            <div className="hidden lg:block text-[11px] font-bold text-stone-500 tracking-wider pl-8 mb-3 uppercase">ACCOUNT</div>
-            {accountItems.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={clsx(
-                    "group relative flex items-center justify-center lg:justify-start gap-4 py-2.5 px-4 lg:px-5 lg:mx-3 transition-all mb-1 rounded-[14px] w-[calc(100%-24px)] mx-auto",
-                    isActive
-                      ? "figma-card text-[var(--brand)] font-bold"
-                      : "text-stone-500 hover:bg-[#EAEBFF]/40 font-medium border border-transparent"
-                  )}
-                >
-                  <item.icon size={18} strokeWidth={isActive ? 2.5 : 2} className={clsx(isActive ? "text-[var(--brand)] drop-shadow-sm" : "text-stone-400 group-hover:text-stone-600")} />
-                  <span className="hidden text-[14px] lg:block">{item.name}</span>
-                </Link>
-              );
-            })}
-          </div>
+          <p className="mb-2 hidden px-3 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-400 lg:block">Account</p>
+          <div className="mx-auto mb-2 h-px w-8 bg-ink-900/10 lg:hidden" />
+          <div>{accountItems.map((item) => renderItem(item))}</div>
         </div>
 
-        {/* Free Plan Card & Bottom User Profile Bar (Pixel Perfect Screenshot Match) */}
-        <div className="hidden lg:block px-3 pb-4 pt-2 border-t border-[#C7D2FE]/30 dark:border-slate-800/60 mt-auto">
-          {/* Free Plan Card */}
-          <div className="bg-[#EAEBFF]/60 dark:bg-slate-800/60 border border-[#C7D2FE]/60 dark:border-slate-700/80 p-3.5 rounded-2xl mb-3 shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-[#4A3AFF] dark:text-indigo-400">Free Plan</span>
-              <Link href="/subscription" className="text-[12px] font-bold text-[#4A3AFF] hover:underline cursor-pointer">
+        {/* Plan card & profile */}
+        <div className="mt-auto hidden border-t border-ink-900/[0.06] p-3 lg:block">
+          <div className="relative mb-2 overflow-hidden rounded-2xl bg-ink-950 p-4 text-white">
+            <div aria-hidden="true" className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(closest-side,rgba(74,58,255,0.7),transparent)]" />
+            <div className="relative flex items-center justify-between">
+              <span className="text-[12px] font-semibold">Free Plan</span>
+              <Link href="/subscription" className="text-[12px] font-semibold text-brand-300 transition hover:text-white">
                 Upgrade &rarr;
               </Link>
             </div>
-            <div className="w-full h-1.5 bg-[#C7D2FE]/60 dark:bg-slate-700 rounded-full my-2 overflow-hidden">
-              <div className="h-full bg-[#4A3AFF] rounded-full w-[49%]" />
+            <div className="relative my-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-full w-[49%] rounded-full bg-gradient-to-r from-cobalt to-violet" />
             </div>
-            <p className="text-[11px] font-medium text-stone-500 dark:text-stone-400">7.4 GB of 15 GB used</p>
+            <p className="relative text-[11px] text-white/55">7.4 GB of 15 GB used</p>
           </div>
 
-          {/* User Profile Bar */}
-          <Link 
-            href="/profile" 
-            className="flex items-center justify-between p-2.5 rounded-2xl hover:bg-[#EAEBFF]/40 dark:hover:bg-slate-800/50 transition cursor-pointer group"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <img 
-                src={userAvatar} 
-                alt={userName} 
+          <Link href="/profile" className="group flex items-center justify-between rounded-2xl p-2 transition hover:bg-ink-900/[0.04]">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <img
+                src={userAvatar}
+                alt={userName}
                 onError={(e) => {
-                  e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=4A3AFF&color=fff`;
+                  e.currentTarget.src = avatarFallback;
                 }}
-                className="w-9 h-9 rounded-full object-cover border border-[#C7D2FE] shrink-0" 
+                className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-white"
               />
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[13px] text-stone-900 dark:text-white truncate leading-tight">{userName}</p>
-                <p className="text-[11px] text-stone-400 dark:text-stone-500 truncate mt-0.5">{userEmail}</p>
+                <p className="truncate text-[13px] font-semibold leading-tight text-ink-900">{userName}</p>
+                <p className="mt-0.5 truncate text-[11px] text-ink-400">{userEmail}</p>
               </div>
             </div>
-            <ChevronRight size={14} className="text-stone-400 group-hover:text-stone-600 transition shrink-0 ml-1" />
+            <ChevronRight size={14} className="ml-1 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-ink-600" />
           </Link>
         </div>
-
       </nav>
     </>
   );
 }
-

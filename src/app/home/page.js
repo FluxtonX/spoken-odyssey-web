@@ -629,54 +629,48 @@ export default function Home() {
       {/* ════════════════════════════════════════════════════════
           1. HERO BANNER WITH CLEAN EARTH ARTWORK & LIVE FAMILY SPACE
       ════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)] bg-slate-900 min-h-[210px] sm:min-h-[230px] flex items-center">
-        {/* Clean Earth Banner Background (No baked-in text or cards) */}
-        <div className="absolute inset-0 z-0">
+      <section className="relative isolate flex min-h-[240px] items-center overflow-hidden rounded-[28px] bg-ink-950 shadow-[0_30px_60px_-30px_rgba(11,14,36,0.55)]">
+        <div className="absolute inset-0 -z-10">
           <img
-            src="/earth-banner.jpg"
-            alt="Earth banner"
-            className="w-full h-full object-fill object-center"
+            src="/explore.png"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-[70%_center]"
           />
-          {/* Soft vignette overlay so text is 100% crisp and readable */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/75 to-ink-950/10" />
+          <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(74,58,255,0.45),transparent)]" />
         </div>
 
-        {/* Content Container */}
-        <div className="relative z-10 w-full p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-
-          {/* Left Text & CTA */}
-          <div className="max-w-md text-left">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
-              Welcome back,
-              <br />
-              <span className="text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">{familyName}! 👋</span>
+        <div className="relative z-10 flex w-full flex-col items-start justify-between gap-8 p-7 sm:p-9 md:flex-row md:items-center">
+          <div className="max-w-lg text-left">
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/50">Welcome back</p>
+            <h1 className="mt-3 text-[34px] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-[44px]">
+              <span className="font-display italic font-normal text-white/90">{familyName}</span>
             </h1>
-            <p className="text-xs sm:text-[13px] text-slate-100 font-medium mt-2 leading-relaxed max-w-sm drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
+            <p className="mt-3 max-w-sm text-[14.5px] leading-relaxed text-white/65">
               This is your space to capture, celebrate and live your life together.
             </p>
 
             <button
               onClick={() => handleOpenPublish("all")}
-              className="mt-4 inline-flex items-center gap-2 rounded-full font-bold text-white text-xs px-5 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] shadow-[0_4px_18px_rgba(37,99,235,0.45)] transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="group mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-semibold text-ink-900 shadow-[0_12px_30px_-10px_rgba(155,77,255,0.6)] transition hover:-translate-y-0.5 active:scale-95"
             >
+              <Plus size={16} strokeWidth={2.4} className="transition-transform duration-300 group-hover:rotate-90" />
               Create a moment
-              <span className="w-4 h-4 rounded-full border border-white/80 flex items-center justify-center text-[10px] font-black">
-                +
-              </span>
             </button>
           </div>
 
           {/* Right: Floating "Our Family Space" Glass Card (Live API Data) */}
           <div className="w-full md:w-auto self-end md:self-auto">
-            <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white/90 p-4 sm:p-5 shadow-[0_8px_25px_rgba(0,0,0,0.08)] min-w-[280px] sm:min-w-[340px]">
+            <div className="min-w-[280px] rounded-[22px] border border-white/10 bg-white/[0.08] p-5 text-white backdrop-blur-xl sm:min-w-[340px]">
               {/* Header */}
               <div className="flex items-center justify-between gap-4 mb-3">
-                <h3 className="text-xs sm:text-[13px] font-bold text-slate-900">
+                <h3 className="text-[13.5px] font-semibold text-white">
                   Our Family Space
                 </h3>
                 <Link
                   href="/family"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563eb] hover:underline"
+                  className="inline-flex items-center gap-1 text-[12px] font-medium text-white/70 transition hover:text-white"
                 >
                   Manage <Settings size={12} className="stroke-[2.2]" />
                 </Link>
@@ -700,14 +694,14 @@ export default function Home() {
                         <img
                           src={avatarSrc}
                           alt={displayName}
-                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-white shadow-sm"
+                          className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20"
                         />
                       ) : (
-                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blue-100 text-[#2563eb] font-extrabold border-2 border-white shadow-sm flex items-center justify-center text-xs">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-100 text-[#4A3AFF] font-extrabold border-2 border-white shadow-sm flex items-center justify-center text-xs">
                           {displayName.charAt(0).toUpperCase()}
                         </div>
                       )}
-                      <span className="text-[10px] font-medium text-slate-700 mt-1 max-w-[55px] truncate">
+                      <span className="mt-1.5 max-w-[60px] truncate text-[12.5px] font-medium text-white/75">
                         {displayName}
                       </span>
                     </div>
@@ -717,17 +711,17 @@ export default function Home() {
                 {/* +N Overflow Bubble */}
                 {familyMembers.length > 5 && (
                   <div className="flex flex-col items-center">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blue-50 border-2 border-white flex items-center justify-center text-[11px] font-bold text-[#2563eb] shadow-sm">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-50 border-2 border-white flex items-center justify-center text-[12.5px] font-bold text-[#4A3AFF] shadow-sm">
                       +{familyMembers.length - 5}
                     </div>
-                    <span className="text-[10px] font-medium text-transparent mt-1">.</span>
+                    <span className="text-[11.5px] font-medium text-transparent mt-1">.</span>
                   </div>
                 )}
               </div>
 
               {/* Status */}
-              <div className="mt-2 text-left">
-                <p className="text-[10px] font-medium text-slate-500">
+              <div className="mt-3 border-t border-white/10 pt-3 text-left">
+                <p className="text-[12.5px] font-medium text-white/45">
                   {familyMembers.length} {familyMembers.length === 1 ? "member" : "members"} &nbsp;•&nbsp; Private
                 </p>
               </div>
@@ -742,74 +736,74 @@ export default function Home() {
       ════════════════════════════════════════════════════════ */}
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
         {/* Card 1: Moments */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-3.5 sm:p-4 shadow-sm text-left flex flex-col justify-between">
+        <div className="surface-card p-5 text-left flex flex-col justify-between">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2563eb] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
               <Camera size={14} className="stroke-[2.2]" />
             </div>
-            <span className="text-[11px] font-bold text-slate-500">Moments</span>
+            <span className="text-[12.5px] font-medium text-ink-500">Moments</span>
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
+            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
               {stats.totalMemories}
             </h2>
-            <p className="text-[10px] font-semibold text-slate-400 mt-1">
+            <p className="mt-2 text-[12px] font-medium text-ink-400">
               +{stats.momentsThisMonth} this month
             </p>
           </div>
         </div>
 
         {/* Card 2: Albums */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-3.5 sm:p-4 shadow-sm text-left flex flex-col justify-between">
+        <div className="surface-card p-5 text-left flex flex-col justify-between">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2563eb] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
               <FolderArchive size={14} className="stroke-[2.2]" />
             </div>
-            <span className="text-[11px] font-bold text-slate-500">Albums</span>
+            <span className="text-[12.5px] font-medium text-ink-500">Albums</span>
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
+            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
               {stats.albumsCount}
             </h2>
-            <p className="text-[10px] font-semibold text-slate-400 mt-1">
+            <p className="mt-2 text-[12px] font-medium text-ink-400">
               +{stats.albumsThisMonth} this month
             </p>
           </div>
         </div>
 
         {/* Card 3: Family Q&A */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-3.5 sm:p-4 shadow-sm text-left flex flex-col justify-between">
+        <div className="surface-card p-5 text-left flex flex-col justify-between">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2563eb] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
               <HelpCircle size={14} className="stroke-[2.2]" />
             </div>
-            <span className="text-[11px] font-bold text-slate-500">Family Q&A</span>
+            <span className="text-[12.5px] font-medium text-ink-500">Family Q&A</span>
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
+            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
               {stats.qaCount}
             </h2>
-            <p className="text-[10px] font-semibold text-slate-400 mt-1">
+            <p className="mt-2 text-[12px] font-medium text-ink-400">
               +{stats.qaThisMonth} this month
             </p>
           </div>
         </div>
 
         {/* Card 4: Milestones */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-3.5 sm:p-4 shadow-sm text-left flex flex-col justify-between">
+        <div className="surface-card p-5 text-left flex flex-col justify-between">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2563eb] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
               <Flag size={14} className="stroke-[2.2]" />
             </div>
-            <span className="text-[11px] font-bold text-slate-500">Milestones</span>
+            <span className="text-[12.5px] font-medium text-ink-500">Milestones</span>
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
+            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
               {stats.milestonesCount}
             </h2>
             <Link
               href="/timeline"
-              className="inline-block text-[10px] font-bold text-[#2563eb] hover:underline mt-1"
+              className="mt-2 inline-block text-[12px] font-medium text-brand-500 hover:underline"
             >
               Celebrate life
             </Link>
@@ -817,18 +811,18 @@ export default function Home() {
         </div>
 
         {/* Card 5: Days Together */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-3.5 sm:p-4 shadow-sm text-left flex flex-col justify-between col-span-2 sm:col-span-1">
+        <div className="surface-card p-5 text-left flex flex-col justify-between col-span-2 sm:col-span-1">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2563eb] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
               <Users size={14} className="stroke-[2.2]" />
             </div>
-            <span className="text-[11px] font-bold text-slate-500">Days Together</span>
+            <span className="text-[12.5px] font-medium text-ink-500">Days Together</span>
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
+            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
               {stats.daysTogether}
             </h2>
-            <p className="text-[10px] font-semibold text-slate-400 mt-1">
+            <p className="mt-2 text-[12px] font-medium text-ink-400">
               and counting
             </p>
           </div>
@@ -847,20 +841,20 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
 
             {/* A. Capture a moment Card (4 Cols on md+) */}
-            <div className="md:col-span-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-4 shadow-sm text-left flex flex-col justify-between">
-              <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 mb-3">
+            <div className="md:col-span-4 surface-card p-5 text-left flex flex-col justify-between">
+              <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900 mb-3">
                 Capture a moment
               </h3>
               <div className="grid grid-cols-2 gap-2.5 my-auto">
                 {/* Voice */}
                 <button
                   onClick={() => handleOpenPublish("voice")}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all active:scale-95 group cursor-pointer"
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
                 >
-                  <div className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-[#2563eb] group-hover:scale-105 transition-transform">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
                     <Mic size={16} className="stroke-[2]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-700 mt-1.5">
+                  <span className="mt-2 text-[12px] font-medium text-ink-700">
                     Voice
                   </span>
                 </button>
@@ -868,12 +862,12 @@ export default function Home() {
                 {/* Photo */}
                 <button
                   onClick={() => handleOpenPublish("photo")}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all active:scale-95 group cursor-pointer"
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
                 >
-                  <div className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-[#2563eb] group-hover:scale-105 transition-transform">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
                     <Camera size={16} className="stroke-[2]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-700 mt-1.5">
+                  <span className="mt-2 text-[12px] font-medium text-ink-700">
                     Photo
                   </span>
                 </button>
@@ -881,12 +875,12 @@ export default function Home() {
                 {/* Video */}
                 <button
                   onClick={() => handleOpenPublish("video")}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all active:scale-95 group cursor-pointer"
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
                 >
-                  <div className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-[#2563eb] group-hover:scale-105 transition-transform">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
                     <Video size={16} className="stroke-[2]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-700 mt-1.5">
+                  <span className="mt-2 text-[12px] font-medium text-ink-700">
                     Video
                   </span>
                 </button>
@@ -894,12 +888,12 @@ export default function Home() {
                 {/* Write */}
                 <button
                   onClick={() => handleOpenPublish("text")}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all active:scale-95 group cursor-pointer"
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
                 >
-                  <div className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-[#2563eb] group-hover:scale-105 transition-transform">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
                     <PenLine size={16} className="stroke-[2]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-700 mt-1.5">
+                  <span className="mt-2 text-[12px] font-medium text-ink-700">
                     Write
                   </span>
                 </button>
@@ -907,14 +901,14 @@ export default function Home() {
             </div>
 
             {/* B. Recent Moments Media Rail (8 Cols on md+) - Live API */}
-            <div className="md:col-span-8 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-4 shadow-sm text-left flex flex-col justify-between">
+            <div className="md:col-span-8 surface-card p-5 text-left flex flex-col justify-between">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs sm:text-[13px] font-bold text-slate-900">
+                <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
                   Recent Moments
                 </h3>
                 <Link
                   href="/memories"
-                  className="text-[11px] font-semibold text-[#2563eb] hover:underline"
+                  className="text-[12.5px] font-medium text-ink-500 transition hover:text-brand-500"
                 >
                   View all
                 </Link>
@@ -944,7 +938,7 @@ export default function Home() {
                         onClick={() => handleOpenMemory(item)}
                         className="group cursor-pointer flex flex-col"
                       >
-                        <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/60 shadow-xs">
+                        <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-ink-100 border border-ink-200/60 shadow-xs">
                           {cover ? (
                             <img
                               src={cover}
@@ -952,7 +946,7 @@ export default function Home() {
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           ) : isVoice ? (
-                            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-violet-50 via-blue-50 to-indigo-100 p-1.5">
+                            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-violet-50 via-brand-50 to-brand-100 p-1.5">
                               <div className="w-full min-w-0 rounded-xl rounded-bl-sm bg-white/95 border border-violet-100 px-1.5 py-1 shadow-sm" onClick={(event) => event.stopPropagation()}>
                                 <audio
                                   controls
@@ -965,7 +959,7 @@ export default function Home() {
                             </div>
                           ) : isWritten ? (
                             <div className="w-full h-full flex items-start bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 p-3 text-left">
-                              <p className="text-[10px] sm:text-[11px] leading-relaxed text-slate-700 line-clamp-5 whitespace-pre-wrap break-words">
+                              <p className="text-[11.5px] sm:text-[12.5px] leading-relaxed text-ink-700 line-clamp-5 whitespace-pre-wrap break-words">
                                 {writtenText || item.title || "Written memory"}
                               </p>
                             </div>
@@ -980,9 +974,9 @@ export default function Home() {
                               </span>
                             </div>
                           ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-500 p-2 text-center">
+                            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-brand-50 to-brand-50 text-brand-500 p-2 text-center">
                               <Camera size={18} className="mb-1 opacity-70" />
-                              <span className="text-[9px] font-bold text-slate-600 truncate max-w-full">
+                              <span className="text-[10.5px] font-bold text-ink-600 truncate max-w-full">
                                 {item.title || "Moment"}
                               </span>
                             </div>
@@ -990,28 +984,28 @@ export default function Home() {
 
                           {/* Duration / Type Pill */}
                           {duration && (
-                            <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[9px] font-bold text-white leading-none">
+                            <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[10.5px] font-bold text-white leading-none">
                               {duration}
                             </div>
                           )}
                         </div>
-                        <h4 className="text-[11.5px] font-bold text-slate-900 mt-1.5 truncate group-hover:text-[#2563eb] transition-colors">
+                        <h4 className="text-[13px] font-bold text-ink-900 mt-1.5 truncate group-hover:text-[#4A3AFF] transition-colors">
                           {item.title || "Untitled Moment"}
                         </h4>
-                        <p className="text-[10px] font-medium text-slate-400">
+                        <p className="text-[11.5px] font-medium text-ink-400">
                           {formatRelativeTime(item.occurredAt || item.createdAt)}
                         </p>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="col-span-2 sm:col-span-4 p-5 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/50 flex flex-col items-center justify-center">
-                    <p className="text-xs font-semibold text-slate-600 mb-1.5">
+                  <div className="col-span-2 sm:col-span-4 p-5 text-center border border-dashed border-ink-200 rounded-xl bg-ink-50/50 flex flex-col items-center justify-center">
+                    <p className="text-xs font-semibold text-ink-600 mb-1.5">
                       No moments captured yet.
                     </p>
                     <button
                       onClick={() => handleOpenPublish("all")}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-[#2563eb] hover:bg-[#1d4ed8] px-3.5 py-1.5 rounded-full transition-all cursor-pointer shadow-xs"
+                      className="btn-primary h-9 px-4 text-[12.5px]"
                     >
                       <Plus size={12} /> Capture your first moment
                     </button>
@@ -1023,25 +1017,25 @@ export default function Home() {
           </div>
 
           {/* Row 2: Family Q&A Card (Live Database Prompts) */}
-          <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-4 sm:p-5 shadow-sm text-left">
+          <div className="surface-card p-5 text-left">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xs sm:text-[13.5px] font-bold text-slate-900">
+                  <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
                     Family Q&A
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-[#2563eb] text-white">
+                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11.5px] font-semibold uppercase tracking-wider text-brand-500">
                     Prompts
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                <p className="mt-1 text-[13px] text-ink-500">
                   Get to know each other better. One question at a time.
                 </p>
               </div>
 
               <Link
                 href="/discover"
-                className="inline-flex items-center rounded-full border border-slate-200 px-3.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#2563eb] hover:text-[#2563eb] hover:bg-blue-50/40 transition-all whitespace-nowrap"
+                className="btn-ghost h-9 whitespace-nowrap px-4 text-[12.5px]"
               >
                 View Questions
               </Link>
@@ -1069,7 +1063,7 @@ export default function Home() {
                   return (
                     <div
                       key={qa._id || qa.id}
-                      className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 flex flex-col justify-between hover:bg-white hover:border-slate-200 hover:shadow-xs transition-all"
+                      className="flex flex-col justify-between rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-ink-900/10 hover:bg-white hover:shadow-[var(--shadow-sm)]"
                     >
                       <div className="flex items-start gap-2.5">
                         {authorAvatar ? (
@@ -1079,17 +1073,17 @@ export default function Home() {
                             className="w-7 h-7 rounded-full object-cover flex-shrink-0 border border-white shadow-xs"
                           />
                         ) : (
-                          <div className="w-7 h-7 rounded-full bg-blue-100 text-[#2563eb] flex items-center justify-center font-bold text-[10px] flex-shrink-0">
+                          <div className="w-7 h-7 rounded-full bg-brand-100 text-[#4A3AFF] flex items-center justify-center font-bold text-[11.5px] flex-shrink-0">
                             {authorName.charAt(0).toUpperCase()}
                           </div>
                         )}
-                        <p className="text-[11.5px] font-bold text-slate-900 leading-snug">
+                        <p className="text-[13px] font-bold text-ink-900 leading-snug">
                           {qa.question}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
-                        <span className="text-[10px] font-semibold text-slate-500">
+                      <div className="flex items-center justify-between mt-3 pt-2 border-t border-ink-100">
+                        <span className="text-[11.5px] font-semibold text-ink-500">
                           {responsesCount}/{familyMembers.length || 1} answered
                         </span>
                         <div className="flex items-center -space-x-1.5">
@@ -1102,13 +1096,13 @@ export default function Home() {
                             />
                           ))}
                           {isCompleted ? (
-                            <div className="w-5 h-5 rounded-full bg-blue-100 border border-white flex items-center justify-center text-[#2563eb]">
+                            <div className="w-5 h-5 rounded-full bg-brand-100 border border-white flex items-center justify-center text-[#4A3AFF]">
                               <Check size={10} className="stroke-[3]" />
                             </div>
                           ) : (
                             <button
                               onClick={() => handleOpenPublish("voice")}
-                              className="w-5 h-5 rounded-full bg-blue-50 border border-white flex items-center justify-center text-[9px] font-bold text-[#2563eb] hover:bg-blue-100 transition-colors cursor-pointer"
+                              className="w-5 h-5 rounded-full bg-brand-50 border border-white flex items-center justify-center text-[10.5px] font-bold text-[#4A3AFF] hover:bg-brand-100 transition-colors cursor-pointer"
                               title="Answer Prompt"
                             >
                               +
@@ -1140,24 +1134,24 @@ export default function Home() {
                 ].map((prompt, idx) => (
                   <div
                     key={prompt.id}
-                    className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 flex flex-col justify-between hover:bg-white hover:border-slate-200 hover:shadow-xs transition-all"
+                    className="flex flex-col justify-between rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-ink-900/10 hover:bg-white hover:shadow-[var(--shadow-sm)]"
                   >
                     <div className="flex items-start gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-blue-50 text-[#2563eb] flex items-center justify-center flex-shrink-0 font-bold text-[10px]">
+                      <div className="w-7 h-7 rounded-full bg-brand-50 text-[#4A3AFF] flex items-center justify-center flex-shrink-0 font-bold text-[11.5px]">
                         Q{idx + 1}
                       </div>
-                      <p className="text-[11.5px] font-bold text-slate-900 leading-snug">
+                      <p className="text-[13px] font-bold text-ink-900 leading-snug">
                         {prompt.question}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
-                      <span className="text-[9.5px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                    <div className="flex items-center justify-between mt-3 pt-2 border-t border-ink-100">
+                      <span className="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
                         {prompt.category}
                       </span>
                       <button
                         onClick={() => handleOpenPublish("voice")}
-                        className="text-[10px] font-bold text-[#2563eb] hover:underline cursor-pointer"
+                        className="text-[11.5px] font-bold text-[#4A3AFF] hover:underline cursor-pointer"
                       >
                         Answer prompt →
                       </button>
@@ -1169,14 +1163,14 @@ export default function Home() {
           </div>
 
           {/* Row 3: Our Life Timeline (Live Database Milestones) */}
-          <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-4 sm:p-5 shadow-sm text-left">
+          <div className="surface-card p-5 text-left">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs sm:text-[13.5px] font-bold text-slate-900">
+              <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
                 Our Life Timeline
               </h3>
               <Link
                 href="/timeline"
-                className="text-[11px] font-semibold text-[#2563eb] hover:underline"
+                className="text-[12.5px] font-medium text-ink-500 transition hover:text-brand-500"
               >
                 View full timeline
               </Link>
@@ -1185,7 +1179,7 @@ export default function Home() {
             {/* Timeline Horizontal Line with Nodes */}
             <div className="relative pt-3 pb-1 overflow-x-auto">
               {/* Connected Line */}
-              <div className="absolute top-[26px] left-6 right-6 h-0.5 bg-blue-100 border-dashed border-b border-blue-300" />
+              <div className="absolute top-[26px] left-6 right-6 h-0.5 bg-brand-100 border-dashed border-b border-brand-300" />
 
               <div className="flex items-start justify-between gap-4 min-w-[540px] relative z-10 px-2">
                 {latestTimelineMilestones.length > 0 ? (
@@ -1195,39 +1189,39 @@ export default function Home() {
                       onClick={() => mile.raw && handleOpenMemory(mile.raw)}
                       className="flex flex-col items-center text-center cursor-pointer group"
                     >
-                      <span className="text-[10.5px] font-extrabold text-slate-500 mb-1 group-hover:text-[#2563eb] transition-colors">
+                      <span className="text-[12px] font-extrabold text-ink-500 mb-1 group-hover:text-[#4A3AFF] transition-colors">
                         {mile.isUpcoming ? `Upcoming · ${mile.year}` : mile.year}
                       </span>
-                      <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white shadow-sm ring-2 ring-blue-100 bg-slate-100 group-hover:scale-105 group-hover:ring-[#2563eb] transition-all">
+                      <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white shadow-sm ring-2 ring-brand-100 bg-ink-100 group-hover:scale-105 group-hover:ring-[#4A3AFF] transition-all">
                         <img
                           src={mile.image}
                           alt={mile.label}
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <span className="text-[10px] font-semibold text-slate-700 mt-1.5 max-w-[85px] leading-tight truncate group-hover:text-[#2563eb] transition-colors">
+                      <span className="text-[11.5px] font-semibold text-ink-700 mt-1.5 max-w-[85px] leading-tight truncate group-hover:text-[#4A3AFF] transition-colors">
                         {mile.label}
                       </span>
                     </div>
                   ))
                 ) : (
-                  <div className="py-2 text-center text-slate-400 w-full">
+                  <div className="py-2 text-center text-ink-400 w-full">
                     <span className="text-xs font-medium">Add key milestones to build your family story line.</span>
                   </div>
                 )}
 
                 {/* Add Milestone Dashed Button */}
                 <div className="flex flex-col items-center text-center">
-                  <span className="text-[10.5px] font-extrabold text-transparent mb-1">
+                  <span className="text-[12px] font-extrabold text-transparent mb-1">
                     .
                   </span>
                   <button
                     onClick={() => handleOpenPublish("milestone")}
-                    className="w-9 h-9 rounded-full border-2 border-dashed border-slate-300 hover:border-[#2563eb] flex items-center justify-center text-slate-400 hover:text-[#2563eb] bg-white transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full border-2 border-dashed border-ink-300 hover:border-[#4A3AFF] flex items-center justify-center text-ink-400 hover:text-[#4A3AFF] bg-white transition-colors cursor-pointer"
                   >
                     <Plus size={16} className="stroke-[2.2]" />
                   </button>
-                  <span className="text-[10px] font-semibold text-slate-500 mt-1.5 leading-tight">
+                  <span className="text-[11.5px] font-semibold text-ink-500 mt-1.5 leading-tight">
                     Add
                     <br />
                     milestone
@@ -1241,27 +1235,27 @@ export default function Home() {
 
         {/* ── RIGHT COLUMN: RECENT ACTIVITY (Live Notifications / Actions) ── */}
         <div className="xl:col-span-1 space-y-5">
-          <div className="rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 p-4 sm:p-5 shadow-sm text-left">
+          <div className="surface-card p-5 text-left">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs sm:text-[13.5px] font-bold text-slate-900">
+              <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
                 Recent Activity
               </h3>
               <Link
                 href="/memories"
-                className="text-[11px] font-semibold text-[#2563eb] hover:underline"
+                className="text-[12.5px] font-medium text-ink-500 transition hover:text-brand-500"
               >
                 View all
               </Link>
             </div>
 
             {/* Activity List */}
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-ink-100">
               {recentActivities.length > 0 ? (
                 recentActivities.map((act) => (
                   <div
                     key={act.id}
                     onClick={() => act.memory && handleOpenMemory(act.memory)}
-                    className="py-3 flex items-center justify-between gap-3 hover:bg-slate-50/50 transition-colors rounded-lg px-1.5 cursor-pointer"
+                    className="py-3 flex items-center justify-between gap-3 hover:bg-ink-50/50 transition-colors rounded-lg px-1.5 cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       {act.avatar ? (
@@ -1271,19 +1265,19 @@ export default function Home() {
                           className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-white shadow-2xs"
                         />
                       ) : (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-black text-xs flex items-center justify-center flex-shrink-0 border border-white shadow-2xs">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-cobalt to-violet text-white font-black text-xs flex items-center justify-center flex-shrink-0 border border-white shadow-2xs">
                           {(act.user || "U").charAt(0).toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-[11px] text-slate-600 truncate">
-                          <span className="font-bold text-slate-900">{act.user}</span>{" "}
+                        <p className="text-[12.5px] text-ink-600 truncate">
+                          <span className="font-bold text-ink-900">{act.user}</span>{" "}
                           {act.action}
                         </p>
-                        <p className="text-[11.5px] font-bold text-slate-900 truncate">
+                        <p className="text-[13px] font-bold text-ink-900 truncate">
                           {act.title}
                         </p>
-                        <p className="text-[9.5px] text-slate-400 font-medium mt-0.5">
+                        <p className="text-[11px] text-ink-400 font-medium mt-0.5">
                           {act.timeAgo}
                         </p>
                       </div>
@@ -1291,7 +1285,7 @@ export default function Home() {
 
                     {/* Right Media Thumbnail */}
                     {act.thumb && (
-                      <div className="w-12 h-8 rounded-md overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200/60 shadow-2xs">
+                      <div className="w-12 h-8 rounded-md overflow-hidden bg-ink-100 flex-shrink-0 border border-ink-200/60 shadow-2xs">
                         <img
                           src={act.thumb}
                           alt={act.title || "thumbnail"}
@@ -1302,9 +1296,9 @@ export default function Home() {
                   </div>
                 ))
               ) : (
-                <div className="py-8 text-center text-slate-400">
+                <div className="py-8 text-center text-ink-400">
                   <p className="text-xs font-semibold">No recent activity yet</p>
-                  <p className="text-[10px] mt-1 text-slate-500">
+                  <p className="text-[11.5px] mt-1 text-ink-500">
                     Capture a moment to begin your family story.
                   </p>
                 </div>
@@ -1319,8 +1313,8 @@ export default function Home() {
           4. BOTTOM SECURITY & PRIVACY PILL
       ════════════════════════════════════════════════════════ */}
       <div className="flex justify-center pt-2">
-        <div className="inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 px-5 py-2 text-[11px] font-semibold text-slate-600 shadow-2xs">
-          <Lock size={12} className="text-slate-500" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-ink-900/[0.06] bg-white px-5 py-2.5 text-[12.5px] font-semibold text-ink-600 shadow-2xs">
+          <Lock size={12} className="text-ink-500" />
           <span>Your space is private, secure and always yours.</span>
         </div>
       </div>

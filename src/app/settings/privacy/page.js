@@ -28,13 +28,13 @@ import {
 ───────────────────────────────────────────── */
 
 const SectionLabel = ({ children }) => (
-  <p className="text-[10px] font-black uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-3 pl-1">
+  <p className="text-[10px] font-black uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-3 pl-1">
     {children}
   </p>
 );
 
 const Divider = () => (
-  <div className="border-t border-stone-100 dark:border-stone-800/60 my-6" />
+  <div className="border-t border-ink-100 dark:border-ink-800/60 my-6" />
 );
 
 const ToggleSwitch = ({ checked, onChange }) => (
@@ -44,7 +44,7 @@ const ToggleSwitch = ({ checked, onChange }) => (
     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent
       transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2
       focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2
-      ${checked ? "bg-[var(--brand)]" : "bg-stone-200 dark:bg-stone-700"}`}
+      ${checked ? "bg-[var(--brand)]" : "bg-ink-200 dark:bg-ink-700"}`}
   >
     <span
       className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md
@@ -67,7 +67,7 @@ const PrivacyOptionCard = ({ option, isSelected, onSelect }) => {
         ${
           isSelected
             ? "border-[var(--brand)] bg-[var(--brand-soft)]/30 dark:bg-[var(--brand-soft)]/10"
-            : "border-stone-200/70 dark:border-stone-800/70 hover:border-[var(--brand)]/40 bg-stone-50/20 dark:bg-stone-900/10"
+            : "border-ink-200/70 dark:border-ink-800/70 hover:border-[var(--brand)]/40 bg-ink-50/20 dark:bg-ink-900/10"
         }`}
     >
       {/* icon */}
@@ -80,10 +80,10 @@ const PrivacyOptionCard = ({ option, isSelected, onSelect }) => {
 
       {/* text */}
       <div className="flex-1 min-w-0">
-        <span className="font-extrabold text-sm text-stone-850 dark:text-stone-200 block">
+        <span className="font-extrabold text-sm text-ink-800 dark:text-ink-200 block">
           {option.label}
         </span>
-        <span className="text-[11px] font-semibold text-stone-400 dark:text-stone-500 mt-0.5 block leading-snug">
+        <span className="text-[11px] font-semibold text-ink-400 dark:text-ink-500 mt-0.5 block leading-snug">
           {option.desc}
         </span>
       </div>
@@ -94,7 +94,7 @@ const PrivacyOptionCard = ({ option, isSelected, onSelect }) => {
           ${
             isSelected
               ? "border-[var(--brand)] bg-[var(--brand)]"
-              : "border-stone-300 dark:border-stone-600 group-hover:border-[var(--brand)]/50"
+              : "border-ink-300 dark:border-ink-600 group-hover:border-[var(--brand)]/50"
           }`}
       >
         {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
@@ -107,16 +107,16 @@ const PrivacyOptionCard = ({ option, isSelected, onSelect }) => {
    Toggle Row
 ───────────────────────────────────────────── */
 const ToggleRow = ({ icon: Icon, iconBg, iconColor, title, desc, checked, onChange }) => (
-  <div className="flex items-center justify-between p-4 rounded-2xl border border-stone-150/60 dark:border-stone-800/50 bg-stone-50/10 dark:bg-stone-900/10">
+  <div className="flex items-center justify-between p-4 rounded-2xl border border-ink-100/60 dark:border-ink-800/50 bg-ink-50/10 dark:bg-ink-900/10">
     <div className="flex items-center gap-3 min-w-0">
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconBg}`}>
         <Icon size={18} className={iconColor} />
       </div>
       <div className="min-w-0">
-        <span className="font-extrabold text-sm text-stone-850 dark:text-stone-200 block">
+        <span className="font-extrabold text-sm text-ink-800 dark:text-ink-200 block">
           {title}
         </span>
-        <span className="text-[11px] font-semibold text-stone-400 dark:text-stone-500 mt-0.5 block leading-snug">
+        <span className="text-[11px] font-semibold text-ink-400 dark:text-ink-500 mt-0.5 block leading-snug">
           {desc}
         </span>
       </div>
@@ -138,7 +138,7 @@ const ActionRow = ({ icon: Icon, iconBg, iconColor, title, desc, badge, onClick,
       ${
         danger
           ? "border-rose-200/60 dark:border-rose-900/40 hover:bg-rose-50/40 dark:hover:bg-rose-950/20"
-          : "border-stone-150/60 dark:border-stone-800/50 hover:bg-stone-50/50 dark:hover:bg-stone-900/30"
+          : "border-ink-100/60 dark:border-ink-800/50 hover:bg-ink-50/50 dark:hover:bg-ink-900/30"
       }`}
   >
     <div className="flex items-center gap-3 min-w-0">
@@ -148,26 +148,26 @@ const ActionRow = ({ icon: Icon, iconBg, iconColor, title, desc, badge, onClick,
       <div className="min-w-0">
         <span
           className={`font-extrabold text-sm block ${
-            danger ? "text-rose-600 dark:text-rose-400" : "text-stone-850 dark:text-stone-200"
+            danger ? "text-rose-600 dark:text-rose-400" : "text-ink-800 dark:text-ink-200"
           }`}
         >
           {title}
         </span>
-        <span className="text-[11px] font-semibold text-stone-400 dark:text-stone-500 mt-0.5 block leading-snug">
+        <span className="text-[11px] font-semibold text-ink-400 dark:text-ink-500 mt-0.5 block leading-snug">
           {desc}
         </span>
       </div>
     </div>
     <div className="flex items-center gap-2 ml-3 shrink-0">
       {badge && (
-        <span className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400">
+        <span className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-ink-100 dark:bg-ink-800 text-ink-500 dark:text-ink-400">
           {badge}
         </span>
       )}
       <ChevronRight
         size={16}
         className={`transition-transform group-hover:translate-x-0.5 ${
-          danger ? "text-rose-400" : "text-stone-400"
+          danger ? "text-rose-400" : "text-ink-400"
         }`}
       />
     </div>
@@ -209,10 +209,10 @@ export default function PrivacySettings() {
       icon: Globe,
       label: "Public — Community",
       desc: "Visible on the global discover feed. Anyone can find and read this memory.",
-      activeBg: "bg-indigo-100 dark:bg-indigo-950/40",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
-      activeColor: "text-indigo-600 dark:text-indigo-400",
-      inactiveColor: "text-stone-400",
+      activeBg: "bg-brand-100 dark:bg-brand-900/40",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
+      activeColor: "text-brand-600 dark:text-brand-400",
+      inactiveColor: "text-ink-400",
     },
     {
       id: "family",
@@ -220,9 +220,9 @@ export default function PrivacySettings() {
       label: "Family Circle",
       desc: "Only approved family members and their descendants can read this.",
       activeBg: "bg-[var(--brand-soft)] dark:bg-[var(--brand-soft)]/20",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
       activeColor: "text-[var(--brand)]",
-      inactiveColor: "text-stone-400",
+      inactiveColor: "text-ink-400",
     },
     {
       id: "private",
@@ -230,9 +230,9 @@ export default function PrivacySettings() {
       label: "Private — Just Me",
       desc: "Completely personal. Only you can access this entry.",
       activeBg: "bg-rose-100 dark:bg-rose-950/40",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
       activeColor: "text-rose-600 dark:text-rose-400",
-      inactiveColor: "text-stone-400",
+      inactiveColor: "text-ink-400",
     },
   ];
 
@@ -243,9 +243,9 @@ export default function PrivacySettings() {
       label: "Public Profile",
       desc: "Your profile appears in search and the community discover page.",
       activeBg: "bg-emerald-100 dark:bg-emerald-950/40",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
       activeColor: "text-emerald-600 dark:text-emerald-400",
-      inactiveColor: "text-stone-400",
+      inactiveColor: "text-ink-400",
     },
     {
       id: "followers",
@@ -253,19 +253,19 @@ export default function PrivacySettings() {
       label: "Followers Only",
       desc: "Only people you follow back can see your profile details.",
       activeBg: "bg-[var(--brand-soft)] dark:bg-[var(--brand-soft)]/20",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
       activeColor: "text-[var(--brand)]",
-      inactiveColor: "text-stone-400",
+      inactiveColor: "text-ink-400",
     },
     {
       id: "private",
       icon: EyeOff,
       label: "Hidden Profile",
       desc: "Your profile is completely private. No public presence.",
-      activeBg: "bg-stone-200 dark:bg-stone-700/60",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
-      activeColor: "text-stone-600 dark:text-stone-300",
-      inactiveColor: "text-stone-400",
+      activeBg: "bg-ink-200 dark:bg-ink-700/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
+      activeColor: "text-ink-600 dark:text-ink-300",
+      inactiveColor: "text-ink-400",
     },
   ];
 
@@ -276,19 +276,19 @@ export default function PrivacySettings() {
       label: "Family Circle Access",
       desc: "Designated family members can access your vault as a legacy reader.",
       activeBg: "bg-amber-100 dark:bg-amber-950/40",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
       activeColor: "text-amber-600 dark:text-amber-400",
-      inactiveColor: "text-stone-400",
+      inactiveColor: "text-ink-400",
     },
     {
       id: "none",
       icon: Clock,
       label: "Time-Locked — Decide Later",
       desc: "No legacy access granted yet. You can update this at any time.",
-      activeBg: "bg-stone-200 dark:bg-stone-700/60",
-      inactiveBg: "bg-stone-100 dark:bg-stone-800/60",
-      activeColor: "text-stone-600 dark:text-stone-300",
-      inactiveColor: "text-stone-400",
+      activeBg: "bg-ink-200 dark:bg-ink-700/60",
+      inactiveBg: "bg-ink-100 dark:bg-ink-800/60",
+      activeColor: "text-ink-600 dark:text-ink-300",
+      inactiveColor: "text-ink-400",
     },
   ];
 
@@ -298,16 +298,16 @@ export default function PrivacySettings() {
       <header className="flex items-center gap-4 mb-7">
         <Link
           href="/settings"
-          className="w-10 h-10 rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-750
-            hover:bg-stone-50 dark:hover:bg-stone-750 flex items-center justify-center transition-colors shadow-sm shrink-0"
+          className="w-10 h-10 rounded-xl bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700
+            hover:bg-ink-50 dark:hover:bg-ink-700 flex items-center justify-center transition-colors shadow-sm shrink-0"
         >
-          <ChevronLeft size={20} className="text-stone-600 dark:text-stone-300" />
+          <ChevronLeft size={20} className="text-ink-600 dark:text-ink-300" />
         </Link>
         <div>
-          <h1 className="text-2xl font-black text-stone-850 dark:text-white tracking-tight">
+          <h1 className="text-2xl font-black text-ink-800 dark:text-white tracking-tight">
             Privacy Settings
           </h1>
-          <p className="text-xs font-semibold text-stone-400 dark:text-stone-500 mt-0.5">
+          <p className="text-xs font-semibold text-ink-400 dark:text-ink-500 mt-0.5">
             Control who sees your memories, profile, and legacy vault.
           </p>
         </div>
@@ -316,14 +316,14 @@ export default function PrivacySettings() {
       {/* ── Info Banner ─────────────────────── */}
       <div className="flex items-start gap-3 p-4 rounded-2xl bg-[var(--brand-soft)]/60 dark:bg-[var(--brand-soft)]/15 border border-[var(--brand)]/20 mb-6">
         <ShieldCheck size={18} className="text-[var(--brand)] shrink-0 mt-0.5" />
-        <p className="text-xs font-semibold text-stone-600 dark:text-stone-400 leading-relaxed">
+        <p className="text-xs font-semibold text-ink-600 dark:text-ink-400 leading-relaxed">
           Your privacy preferences apply to <strong className="text-[var(--brand)]">all new memories</strong> by
           default. You can always override visibility for any individual entry when creating it.
         </p>
       </div>
 
       {/* ── Master Card ─────────────────────── */}
-      <div className="bg-white/95 dark:bg-[#162033]/90 border border-stone-200/80 dark:border-stone-800 rounded-[2rem] shadow-xl overflow-hidden backdrop-blur-md">
+      <div className="bg-white/95 dark:bg-[#181C33]/90 border border-ink-200/80 dark:border-ink-800 rounded-[2rem] shadow-xl overflow-hidden backdrop-blur-md">
         <div className="p-6 md:p-8 space-y-7">
 
           {/* ── Section 1: Default Entry Privacy ─ */}
@@ -412,9 +412,9 @@ export default function PrivacySettings() {
             </div>
 
             {/* notice */}
-            <div className="flex items-start gap-2.5 mt-3 p-3 rounded-xl bg-stone-50 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/40">
-              <Info size={14} className="text-stone-400 shrink-0 mt-0.5" />
-              <p className="text-[11px] font-semibold text-stone-400 dark:text-stone-500 leading-snug">
+            <div className="flex items-start gap-2.5 mt-3 p-3 rounded-xl bg-ink-50 dark:bg-ink-900/40 border border-ink-200/60 dark:border-ink-800/40">
+              <Info size={14} className="text-ink-400 shrink-0 mt-0.5" />
+              <p className="text-[11px] font-semibold text-ink-400 dark:text-ink-500 leading-snug">
                 We never sell your data. Analytics data is fully anonymized and never linked to your
                 identity or stories.
               </p>
@@ -446,8 +446,8 @@ export default function PrivacySettings() {
             <div className="space-y-3">
               <ActionRow
                 icon={UserX}
-                iconBg="bg-stone-100 dark:bg-stone-800/60"
-                iconColor="text-stone-500 dark:text-stone-400"
+                iconBg="bg-ink-100 dark:bg-ink-800/60"
+                iconColor="text-ink-500 dark:text-ink-400"
                 title="Blocked Members"
                 desc="Manage people who cannot view or interact with your stories."
                 badge="0 blocked"
@@ -467,8 +467,8 @@ export default function PrivacySettings() {
         </div>
 
         {/* ── Save Footer ──────────────────────── */}
-        <div className="px-6 md:px-8 py-5 border-t border-stone-100 dark:border-stone-800/60 bg-stone-50/40 dark:bg-stone-900/20 flex items-center justify-between gap-4">
-          <p className="text-[11px] font-semibold text-stone-400 dark:text-stone-500 leading-snug max-w-xs">
+        <div className="px-6 md:px-8 py-5 border-t border-ink-100 dark:border-ink-800/60 bg-ink-50/40 dark:bg-ink-900/20 flex items-center justify-between gap-4">
+          <p className="text-[11px] font-semibold text-ink-400 dark:text-ink-500 leading-snug max-w-xs">
             Changes apply to all <strong>new</strong> memories. Existing entries keep their original visibility settings.
           </p>
           <button

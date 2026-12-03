@@ -123,7 +123,7 @@ export default function MediaGrid({ memory }) {
             <div 
               key={idx} 
               onClick={() => openLightbox(idx)}
-              className="group relative cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-900 h-full w-full"
+              className="group relative cursor-pointer overflow-hidden bg-ink-100 dark:bg-ink-900 h-full w-full"
             >
               {item.type === "video" ? (
                 <div className="relative flex h-full w-full items-center justify-center bg-black">
@@ -151,7 +151,7 @@ export default function MediaGrid({ memory }) {
           {/* Main item (large left) */}
           <div 
             onClick={() => openLightbox(0)}
-            className="group col-span-2 relative cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-900 h-full w-full"
+            className="group col-span-2 relative cursor-pointer overflow-hidden bg-ink-100 dark:bg-ink-900 h-full w-full"
           >
             {items[0].type === "video" ? (
               <div className="relative flex h-full w-full items-center justify-center bg-black">
@@ -177,7 +177,7 @@ export default function MediaGrid({ memory }) {
                 <div 
                   key={actualIdx} 
                   onClick={() => openLightbox(actualIdx)}
-                  className="group relative cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-900 h-full w-full"
+                  className="group relative cursor-pointer overflow-hidden bg-ink-100 dark:bg-ink-900 h-full w-full"
                 >
                   {item.type === "video" ? (
                     <div className="relative flex h-full w-full items-center justify-center bg-black">
@@ -208,7 +208,7 @@ export default function MediaGrid({ memory }) {
         {/* Main item (large left) */}
         <div 
           onClick={() => openLightbox(0)}
-          className="group col-span-2 relative cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-900 h-full w-full"
+          className="group col-span-2 relative cursor-pointer overflow-hidden bg-ink-100 dark:bg-ink-900 h-full w-full"
         >
           {items[0].type === "video" ? (
             <div className="relative flex h-full w-full items-center justify-center bg-black">
@@ -235,7 +235,7 @@ export default function MediaGrid({ memory }) {
               <div 
                 key={actualIdx} 
                 onClick={() => openLightbox(actualIdx)}
-                className="group relative cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-900 h-full w-full"
+                className="group relative cursor-pointer overflow-hidden bg-ink-100 dark:bg-ink-900 h-full w-full"
               >
                 {item.type === "video" ? (
                   <div className="relative flex h-full w-full items-center justify-center bg-black">
@@ -273,12 +273,12 @@ export default function MediaGrid({ memory }) {
         <div className="fixed inset-0 z-50 flex flex-col justify-between bg-black/95 select-none animate-fade-in">
           {/* Top Bar */}
           <div className="flex items-center justify-between p-4 z-10 bg-gradient-to-b from-black/80 to-transparent">
-            <span className="text-sm font-extrabold text-stone-300">
+            <span className="text-sm font-extrabold text-ink-300">
               {lightboxIndex + 1} of {items.length}
             </span>
             <button 
               onClick={() => setLightboxIndex(-1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-stone-900/60 text-white hover:bg-stone-850 hover:scale-105 transition"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-900/60 text-white hover:bg-ink-800 hover:scale-105 transition"
             >
               <X size={20} />
             </button>
@@ -290,7 +290,7 @@ export default function MediaGrid({ memory }) {
             {items.length > 1 && (
               <button 
                 onClick={prevSlide}
-                className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900/60 text-white hover:bg-stone-850 active:scale-95 transition"
+                className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-ink-900/60 text-white hover:bg-ink-800 active:scale-95 transition"
               >
                 <ChevronLeft size={24} />
               </button>
@@ -319,7 +319,7 @@ export default function MediaGrid({ memory }) {
             {items.length > 1 && (
               <button 
                 onClick={nextSlide}
-                className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900/60 text-white hover:bg-stone-850 active:scale-95 transition"
+                className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-ink-900/60 text-white hover:bg-ink-800 active:scale-95 transition"
               >
                 <ChevronRight size={24} />
               </button>
@@ -329,7 +329,7 @@ export default function MediaGrid({ memory }) {
           {/* Bottom Bar / Space */}
           <div className="h-16 flex items-center justify-center bg-gradient-to-t from-black/80 to-transparent">
             {items[lightboxIndex].name && (
-              <span className="text-xs font-bold text-stone-400">
+              <span className="text-xs font-bold text-ink-400">
                 {items[lightboxIndex].name}
               </span>
             )}

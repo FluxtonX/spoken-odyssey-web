@@ -35,7 +35,7 @@ export const FEATURES = [
 export const PRIVACY_OPTIONS = [
   { id: "private", icon: "🔒", label: "Private", color: "bg-purple-100 text-purple-700 border-purple-200", desc: "Only you can view this memory.", active: false },
   { id: "family", icon: "👨‍👩‍👧‍👦", label: "Family Only", color: "bg-amber-100 text-amber-700 border-amber-200", desc: "Visible only to family members you have added.", active: true },
-  { id: "selected", icon: "👥", label: "Selected Members", color: "bg-blue-100 text-blue-700 border-blue-200", desc: "Share with specific people you choose.", active: false },
+  { id: "selected", icon: "👥", label: "Selected Members", color: "bg-brand-100 text-brand-700 border-brand-200", desc: "Share with specific people you choose.", active: false },
   { id: "public", icon: "🌍", label: "Public", color: "bg-emerald-100 text-emerald-700 border-emerald-200", desc: "Post memories to your public profile and feed.", active: false },
 ];
 

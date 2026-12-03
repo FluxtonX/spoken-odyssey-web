@@ -26,25 +26,25 @@ import {
 } from "@/services/backend";
 
 const NOTIFICATION_ICONS = {
-  FOLLOW: { bg: "bg-blue-500 text-white", initials: "👤" },
+  FOLLOW: { bg: "bg-brand-500 text-white", initials: "👤" },
   MEMORY_LIKE: { bg: "bg-rose-500 text-white", initials: "❤️" },
   MEMORY_COMMENT: { bg: "bg-teal-500 text-white", initials: "💬" },
-  COMMENT_REPLY: { bg: "bg-indigo-600 text-white", initials: "↩️" },
+  COMMENT_REPLY: { bg: "bg-brand-600 text-white", initials: "↩️" },
   COMMENT_REACTION: { bg: "bg-pink-500 text-white", initials: "❤️" },
-  MEMORY_TAGGED: { bg: "bg-indigo-600 text-white", initials: "🏷️" },
+  MEMORY_TAGGED: { bg: "bg-brand-600 text-white", initials: "🏷️" },
   MEMORY_SHARED: { bg: "bg-[#4A3AFF] text-white", initials: "📤" },
   NEW_USER_NEARBY: { bg: "bg-cyan-500 text-white", initials: "🌍" },
   FAMILY_INVITE_SENT: { bg: "bg-amber-500 text-white", initials: "💌" },
-  FAMILY_INVITE_ACCEPTED: { bg: "bg-indigo-500 text-white", initials: "🤝" },
+  FAMILY_INVITE_ACCEPTED: { bg: "bg-brand-500 text-white", initials: "🤝" },
   FAMILY_INVITE_APPROVED: { bg: "bg-emerald-500 text-white", initials: "✅" },
   FAMILY_INVITE_DECLINED: { bg: "bg-red-500 text-white", initials: "🚫" },
   FAMILY_MEMBER_CONNECTED: { bg: "bg-emerald-600 text-white", initials: "🏡" },
   FAMILY_MEMORY_SHARED: { bg: "bg-purple-500 text-white", initials: "📖" },
-  SYSTEM: { bg: "bg-slate-700 text-white", initials: "⚙" },
+  SYSTEM: { bg: "bg-ink-700 text-white", initials: "⚙" },
   BILLING: { bg: "bg-purple-600 text-white", initials: "💳" },
   AI_SUMMARY: { bg: "bg-gradient-to-r from-[#4A3AFF] to-[#6366F1] text-white", initials: "✨" },
   SECURITY: { bg: "bg-amber-600 text-white", initials: "🔒" },
-  SECURITY_NEW_DEVICE: { bg: "bg-indigo-600 text-white", initials: "💻" },
+  SECURITY_NEW_DEVICE: { bg: "bg-brand-600 text-white", initials: "💻" },
   SECURITY_TOTP_ENABLED: { bg: "bg-[#4A3AFF] text-white", initials: "📱" },
   SECURITY_PASSKEY_ADDED: { bg: "bg-emerald-600 text-white", initials: "🔑" },
   SECURITY_2FA_DISABLED: { bg: "bg-red-600 text-white", initials: "🛡️" },
@@ -303,7 +303,7 @@ export default function NotificationsPage() {
           <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <h1 className="text-[32px] md:text-[36px] font-bold text-stone-900 dark:text-white tracking-tight leading-tight">
+                <h1 className="text-[32px] md:text-[36px] font-bold text-ink-900 dark:text-white tracking-tight leading-tight">
                   Notifications
                 </h1>
                 {unreadCount > 0 && (
@@ -312,7 +312,7 @@ export default function NotificationsPage() {
                   </span>
                 )}
               </div>
-              <p className="text-stone-500 dark:text-stone-400 font-medium text-[15px] mt-1">
+              <p className="text-ink-500 dark:text-ink-400 font-medium text-[15px] mt-1">
                 Updates from your memories, family, and platform
               </p>
             </div>
@@ -321,7 +321,7 @@ export default function NotificationsPage() {
               <button 
                 onClick={handleMarkAllRead}
                 disabled={unreadCount === 0}
-                className="bg-white/80 dark:bg-slate-900/80 border border-[#C7D2FE]/70 dark:border-slate-800 text-stone-800 dark:text-stone-200 px-4 py-2.5 rounded-[14px] font-bold text-xs transition-all shadow-xs hover:bg-[#EEF2FF] flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-white/80 dark:bg-ink-900/80 border border-[#DADDE9]/70 dark:border-ink-800 text-ink-800 dark:text-ink-200 px-4 py-2.5 rounded-[14px] font-bold text-xs transition-all shadow-xs hover:bg-[#F3F2FF] flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Check size={16} strokeWidth={2.5} />
                 <span>Mark all read</span>
@@ -329,7 +329,7 @@ export default function NotificationsPage() {
 
               <button 
                 onClick={() => setIsPreferencesOpen(true)}
-                className="bg-white/80 dark:bg-slate-900/80 border border-[#C7D2FE]/70 dark:border-slate-800 text-stone-800 dark:text-stone-200 p-2.5 rounded-[14px] transition-all shadow-xs hover:bg-[#EEF2FF] flex items-center justify-center cursor-pointer"
+                className="bg-white/80 dark:bg-ink-900/80 border border-[#DADDE9]/70 dark:border-ink-800 text-ink-800 dark:text-ink-200 p-2.5 rounded-[14px] transition-all shadow-xs hover:bg-[#F3F2FF] flex items-center justify-center cursor-pointer"
                 title="Notification Settings"
               >
                 <Settings size={18} />
@@ -338,7 +338,7 @@ export default function NotificationsPage() {
           </motion.div>
 
           {/* Filter Tab Bar */}
-          <motion.div variants={fadeInUp} className="bg-white/80 dark:bg-slate-900/80 border border-[#C7D2FE]/70 dark:border-slate-800 p-1.5 rounded-[20px] inline-flex items-center gap-1.5 mb-8 overflow-x-auto max-w-full shadow-xs">
+          <motion.div variants={fadeInUp} className="bg-white/80 dark:bg-ink-900/80 border border-[#DADDE9]/70 dark:border-ink-800 p-1.5 rounded-[20px] inline-flex items-center gap-1.5 mb-8 overflow-x-auto max-w-full shadow-xs">
             {[
               { id: "All", label: "All" },
               { id: "Unread", label: "Unread", count: unreadCount },
@@ -353,7 +353,7 @@ export default function NotificationsPage() {
                 className={`px-6 py-2.5 rounded-[14px] text-[14px] font-bold transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                   activeFilter === tab.id 
                   ? "bg-[#4A3AFF] text-white shadow-md" 
-                  : "text-[#3F436E] dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-[#EEF2FF] dark:hover:bg-slate-800"
+                  : "text-[#3F436E] dark:text-ink-300 hover:text-ink-900 dark:hover:text-white hover:bg-[#F3F2FF] dark:hover:bg-ink-800"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -371,7 +371,7 @@ export default function NotificationsPage() {
           {/* Notification List */}
           <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-3 max-w-5xl">
             {filteredNotifications.length === 0 ? (
-              <div className="figma-card p-12 text-center text-stone-500 font-medium">
+              <div className="figma-card p-12 text-center text-ink-500 font-medium">
                 No notifications in this filter category.
               </div>
             ) : (
@@ -382,7 +382,7 @@ export default function NotificationsPage() {
                     key={notif.id}
                     variants={fadeInUp}
                     className={`figma-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200 hover:shadow-md relative overflow-hidden ${
-                      !notif.isRead ? "ring-1 ring-[#4A3AFF]/30 bg-white/90 dark:bg-slate-900/90" : ""
+                      !notif.isRead ? "ring-1 ring-[#4A3AFF]/30 bg-white/90 dark:bg-ink-900/90" : ""
                     }`}
                     onClick={() => !notif.isRead && handleMarkAsRead(notif.id)}
                   >
@@ -401,16 +401,16 @@ export default function NotificationsPage() {
 
                       {/* Notification Info */}
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-bold text-[15px] text-stone-900 dark:text-white leading-tight">
+                        <h3 className="font-bold text-[15px] text-ink-900 dark:text-white leading-tight">
                           {notif.title}
                         </h3>
                         {notif.message && (
-                          <p className="text-[13px] font-medium text-stone-600 dark:text-stone-300 mt-1 leading-relaxed">
+                          <p className="text-[13px] font-medium text-ink-600 dark:text-ink-300 mt-1 leading-relaxed">
                             {notif.message}
                           </p>
                         )}
                         <div className="flex items-center gap-3 mt-2">
-                          <span className="text-[11px] font-medium text-stone-400 dark:text-stone-500">
+                          <span className="text-[11px] font-medium text-ink-400 dark:text-ink-500">
                             {formatTime(notif.createdAt)}
                           </span>
                           <button 
@@ -446,7 +446,7 @@ export default function NotificationsPage() {
                                 window.location.href = notif.actionUrl;
                               }
                             }}
-                            className="text-[12px] font-bold text-[#4A3AFF] dark:text-indigo-400 hover:underline inline-flex items-center gap-0.5 cursor-pointer bg-transparent border-0 p-0"
+                            className="text-[12px] font-bold text-[#4A3AFF] dark:text-brand-400 hover:underline inline-flex items-center gap-0.5 cursor-pointer bg-transparent border-0 p-0"
                           >
                             <span>View</span>
                             <ChevronRight size={12} />
@@ -461,7 +461,7 @@ export default function NotificationsPage() {
                         e.stopPropagation();
                         handleDelete(notif.id);
                       }}
-                      className="text-stone-400 hover:text-red-500 transition-colors cursor-pointer p-1 rounded-full hover:bg-stone-100 dark:hover:bg-slate-800"
+                      className="text-ink-400 hover:text-red-500 transition-colors cursor-pointer p-1 rounded-full hover:bg-ink-100 dark:hover:bg-ink-800"
                       title="Delete notification"
                     >
                       <X size={16} />
@@ -477,15 +477,15 @@ export default function NotificationsPage() {
 
       {/* Notification Preferences Settings Modal */}
       {isPreferencesOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-          <div className="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 rounded-[28px] w-full max-w-md p-6 shadow-2xl relative max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
+          <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-[28px] w-full max-w-md p-6 shadow-2xl relative max-h-[85vh] flex flex-col">
             
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-stone-100 dark:border-slate-800 shrink-0">
-              <h3 className="font-bold text-lg text-stone-900 dark:text-white">Notification Preferences</h3>
+            <div className="flex items-center justify-between pb-4 border-b border-ink-100 dark:border-ink-800 shrink-0">
+              <h3 className="font-bold text-lg text-ink-900 dark:text-white">Notification Preferences</h3>
               <button 
                 onClick={() => setIsPreferencesOpen(false)}
-                className="text-stone-400 hover:text-stone-700 dark:hover:text-white transition-colors cursor-pointer p-1 rounded-full hover:bg-stone-100 dark:hover:bg-slate-800"
+                className="text-ink-400 hover:text-ink-700 dark:hover:text-white transition-colors cursor-pointer p-1 rounded-full hover:bg-ink-100 dark:hover:bg-ink-800"
               >
                 <X size={20} />
               </button>
@@ -495,22 +495,22 @@ export default function NotificationsPage() {
             <div className="overflow-y-auto py-4 space-y-6 flex-1 pr-1 custom-scrollbar">
               {preferences.map((cat) => (
                 <div key={cat.group} className="space-y-3">
-                  <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-stone-400 dark:text-stone-500">
+                  <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-ink-400 dark:text-ink-500">
                     {cat.group}
                   </h4>
                   <div className="space-y-3">
                     {cat.items.map((item) => (
-                      <div key={item.id} className="flex items-center justify-between p-3.5 rounded-2xl bg-stone-50/60 dark:bg-slate-800/50 border border-stone-100 dark:border-slate-800">
+                      <div key={item.id} className="flex items-center justify-between p-3.5 rounded-2xl bg-ink-50/60 dark:bg-ink-800/50 border border-ink-100 dark:border-ink-800">
                         <div>
-                          <p className="text-xs font-bold text-stone-900 dark:text-white">{item.title}</p>
-                          <p className="text-[11px] font-medium text-stone-400 dark:text-stone-500 mt-0.5">{item.description}</p>
+                          <p className="text-xs font-bold text-ink-900 dark:text-white">{item.title}</p>
+                          <p className="text-[11px] font-medium text-ink-400 dark:text-ink-500 mt-0.5">{item.description}</p>
                         </div>
 
                         {/* Custom Toggle Switch */}
                         <button 
                           onClick={() => togglePreference(cat.group, item.id)}
                           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer shrink-0 ${
-                            item.enabled ? "bg-[#4A3AFF]" : "bg-stone-200 dark:bg-slate-700"
+                            item.enabled ? "bg-[#4A3AFF]" : "bg-ink-200 dark:bg-ink-700"
                           }`}
                         >
                           <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
@@ -525,11 +525,11 @@ export default function NotificationsPage() {
             </div>
 
             {/* Modal Footer Button */}
-            <div className="pt-4 border-t border-stone-100 dark:border-slate-800 shrink-0">
+            <div className="pt-4 border-t border-ink-100 dark:border-ink-800 shrink-0">
               <button
                 type="button"
                 onClick={handleSavePreferences}
-                className="w-full py-3.5 bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white font-bold rounded-2xl shadow-md transition-all active:scale-95 cursor-pointer text-sm"
+                className="w-full py-3.5 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-2xl shadow-md transition-all active:scale-95 cursor-pointer text-sm"
               >
                 Save Preferences
               </button>

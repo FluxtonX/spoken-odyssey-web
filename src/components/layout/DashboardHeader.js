@@ -336,10 +336,10 @@ export default function DashboardHeader({ onSearchChange }) {
     searchResults.memories.length + searchResults.albums.length + searchResults.people.length;
 
   return (
-    <div className="w-full border-b border-[#C7D2FE]/30 pb-4 mb-8 flex items-center justify-between gap-4">
+    <div className="mb-8 flex w-full items-center justify-between gap-4 border-b border-ink-900/[0.06] pb-5">
       {/* Search bar with live auto-complete popover */}
       <div className="relative flex items-center flex-1 max-w-[220px] xs:max-w-xs sm:max-w-md" ref={searchRef}>
-        <Search className="absolute left-3.5 text-[#4A3AFF]/80 pointer-events-none" size={16} />
+        <Search className="pointer-events-none absolute left-4 text-ink-400" size={16} />
         <input 
           type="text" 
           value={searchQuery}
@@ -347,13 +347,13 @@ export default function DashboardHeader({ onSearchChange }) {
           onChange={handleInputChange}
           onFocus={() => searchQuery.trim() && setShowSearchDropdown(true)}
           onKeyDown={handleSearchKeyPress}
-          className="pl-10 pr-8 py-2 w-full rounded-full border border-[#C7D2FE]/60 bg-white/60 backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.8)] focus:outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20 text-sm transition-all text-stone-800 placeholder-stone-400 font-medium"
+          className="h-11 pl-11 pr-9 w-full rounded-full border border-ink-900/[0.08] bg-white shadow-[var(--shadow-xs)] focus:outline-none focus:border-brand-500/50 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] focus:ring-[var(--brand)]/20 text-sm transition-all text-ink-800 placeholder-ink-400 font-medium"
         />
 
         {searchQuery && (
           <button 
             onClick={() => { setSearchQuery(""); setShowSearchDropdown(false); if (onSearchChange) onSearchChange(""); }}
-            className="absolute right-3 text-stone-400 hover:text-stone-600 transition"
+            className="absolute right-3 text-ink-400 hover:text-ink-600 transition"
           >
             <X size={14} />
           </button>
@@ -361,23 +361,23 @@ export default function DashboardHeader({ onSearchChange }) {
 
         {/* Live Auto-complete Dropdown Popover */}
         {showSearchDropdown && searchQuery.trim().length > 0 && (
-          <div className="absolute top-full left-0 right-0 mt-2.5 dropdown-menu animate-fade-in z-50 bg-white/95 dark:bg-slate-900/95 border border-[#C7D2FE]/80 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[420px] overflow-y-auto">
+          <div className="absolute top-full left-0 right-0 mt-2.5 dropdown-menu animate-scale-up z-50 overflow-hidden max-h-[420px] overflow-y-auto">
             {isSearching ? (
-              <div className="flex items-center justify-center p-6 gap-2 text-stone-400 text-xs font-semibold">
+              <div className="flex items-center justify-center p-6 gap-2 text-ink-400 text-xs font-semibold">
                 <Loader2 size={16} className="animate-spin text-[#4A3AFF]" />
                 <span>Searching your Odyssey...</span>
               </div>
             ) : totalResultsCount === 0 ? (
-              <div className="p-6 text-center text-stone-400 text-xs font-semibold">
+              <div className="p-6 text-center text-ink-400 text-xs font-semibold">
                 No matching memories, albums, or people found for &quot;{searchQuery}&quot;
               </div>
             ) : (
-              <div className="py-2 divide-y divide-stone-100 dark:divide-slate-800/60">
+              <div className="py-2 divide-y divide-ink-100 dark:divide-ink-800/60">
                 {/* 1. People / Family Section */}
                 {searchResults.people.length > 0 && (
                   <div className="p-2">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-stone-400 dark:text-stone-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <User size={12} className="text-[#0ea5e9]" />
+                    <div className="px-3 py-1.5 text-[10px] font-black text-ink-400 dark:text-ink-500 uppercase tracking-widest flex items-center gap-1.5">
+                      <User size={12} className="text-brand-500" />
                       <span>People & Family</span>
                     </div>
                     {searchResults.people.map((person) => (
@@ -387,22 +387,22 @@ export default function DashboardHeader({ onSearchChange }) {
                           setShowSearchDropdown(false);
                           router.push(`/people/${person.id || "p1"}`);
                         }}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#EEF2FF]/60 dark:hover:bg-slate-800/60 transition cursor-pointer"
+                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-ink-900/[0.04] dark:hover:bg-ink-800/60 transition cursor-pointer"
                       >
                         <img 
                           src={person.avatar || person.photoURL || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150"} 
                           alt={person.name} 
-                          className="w-8 h-8 rounded-full object-cover border border-[#C7D2FE]/60" 
+                          className="w-8 h-8 rounded-full object-cover border border-[#DADDE9]/60" 
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="font-bold text-[13px] text-stone-800 dark:text-white truncate leading-tight">
+                          <p className="font-bold text-[13px] text-ink-800 dark:text-white truncate leading-tight">
                             <HighlightText text={person.name} query={searchQuery} />
                           </p>
-                          <p className="text-[11px] text-stone-400 dark:text-stone-500 truncate">
+                          <p className="text-[11px] text-ink-400 dark:text-ink-500 truncate">
                             <HighlightText text={person.role || person.profession || person.location || "Family Member"} query={searchQuery} />
                           </p>
                         </div>
-                        <ChevronRight size={14} className="text-stone-300" />
+                        <ChevronRight size={14} className="text-ink-300" />
                       </div>
                     ))}
                   </div>
@@ -411,7 +411,7 @@ export default function DashboardHeader({ onSearchChange }) {
                 {/* 2. Memories Section */}
                 {searchResults.memories.length > 0 && (
                   <div className="p-2">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-stone-400 dark:text-stone-500 uppercase tracking-widest flex items-center gap-1.5">
+                    <div className="px-3 py-1.5 text-[10px] font-black text-ink-400 dark:text-ink-500 uppercase tracking-widest flex items-center gap-1.5">
                       <BookOpen size={12} className="text-[#4A3AFF]" />
                       <span>Memories & Timeline</span>
                     </div>
@@ -426,30 +426,30 @@ export default function DashboardHeader({ onSearchChange }) {
                             router.push(`/discover?query=${encodeURIComponent(searchQuery)}`);
                           }
                         }}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#EEF2FF]/60 dark:hover:bg-slate-800/60 transition cursor-pointer"
+                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-ink-900/[0.04] dark:hover:bg-ink-800/60 transition cursor-pointer"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-[#EEF2FF] dark:bg-slate-800 flex items-center justify-center text-[#4A3AFF] shrink-0 font-bold text-xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#F3F2FF] dark:bg-ink-800 flex items-center justify-center text-[#4A3AFF] shrink-0 font-bold text-xs">
                           {mem.type === "voice" ? "🎙️" : mem.type === "photo" ? "📸" : "📝"}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-bold text-[13px] text-stone-800 dark:text-white truncate leading-tight">
+                          <p className="font-bold text-[13px] text-ink-800 dark:text-white truncate leading-tight">
                             <HighlightText text={mem.title} query={searchQuery} />
                           </p>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             {mem.date && (
                               <>
-                                <CalendarDays size={10} className="text-stone-400" />
-                                <span className="text-[10px] text-stone-400 dark:text-stone-500">
+                                <CalendarDays size={10} className="text-ink-400" />
+                                <span className="text-[10px] text-ink-400 dark:text-ink-500">
                                   {formatSearchDate(mem.date)}
                                 </span>
                               </>
                             )}
                           </div>
-                          <p className="text-[11px] text-stone-400 dark:text-stone-500 truncate mt-0.5">
+                          <p className="text-[11px] text-ink-400 dark:text-ink-500 truncate mt-0.5">
                             <HighlightText text={mem.description || "Memory"} query={searchQuery} />
                           </p>
                         </div>
-                        <ChevronRight size={14} className="text-stone-300" />
+                        <ChevronRight size={14} className="text-ink-300" />
                       </div>
                     ))}
                   </div>
@@ -458,7 +458,7 @@ export default function DashboardHeader({ onSearchChange }) {
                 {/* 3. Albums Section */}
                 {searchResults.albums.length > 0 && (
                   <div className="p-2">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-stone-400 dark:text-stone-500 uppercase tracking-widest flex items-center gap-1.5">
+                    <div className="px-3 py-1.5 text-[10px] font-black text-ink-400 dark:text-ink-500 uppercase tracking-widest flex items-center gap-1.5">
                       <ImageIcon size={12} className="text-[#f59e0b]" />
                       <span>Albums</span>
                     </div>
@@ -473,20 +473,20 @@ export default function DashboardHeader({ onSearchChange }) {
                             router.push(`/albums?query=${encodeURIComponent(searchQuery)}`);
                           }
                         }}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#EEF2FF]/60 dark:hover:bg-slate-800/60 transition cursor-pointer"
+                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-ink-900/[0.04] dark:hover:bg-ink-800/60 transition cursor-pointer"
                       >
                         <div className="w-8 h-8 rounded-lg bg-[#FEF3C7] dark:bg-amber-950/40 flex items-center justify-center text-[#f59e0b] shrink-0 font-bold text-xs">
                           📁
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-bold text-[13px] text-stone-800 dark:text-white truncate leading-tight">
+                          <p className="font-bold text-[13px] text-ink-800 dark:text-white truncate leading-tight">
                             <HighlightText text={album.title} query={searchQuery} />
                           </p>
-                          <p className="text-[11px] text-stone-400 dark:text-stone-500 truncate">
+                          <p className="text-[11px] text-ink-400 dark:text-ink-500 truncate">
                             <HighlightText text={album.subtitle || "Album Collection"} query={searchQuery} />
                           </p>
                         </div>
-                        <ChevronRight size={14} className="text-stone-300" />
+                        <ChevronRight size={14} className="text-ink-300" />
                       </div>
                     ))}
                   </div>
@@ -496,7 +496,7 @@ export default function DashboardHeader({ onSearchChange }) {
                 <Link
                   href={`/search?query=${encodeURIComponent(searchQuery)}`}
                   onClick={() => setShowSearchDropdown(false)}
-                  className="block w-full py-2.5 text-center text-xs font-bold text-[#4A3AFF] hover:bg-[#EEF2FF]/50 dark:hover:bg-slate-800 transition cursor-pointer"
+                  className="block w-full py-2.5 text-center text-xs font-bold text-[#4A3AFF] hover:bg-[#F3F2FF]/50 dark:hover:bg-ink-800 transition cursor-pointer"
                 >
                   View all results for &quot;{searchQuery}&quot; &rarr;
                 </Link>
@@ -512,22 +512,22 @@ export default function DashboardHeader({ onSearchChange }) {
         <div className="relative" ref={notifRef}>
           <button 
             onClick={() => setShowNotifications(!showNotifications)}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#C7D2FE]/40 bg-white/40 backdrop-blur-md shadow-sm hover:bg-stone-50 transition active:scale-95 cursor-pointer" 
+            className="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink-900/[0.08] bg-white shadow-[var(--shadow-xs)] transition hover:border-ink-900/15 hover:bg-ink-50 active:scale-95" 
             aria-label="Notifications"
           >
-            <Bell size={18} className="text-stone-600 dark:text-stone-300" />
+            <Bell size={18} strokeWidth={1.8} className="text-ink-700" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-[#4A3AFF] text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white shadow-xs">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-semibold text-white ring-2 ring-white">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
           </button>
           
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-84 dropdown-menu animate-fade-in z-50 bg-white dark:bg-slate-900 border border-[#C7D2FE]/70 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
-              <div className="p-4 border-b border-stone-100 dark:border-slate-800 flex items-center justify-between">
+            <div className="absolute right-0 z-50 mt-2.5 w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden dropdown-menu animate-scale-up origin-top-right">
+              <div className="p-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-stone-900 dark:text-white text-[15px]">Notifications</h3>
+                  <h3 className="font-bold text-ink-900 dark:text-white text-[15px]">Notifications</h3>
                   {unreadCount > 0 && (
                     <span className="px-2 py-0.5 rounded-full bg-[#4A3AFF] text-white text-[10px] font-bold">
                       {unreadCount} new
@@ -537,15 +537,15 @@ export default function DashboardHeader({ onSearchChange }) {
                 {unreadCount > 0 && (
                   <button 
                     onClick={handleHeaderMarkAllRead}
-                    className="text-xs text-[#4A3AFF] dark:text-indigo-400 font-bold hover:underline cursor-pointer"
+                    className="text-xs text-[#4A3AFF] dark:text-brand-400 font-bold hover:underline cursor-pointer"
                   >
                     Mark all read
                   </button>
                 )}
               </div>
-              <div className="max-h-[320px] overflow-y-auto divide-y divide-stone-100 dark:divide-slate-800/60">
+              <div className="max-h-[320px] overflow-y-auto divide-y divide-ink-100 dark:divide-ink-800/60">
                 {notifications.length === 0 ? (
-                  <div className="p-6 text-center text-xs font-medium text-stone-500">
+                  <div className="p-6 text-center text-xs font-medium text-ink-500">
                     No recent notifications
                   </div>
                 ) : (
@@ -553,23 +553,23 @@ export default function DashboardHeader({ onSearchChange }) {
                     <div 
                       key={notif.id} 
                       onClick={() => handleNotificationItemClick(notif)}
-                      className={`flex gap-3 p-4 hover:bg-stone-50/80 dark:hover:bg-slate-800/60 transition cursor-pointer ${
-                        !notif.isRead ? 'bg-[#EEF2FF]/40 dark:bg-slate-800/40' : ''
+                      className={`flex gap-3 p-4 hover:bg-ink-50/80 dark:hover:bg-ink-800/60 transition cursor-pointer ${
+                        !notif.isRead ? 'bg-[#F3F2FF]/40 dark:bg-ink-800/40' : ''
                       }`}
                     >
                       <div className="pt-1.5 shrink-0">
                         <div className={`h-2 w-2 rounded-full ${!notif.isRead ? 'bg-[#4A3AFF]' : 'bg-transparent'}`} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className={`text-[13px] leading-snug ${!notif.isRead ? 'text-stone-900 dark:text-white font-bold' : 'text-stone-700 dark:text-stone-300 font-medium'}`}>
+                        <p className={`text-[13px] leading-snug ${!notif.isRead ? 'text-ink-900 dark:text-white font-bold' : 'text-ink-700 dark:text-ink-300 font-medium'}`}>
                           {notif.title}
                         </p>
                         {notif.message && (
-                          <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                          <p className="text-[11px] text-ink-500 dark:text-ink-400 truncate mt-0.5">
                             {notif.message}
                           </p>
                         )}
-                        <p className="text-[10px] font-semibold text-stone-400 mt-1">
+                        <p className="text-[10px] font-semibold text-ink-400 mt-1">
                           {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
@@ -580,7 +580,7 @@ export default function DashboardHeader({ onSearchChange }) {
               <Link 
                 href="/notifications" 
                 onClick={() => setShowNotifications(false)}
-                className="block w-full py-3 text-center text-xs font-bold text-[#4A3AFF] hover:text-[#3b2dd1] dark:text-indigo-400 hover:bg-[#EEF2FF]/40 dark:hover:bg-slate-800 border-t border-stone-100 dark:border-slate-800 transition cursor-pointer"
+                className="block w-full py-3 text-center text-xs font-bold text-[#4A3AFF] hover:text-[#3A2AE6] dark:text-brand-400 hover:bg-[#F3F2FF]/40 dark:hover:bg-ink-800 border-t border-ink-100 dark:border-ink-800 transition cursor-pointer"
               >
                 View all notifications &rarr;
               </Link>
@@ -592,7 +592,7 @@ export default function DashboardHeader({ onSearchChange }) {
         <div className="relative" ref={profileRef}>
           <button 
             onClick={() => setShowProfileMenu(!showProfileMenu)}
-            className="flex items-center gap-2 pl-1.5 pr-2 sm:pr-4 py-1.5 rounded-full border border-[#C7D2FE]/40 bg-white/40 backdrop-blur-md shadow-sm hover:bg-stone-50 transition active:scale-95 cursor-pointer"
+            className="flex h-11 items-center gap-2 rounded-full border border-ink-900/[0.08] bg-white py-1 pl-1 pr-2 shadow-[var(--shadow-xs)] transition hover:border-ink-900/15 hover:bg-ink-50 active:scale-95 sm:pr-3.5"
           >
             <img 
               src={userAvatar} 
@@ -600,32 +600,32 @@ export default function DashboardHeader({ onSearchChange }) {
               onError={(e) => {
                 e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=4A3AFF&color=fff`;
               }}
-              className="h-8 w-8 rounded-full object-cover border border-[#C7D2FE] shrink-0" 
+              className="h-9 w-9 shrink-0 rounded-full object-cover" 
             />
-            <span className="text-sm font-semibold text-stone-700 dark:text-stone-200 hidden sm:block truncate max-w-[120px]">{displayName}</span>
-            <ChevronRight size={14} className="text-stone-400 rotate-90 ml-0.5" />
+            <span className="text-sm font-semibold text-ink-700 dark:text-ink-200 hidden sm:block truncate max-w-[120px]">{displayName}</span>
+            <ChevronRight size={14} className="text-ink-400 rotate-90 ml-0.5" />
           </button>
 
           {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-56 dropdown-menu animate-fade-in z-50 py-2 bg-white dark:bg-slate-900 border border-[#C7D2FE]/70 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-stone-100 dark:border-slate-800 flex items-center gap-3">
+            <div className="absolute right-0 z-50 mt-2.5 w-60 overflow-hidden py-1.5 dropdown-menu animate-scale-up origin-top-right">
+              <div className="px-4 py-3 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
                 <img 
                   src={userAvatar} 
                   alt={displayName} 
                   onError={(e) => {
                     e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=4A3AFF&color=fff`;
                   }}
-                  className="h-9 w-9 rounded-full object-cover border border-[#C7D2FE] shrink-0" 
+                  className="h-9 w-9 rounded-full object-cover border border-[#DADDE9] shrink-0" 
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-sm text-stone-900 dark:text-white truncate leading-tight">{displayName}</p>
-                  {displayEmail && <p className="text-xs text-stone-400 dark:text-stone-500 truncate mt-0.5">{displayEmail}</p>}
+                  <p className="font-bold text-sm text-ink-900 dark:text-white truncate leading-tight">{displayName}</p>
+                  {displayEmail && <p className="text-xs text-ink-400 dark:text-ink-500 truncate mt-0.5">{displayEmail}</p>}
                 </div>
               </div>
-              <Link href="/profile" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-slate-800 transition font-medium">View Profile</Link>
-              <Link href="/settings" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-slate-800 transition border-t border-stone-100 dark:border-slate-800/80 font-medium">Settings</Link>
-              <Link href="/help" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-slate-800 transition border-t border-stone-100 dark:border-slate-800/80 font-medium">Help</Link>
-              <button onClick={handleSignOut} className="w-full text-left flex items-center px-4 py-2.5 text-[14px] text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition border-t border-stone-100 dark:border-slate-800/80 font-medium cursor-pointer">Sign Out</button>
+              <Link href="/profile" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition font-medium">View Profile</Link>
+              <Link href="/settings" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition border-t border-ink-100 dark:border-ink-800/80 font-medium">Settings</Link>
+              <Link href="/support" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition border-t border-ink-100 dark:border-ink-800/80 font-medium">Help</Link>
+              <button onClick={handleSignOut} className="w-full text-left flex items-center px-4 py-2.5 text-[14px] text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition border-t border-ink-100 dark:border-ink-800/80 font-medium cursor-pointer">Sign Out</button>
             </div>
           )}
         </div>
@@ -635,7 +635,7 @@ export default function DashboardHeader({ onSearchChange }) {
       {liveToast && (
         <div 
           onClick={() => handleNotificationItemClick(liveToast)}
-          className="fixed top-5 right-5 z-50 flex items-center gap-3 p-4 bg-stone-900/95 text-white backdrop-blur-md border border-[#4A3AFF]/50 rounded-2xl shadow-2xl animate-fade-in max-w-sm cursor-pointer hover:bg-stone-900 transition-all active:scale-95"
+          className="fixed top-5 right-5 z-[60] flex items-center gap-3 p-4 bg-ink-950/95 text-white backdrop-blur-xl border border-white/10 rounded-2xl shadow-[var(--shadow-lg)] animate-fade-in max-w-sm cursor-pointer hover:bg-ink-900 transition-all active:scale-95"
         >
           <div className="w-10 h-10 rounded-full bg-[#4A3AFF] flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
             <Sparkles size={18} className="text-white animate-pulse" />
@@ -643,7 +643,7 @@ export default function DashboardHeader({ onSearchChange }) {
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
               <p className="font-extrabold text-xs text-[#818cf8] uppercase tracking-wider">{liveToast.title}</p>
-              <span className="text-[10px] text-stone-400 font-semibold">Just now</span>
+              <span className="text-[10px] text-ink-400 font-semibold">Just now</span>
             </div>
             <p className="font-semibold text-xs text-white leading-snug mt-0.5 truncate">{liveToast.message}</p>
           </div>
@@ -652,7 +652,7 @@ export default function DashboardHeader({ onSearchChange }) {
               e.stopPropagation();
               setLiveToast(null);
             }}
-            className="text-stone-400 hover:text-white transition p-1 rounded-full hover:bg-stone-800 shrink-0 cursor-pointer"
+            className="text-ink-400 hover:text-white transition p-1 rounded-full hover:bg-ink-800 shrink-0 cursor-pointer"
           >
             <X size={16} />
           </button>

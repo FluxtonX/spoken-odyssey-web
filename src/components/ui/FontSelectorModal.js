@@ -17,7 +17,7 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-ink-950/55 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-4">
       {/* Backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -28,11 +28,11 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
         <header className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
           <div>
             <h3 className="text-lg font-black text-[var(--ink)] dark:text-white">Select Font Style</h3>
-            <p className="text-xs font-semibold text-stone-500">Pick a typography for your text post</p>
+            <p className="text-xs font-semibold text-ink-500">Pick a typography for your text post</p>
           </div>
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--background)] text-stone-500 hover:bg-[var(--border)] transition active:scale-95"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--background)] text-ink-500 hover:bg-[var(--border)] transition active:scale-95"
             aria-label="Close font selector"
           >
             <X size={18} />
@@ -48,7 +48,7 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black whitespace-nowrap transition ${
                 activeTab === cat
                   ? "bg-[var(--brand)] text-white shadow-sm"
-                  : "bg-[var(--surface)] text-stone-600 hover:bg-[var(--surface-hover)] border border-[var(--border)]"
+                  : "bg-[var(--surface)] text-ink-600 hover:bg-[var(--surface-hover)] border border-[var(--border)]"
               }`}
             >
               {cat}
@@ -71,11 +71,11 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
                   className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition ${
                     isSelected
                       ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)] shadow-sm font-extrabold"
-                      : "border-[var(--border)] bg-[var(--surface)] text-stone-700 hover:border-[var(--brand)]/50 hover:bg-[var(--surface-hover)]"
+                      : "border-[var(--border)] bg-[var(--surface)] text-ink-700 hover:border-[var(--brand)]/50 hover:bg-[var(--surface-hover)]"
                   }`}
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-stone-400 mb-1">{font.category}</p>
+                    <p className="text-xs font-bold text-ink-400 mb-1">{font.category}</p>
                     <p 
                       className="text-lg truncate leading-relaxed"
                       style={{ fontFamily: font.fontFamily }}
@@ -83,7 +83,7 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
                       {font.id === "default" ? font.name : "preservation of memories"}
                     </p>
                     {font.id !== "default" && (
-                      <p className="text-[10px] text-stone-500 font-medium">{font.name}</p>
+                      <p className="text-[10px] text-ink-500 font-medium">{font.name}</p>
                     )}
                   </div>
 

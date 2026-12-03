@@ -86,11 +86,11 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 animate-fade-in">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-ink-950/55 backdrop-blur-sm p-4 animate-fade-in">
       <div className="w-full max-w-sm rounded-[2rem] bg-white shadow-2xl animate-scale-up overflow-hidden relative">
-        <div className="flex items-center justify-between border-b border-[#4f37ff]/20 p-5">
-          <h3 className="text-lg font-black text-stone-900">Edit Album</h3>
-          <button onClick={onClose} className="text-stone-900 hover:text-stone-600 cursor-pointer">
+        <div className="flex items-center justify-between border-b border-[#4A3AFF]/20 p-5">
+          <h3 className="text-lg font-black text-ink-900">Edit Album</h3>
+          <button onClick={onClose} className="text-ink-900 hover:text-ink-600 cursor-pointer">
             <X size={20} strokeWidth={2.5} />
           </button>
         </div>
@@ -102,21 +102,21 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
             <button 
               type="button"
               onClick={() => setCoverMode("preset")}
-              className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "preset" ? "border-[#4f37ff] text-[#4f37ff]" : "border-transparent text-stone-500"}`}
+              className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "preset" ? "border-[#4A3AFF] text-[#4A3AFF]" : "border-transparent text-ink-500"}`}
             >
               Presets
             </button>
             <button 
               type="button"
               onClick={() => setCoverMode("upload")}
-              className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "upload" ? "border-[#4f37ff] text-[#4f37ff]" : "border-transparent text-stone-500"}`}
+              className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "upload" ? "border-[#4A3AFF] text-[#4A3AFF]" : "border-transparent text-ink-500"}`}
             >
               Upload
             </button>
             <button 
               type="button"
               onClick={() => setCoverMode("custom")}
-              className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "custom" ? "border-[#4f37ff] text-[#4f37ff]" : "border-transparent text-stone-500"}`}
+              className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "custom" ? "border-[#4A3AFF] text-[#4A3AFF]" : "border-transparent text-ink-500"}`}
             >
               Custom URL
             </button>
@@ -136,7 +136,7 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
                       setUploadedCoverName("");
                     }}
                     className={`aspect-video rounded-xl overflow-hidden relative border-2 transition-all cursor-pointer ${
-                      isSelected ? "border-[#4f37ff] scale-[1.03]" : "border-transparent opacity-70 hover:opacity-100"
+                      isSelected ? "border-[#4A3AFF] scale-[1.03]" : "border-transparent opacity-70 hover:opacity-100"
                     }`}
                   >
                     <img src={preset.url} alt={preset.name} className="w-full h-full object-cover" />
@@ -148,20 +148,20 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
           ) : coverMode === "upload" ? (
             <div 
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-4 rounded-xl border border-[#c8c5ff] p-4 cursor-pointer hover:bg-[#eff0ff]/30 transition"
+              className="flex items-center gap-4 rounded-xl border border-[#D0CCFF] p-4 cursor-pointer hover:bg-[#F3F2FF]/30 transition"
             >
               {coverPreview ? (
                 <img src={coverPreview} alt="Cover Preview" className="w-12 h-12 rounded-lg object-cover" />
               ) : (
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eff0ff] text-[#4f37ff]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3F2FF] text-[#4A3AFF]">
                   <ImageIcon size={20} />
                 </div>
               )}
               <div>
-                <p className="text-sm font-bold text-stone-900">
+                <p className="text-sm font-bold text-ink-900">
                   {uploadedCoverName || "Choose from Gallery"}
                 </p>
-                <p className="text-xs font-semibold text-stone-500">Upload from your device</p>
+                <p className="text-xs font-semibold text-ink-500">Upload from your device</p>
               </div>
               <input 
                 type="file" 
@@ -173,7 +173,7 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
             </div>
           ) : (
             <div>
-              <label className="block text-xs font-bold text-stone-900 mb-2">Cover Image URL</label>
+              <label className="block text-xs font-bold text-ink-900 mb-2">Cover Image URL</label>
               <input 
                 type="url" 
                 placeholder="https://example.com/image.jpg"
@@ -182,30 +182,30 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
                   setCustomCoverUrl(e.target.value);
                   setCoverPreview(e.target.value);
                 }}
-                className="w-full rounded-xl border border-[#c8c5ff] p-3 text-sm font-semibold text-stone-700 outline-none focus:border-[#4f37ff]"
+                className="w-full rounded-xl border border-[#D0CCFF] p-3 text-sm font-semibold text-ink-700 outline-none focus:border-[#4A3AFF]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold text-stone-900 mb-2">Album Name</label>
+            <label className="block text-xs font-bold text-ink-900 mb-2">Album Name</label>
             <input 
               type="text" 
               placeholder="e.g., Summer 2024"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-[#c8c5ff] p-3 text-sm font-semibold text-stone-700 outline-none focus:border-[#4f37ff]"
+              className="w-full rounded-xl border border-[#D0CCFF] p-3 text-sm font-semibold text-ink-700 outline-none focus:border-[#4A3AFF]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-900 mb-2">Description (optional)</label>
+            <label className="block text-xs font-bold text-ink-900 mb-2">Description (optional)</label>
             <textarea 
               placeholder="What is this album about?"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full rounded-xl border border-[#c8c5ff] p-3 text-sm font-semibold text-stone-700 outline-none focus:border-[#4f37ff] resize-none"
+              className="w-full rounded-xl border border-[#D0CCFF] p-3 text-sm font-semibold text-ink-700 outline-none focus:border-[#4A3AFF] resize-none"
             />
           </div>
 
@@ -213,14 +213,14 @@ export default function EditAlbumModal({ album, onClose, onSuccess }) {
             <button 
               onClick={onClose}
               disabled={isSubmitting}
-              className="flex-1 rounded-xl border border-[#c8c5ff] py-3 text-sm font-bold text-stone-900 hover:bg-stone-50 transition cursor-pointer disabled:opacity-50"
+              className="flex-1 rounded-xl border border-[#D0CCFF] py-3 text-sm font-bold text-ink-900 hover:bg-ink-50 transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
             <button 
               onClick={handleUpdate}
               disabled={isSubmitting || !title.trim()}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition cursor-pointer disabled:opacity-50 ${title.trim() ? 'bg-[#4f37ff] text-white hover:bg-[#3b23e0]' : 'bg-stone-100 text-stone-400'}`}
+              className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition cursor-pointer disabled:opacity-50 ${title.trim() ? 'bg-[#4A3AFF] text-white hover:bg-[#3b23e0]' : 'bg-ink-100 text-ink-400'}`}
             >
               {isSubmitting && <Loader2 size={16} className="animate-spin" />}
               Save Changes

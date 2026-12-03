@@ -2,7 +2,7 @@
   min-height: 100vh;
   padding: 28px clamp(16px, 4vw, 56px) 42px;
   color: #18233b;
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: var(--font-sans);
   background:
     radial-gradient(ellipse at 8% 0%, rgba(96, 83, 255, .10), transparent 33%),
     linear-gradient(180deg, #f7f8fc 0%, #f5f7fb 100%);

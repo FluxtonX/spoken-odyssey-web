@@ -368,7 +368,7 @@ export default function VoicePlayer({ memory }) {
                 className={`flex-1 h-full min-w-[2px] max-w-[4px] rounded-full transition-all duration-150 ${
                   isActive 
                     ? "bg-[var(--brand)] shadow-sm opacity-100" 
-                    : "bg-stone-300 dark:bg-stone-600 opacity-60 group-hover:opacity-80"
+                    : "bg-ink-300 dark:bg-ink-600 opacity-60 group-hover:opacity-80"
                 }`}
                 style={{
                   height: `${heightPercent}%`,

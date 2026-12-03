@@ -170,7 +170,7 @@ export default function ProfileSetup() {
                 type="text" 
                 placeholder="e.g. Alexander" 
                 required
-                className="w-full p-4 rounded-2xl glass border border-[var(--border)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20 outline-none transition-all font-semibold text-[var(--ink)] bg-slate-50 dark:bg-slate-800"
+                className="w-full p-4 rounded-2xl glass border border-[var(--border)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20 outline-none transition-all font-semibold text-[var(--ink)] bg-ink-50 dark:bg-ink-800"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
               />
@@ -231,7 +231,7 @@ export default function ProfileSetup() {
               type="button"
               onClick={handleSkip}
               disabled={isSaving || isSkipping}
-              className="text-stone-500 hover:text-stone-850 dark:hover:text-stone-200 transition-colors font-bold text-sm tracking-wide py-2 hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="text-ink-500 hover:text-ink-800 dark:hover:text-ink-200 transition-colors font-bold text-sm tracking-wide py-2 hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSkipping ? (
                 <span className="flex items-center justify-center gap-2">

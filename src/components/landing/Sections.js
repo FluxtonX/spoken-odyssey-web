@@ -25,10 +25,10 @@ export function ProblemSection() {
       <div className="max-w-6xl mx-auto px-5 text-center relative z-10">
         <motion.div variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>⚠️ The Problem</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             Your memories are scattered everywhere.
           </h2>
-          <p className="text-lg md:text-xl text-stone-500 font-medium max-w-2xl mx-auto leading-relaxed mb-16">
+          <p className="text-lg md:text-xl text-ink-500 font-medium max-w-2xl mx-auto leading-relaxed mb-16">
             Photos stay in phone galleries, voice notes get lost in chat histories, and important family stories disappear across different apps. Sharing everything publicly is not always safe, and private sharing often feels complicated.
           </p>
         </motion.div>
@@ -41,14 +41,14 @@ export function ProblemSection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="p-6 rounded-3xl bg-gradient-to-br from-stone-50 to-amber-50/20 border border-stone-200/80 hover:border-amber-300 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-left relative overflow-hidden group"
+              className="p-6 rounded-3xl bg-gradient-to-br from-ink-50 to-amber-50/20 border border-ink-200/80 hover:border-amber-300 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-left relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-amber-200/5 rounded-full blur-2xl group-hover:bg-amber-200/10 transition-colors" />
               <div className="w-14 h-14 rounded-2xl bg-amber-50/50 border border-amber-100 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform text-amber-700">
                 {resolveGlass3DIcon(c.title)}
               </div>
-              <h3 className="font-extrabold text-base text-stone-800 mb-2">{c.title}</h3>
-              <p className="text-sm text-stone-500 font-medium leading-relaxed">{c.desc}</p>
+              <h3 className="font-extrabold text-base text-ink-800 mb-2">{c.title}</h3>
+              <p className="text-sm text-ink-500 font-medium leading-relaxed">{c.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -60,14 +60,14 @@ export function ProblemSection() {
 /* ─── 2. SOLUTION SECTION ─── */
 export function SolutionSection() {
   return (
-    <section id="features" className="py-24 bg-gradient-to-br from-amber-50/40 via-stone-50/30 to-amber-50/20 border-y border-stone-200/40 relative">
+    <section id="features" className="py-24 bg-gradient-to-br from-amber-50/40 via-ink-50/30 to-amber-50/20 border-y border-ink-200/40 relative">
       <div className="max-w-6xl mx-auto px-5 text-center relative z-10">
         <motion.div variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>✨ The Solution</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             One beautiful space for your life memories.
           </h2>
-          <p className="text-lg md:text-xl text-stone-500 font-medium max-w-2xl mx-auto leading-relaxed mb-16">
+          <p className="text-lg md:text-xl text-ink-500 font-medium max-w-2xl mx-auto leading-relaxed mb-16">
             Create albums, save personal records, post updates, and control exactly who can see each memory. Whether it is public, private, or family-only — you stay in control.
           </p>
         </motion.div>
@@ -80,14 +80,14 @@ export function SolutionSection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="group p-8 rounded-[2rem] bg-white border border-stone-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-400/60 transition-all duration-300 text-left relative overflow-hidden"
+              className="group p-8 rounded-[2rem] bg-white border border-ink-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-400/60 transition-all duration-300 text-left relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-3xl group-hover:bg-amber-500/10 transition-colors" />
               <div className="w-16 h-16 rounded-2xl bg-amber-50/50 border border-amber-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm text-amber-700">
                 {resolveGlass3DIcon(c.title)}
               </div>
-              <h3 className="font-extrabold text-lg text-stone-850 mb-2">{c.title}</h3>
-              <p className="text-sm text-stone-500 font-medium leading-relaxed">{c.desc}</p>
+              <h3 className="font-extrabold text-lg text-ink-800 mb-2">{c.title}</h3>
+              <p className="text-sm text-ink-500 font-medium leading-relaxed">{c.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -103,7 +103,7 @@ export function FeaturesSection() {
       <div className="max-w-6xl mx-auto px-5 relative z-10">
         <motion.div className="text-center mb-16" variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>🌟 Features Grid</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             Everything you need to save, organize, and share memories.
           </h2>
         </motion.div>
@@ -116,14 +116,14 @@ export function FeaturesSection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="group flex gap-5 p-6 rounded-3xl border border-stone-200/80 bg-gradient-to-br from-white to-stone-50/50 hover:border-amber-400/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-left"
+              className="group flex gap-5 p-6 rounded-3xl border border-ink-200/80 bg-gradient-to-br from-white to-ink-50/50 hover:border-amber-400/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-left"
             >
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-50/50 to-stone-100/50 border border-amber-200/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-sm text-amber-700">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-50/50 to-ink-100/50 border border-amber-200/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-sm text-amber-700">
                 {resolveGlass3DIcon(f.title)}
               </div>
               <div>
-                <h3 className="font-extrabold text-base text-stone-850 mb-1.5">{f.title}</h3>
-                <p className="text-sm text-stone-500 font-medium leading-relaxed">{f.desc}</p>
+                <h3 className="font-extrabold text-base text-ink-800 mb-1.5">{f.title}</h3>
+                <p className="text-sm text-ink-500 font-medium leading-relaxed">{f.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -140,12 +140,12 @@ export function PrivacySection() {
   const opts = [
     { id: "private", icon: <Lock className="w-6 h-6" />, label: "Private", desc: "Only you can view this memory. Completely invisible to everyone else.", color: "border-purple-300 bg-purple-50", badge: "bg-purple-100 text-purple-700", iconBg: "bg-purple-100 text-purple-700" },
     { id: "family", icon: <Users className="w-6 h-6" />, label: "Family Only", desc: "Visible only to family members you have added. Safe from public eyes.", color: "border-amber-300 bg-amber-50", badge: "bg-amber-100 text-amber-800", iconBg: "bg-amber-100 text-amber-700" },
-    { id: "selected", icon: <UserCheck className="w-6 h-6" />, label: "Selected Members", desc: "Share with specific individuals. Handpick exactly who has permission.", color: "border-blue-300 bg-blue-50", badge: "bg-blue-100 text-blue-700", iconBg: "bg-blue-100 text-blue-700" },
+    { id: "selected", icon: <UserCheck className="w-6 h-6" />, label: "Selected Members", desc: "Share with specific individuals. Handpick exactly who has permission.", color: "border-brand-300 bg-brand-50", badge: "bg-brand-100 text-brand-700", iconBg: "bg-brand-100 text-brand-700" },
     { id: "public", icon: <Globe className="w-6 h-6" />, label: "Public", desc: "Post memories to your public profile and the global community feed.", color: "border-emerald-300 bg-emerald-50", badge: "bg-emerald-100 text-emerald-700", iconBg: "bg-emerald-100 text-emerald-700" },
   ];
 
   return (
-    <section id="privacy" className="py-24 bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 relative overflow-hidden">
+    <section id="privacy" className="py-24 bg-gradient-to-br from-ink-900 via-ink-950 to-ink-900 relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(245,158,11,0.1),_transparent_60%)] pointer-events-none" />
       
       <div className="max-w-6xl mx-auto px-5 relative z-10">
@@ -154,7 +154,7 @@ export function PrivacySection() {
           <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
             You decide what stays private and what gets shared.
           </h2>
-          <p className="text-lg text-stone-400 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-ink-400 font-medium max-w-2xl mx-auto leading-relaxed">
             Every memory can have its own visibility setting. Keep personal records private, share selected albums with family, or post public moments to your feed.
           </p>
         </motion.div>
@@ -166,7 +166,7 @@ export function PrivacySection() {
               <button 
                 key={o.id} 
                 onClick={() => setActive(o.id)} 
-                className={`px-5 py-2.5 rounded-xl text-xs font-extrabold transition-all duration-300 ${active === o.id ? "bg-amber-500 text-stone-950 shadow-md scale-105" : "text-stone-300/80 hover:text-white"}`}
+                className={`px-5 py-2.5 rounded-xl text-xs font-extrabold transition-all duration-300 ${active === o.id ? "bg-amber-500 text-ink-950 shadow-md scale-105" : "text-ink-300/80 hover:text-white"}`}
               >
                 {o.label}
               </button>
@@ -192,11 +192,11 @@ export function PrivacySection() {
               <span className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-extrabold mb-3 shadow-sm ${active === o.id ? o.badge : "bg-white/10 text-white/70"}`}>
                 {o.label}
               </span>
-              <p className={`text-sm font-semibold leading-relaxed mt-1 ${active === o.id ? "text-stone-700" : "text-stone-300"}`}>
+              <p className={`text-sm font-semibold leading-relaxed mt-1 ${active === o.id ? "text-ink-700" : "text-ink-300"}`}>
                 {o.desc}
               </p>
               {active === o.id && (
-                <div className="absolute top-4 right-4 w-7 h-7 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center text-xs font-black shadow-md">
+                <div className="absolute top-4 right-4 w-7 h-7 rounded-full bg-amber-500 text-ink-950 flex items-center justify-center text-xs font-black shadow-md">
                   ✓
                 </div>
               )}
@@ -225,7 +225,7 @@ export function HowItWorksSection() {
       <div className="max-w-5xl mx-auto px-5 relative z-10">
         <motion.div className="text-center mb-16" variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>🧭 Complete Guide</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             Start saving memories in minutes.
           </h2>
         </motion.div>
@@ -238,13 +238,13 @@ export function HowItWorksSection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="flex flex-col items-center text-center p-6 rounded-3xl border border-stone-150 bg-gradient-to-b from-white to-stone-50 hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative"
+              className="flex flex-col items-center text-center p-6 rounded-3xl border border-ink-100 bg-gradient-to-b from-white to-ink-50 hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative"
             >
               <div className="w-14 h-14 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 border border-amber-300 flex items-center justify-center font-black text-amber-900 text-lg mb-5 shadow-inner">
                 {s.step}
               </div>
-              <h3 className="font-extrabold text-base text-stone-800 mb-2">{s.title}</h3>
-              <p className="text-sm text-stone-500 font-medium leading-relaxed">{s.desc}</p>
+              <h3 className="font-extrabold text-base text-ink-800 mb-2">{s.title}</h3>
+              <p className="text-sm text-ink-500 font-medium leading-relaxed">{s.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -256,11 +256,11 @@ export function HowItWorksSection() {
 /* ─── 6. USE CASES SECTION ─── */
 export function UseCasesSection() {
   return (
-    <section className="py-24 bg-gradient-to-br from-amber-50/30 to-stone-50/50 border-t border-stone-200/40">
+    <section className="py-24 bg-gradient-to-br from-amber-50/30 to-ink-50/50 border-t border-ink-200/40">
       <div className="max-w-6xl mx-auto px-5 relative z-10">
         <motion.div className="text-center mb-16" variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>🎒 Use Cases</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             Made for personal moments, family stories, and lasting memories.
           </h2>
         </motion.div>
@@ -273,13 +273,13 @@ export function UseCasesSection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="group p-8 rounded-[2rem] bg-white border border-stone-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-400/60 transition-all duration-300 text-left"
+              className="group p-8 rounded-[2rem] bg-white border border-ink-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-400/60 transition-all duration-300 text-left"
             >
               <div className="w-16 h-16 rounded-2xl bg-amber-50/50 border border-amber-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-sm text-amber-700">
                 {resolveGlass3DIcon(c.title)}
               </div>
-              <h3 className="font-extrabold text-lg text-stone-850 mb-2">{c.title}</h3>
-              <p className="text-sm text-stone-500 font-medium leading-relaxed">{c.desc}</p>
+              <h3 className="font-extrabold text-lg text-ink-800 mb-2">{c.title}</h3>
+              <p className="text-sm text-ink-500 font-medium leading-relaxed">{c.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -304,7 +304,7 @@ export function ProductPreviewSection() {
       <div className="max-w-5xl mx-auto px-5 relative z-10 text-center">
         <motion.div variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }} className="mb-12">
           <SectionBadge>👀 Product Live Preview</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             A familiar feed. A smarter memory system.
           </h2>
         </motion.div>
@@ -315,7 +315,7 @@ export function ProductPreviewSection() {
             <button 
               key={t.id} 
               onClick={() => setTab(t.id)} 
-              className={`px-5 py-3 rounded-2xl text-xs font-extrabold transition-all ${tab === t.id ? "bg-stone-900 text-white shadow-md scale-105" : "bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-500"}`}
+              className={`px-5 py-3 rounded-2xl text-xs font-extrabold transition-all ${tab === t.id ? "bg-ink-900 text-white shadow-md scale-105" : "bg-ink-50 hover:bg-ink-100 border border-ink-200 text-ink-500"}`}
             >
               {t.label}
             </button>
@@ -323,25 +323,25 @@ export function ProductPreviewSection() {
         </div>
 
         {/* Dynamic Display Panels */}
-        <div className="bg-stone-50 border border-stone-200/80 rounded-[2.5rem] p-6 md:p-8 min-h-[300px] shadow-inner text-left max-w-3xl mx-auto">
+        <div className="bg-ink-50 border border-ink-200/80 rounded-[2.5rem] p-6 md:p-8 min-h-[300px] shadow-inner text-left max-w-3xl mx-auto">
           {tab === "feed" && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-              <div className="p-4 bg-white rounded-2xl border border-stone-200 shadow-sm">
+              <div className="p-4 bg-white rounded-2xl border border-ink-200 shadow-sm">
                 <div className="flex justify-between items-center mb-3">
-                  <span className="text-xs font-extrabold text-stone-700">Dada Jaan</span>
+                  <span className="text-xs font-extrabold text-ink-700">Dada Jaan</span>
                   <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-100 px-2.5 py-0.5 rounded-full">👨‍👩‍👧‍👦 Family Circle</span>
                 </div>
-                <p className="text-sm text-stone-600 leading-relaxed font-semibold mb-3">
+                <p className="text-sm text-ink-600 leading-relaxed font-semibold mb-3">
                   "This is a voice note recording of Dada Jaan telling the story of how our family moved from our native village to the city in 1968. Play it to hear his raw emotion."
                 </p>
-                <div className="flex items-center gap-3 p-3 bg-stone-50 rounded-xl border border-stone-200">
+                <div className="flex items-center gap-3 p-3 bg-ink-50 rounded-xl border border-ink-200">
                   <button className="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md">🎙️</button>
                   <div className="flex-1 h-8 flex items-center gap-0.5">
                     {[...Array(20)].map((_, i) => (
                       <div key={i} className="flex-1 bg-amber-400 rounded-full" style={{ height: `${20 + (i % 4) * 20}%` }} />
                     ))}
                   </div>
-                  <span className="text-xs font-bold text-stone-400">0:52</span>
+                  <span className="text-xs font-bold text-ink-400">0:52</span>
                 </div>
               </div>
             </motion.div>
@@ -353,7 +353,7 @@ export function ProductPreviewSection() {
                 { title: "🌻 Childhood Days", count: "48 Memories", privacy: "🔒 Private", color: "from-amber-400 to-amber-600" },
                 { title: "✈️ Travel Diaries 2024", count: "124 Memories", privacy: "🌍 Public", color: "from-rose-400 to-rose-600" },
                 { title: "🎂 Family Birthdays", count: "32 Memories", privacy: "👨‍👩‍👧‍👦 Family Only", color: "from-emerald-400 to-emerald-600" },
-                { title: "📝 Legacy Storybook", count: "18 Records", privacy: "🔒 Private", color: "from-stone-500 to-stone-700" },
+                { title: "📝 Legacy Storybook", count: "18 Records", privacy: "🔒 Private", color: "from-ink-500 to-ink-700" },
               ].map((album, i) => (
                 <div key={i} className={`p-5 rounded-2xl bg-gradient-to-br ${album.color} text-white flex flex-col justify-between h-36 shadow-lg`}>
                   <span className="text-xs font-bold bg-white/20 border border-white/10 px-2 py-0.5 rounded-full w-max">{album.privacy}</span>
@@ -368,9 +368,9 @@ export function ProductPreviewSection() {
 
           {tab === "family" && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-              <div className="flex justify-between items-center p-3 bg-white rounded-2xl border border-stone-200 shadow-sm">
-                <span className="text-sm font-extrabold text-stone-700">Invite a Family Member</span>
-                <button className="px-4 py-2 bg-amber-500 text-stone-950 text-xs font-black rounded-xl shadow-md hover:bg-amber-400">
+              <div className="flex justify-between items-center p-3 bg-white rounded-2xl border border-ink-200 shadow-sm">
+                <span className="text-sm font-extrabold text-ink-700">Invite a Family Member</span>
+                <button className="px-4 py-2 bg-amber-500 text-ink-950 text-xs font-black rounded-xl shadow-md hover:bg-amber-400">
                   + Add Member
                 </button>
               </div>
@@ -380,12 +380,12 @@ export function ProductPreviewSection() {
                   { name: "Sister (Emily)", relation: "Sibling", status: "Approved" },
                   { name: "Grandpa (James)", relation: "Grandparent", status: "Pending Invite" },
                 ].map((member, i) => (
-                  <div key={i} className="flex justify-between items-center p-4 bg-white rounded-xl border border-stone-200">
+                  <div key={i} className="flex justify-between items-center p-4 bg-white rounded-xl border border-ink-200">
                     <div>
-                      <h4 className="text-sm font-bold text-stone-850">{member.name}</h4>
-                      <p className="text-[10px] text-stone-400 font-semibold">{member.relation}</p>
+                      <h4 className="text-sm font-bold text-ink-800">{member.name}</h4>
+                      <p className="text-[10px] text-ink-400 font-semibold">{member.relation}</p>
                     </div>
-                    <span className={`text-[10px] font-black px-2.5 py-1 rounded-full border ${member.status === "Approved" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-stone-50 text-stone-500 border-stone-200"}`}>
+                    <span className={`text-[10px] font-black px-2.5 py-1 rounded-full border ${member.status === "Approved" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-ink-50 text-ink-500 border-ink-200"}`}>
                       {member.status}
                     </span>
                   </div>
@@ -396,14 +396,14 @@ export function ProductPreviewSection() {
 
           {tab === "privacy" && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-              <p className="text-xs font-bold text-stone-400 uppercase mb-2">Toggle Memory Visibility Settings</p>
+              <p className="text-xs font-bold text-ink-400 uppercase mb-2">Toggle Memory Visibility Settings</p>
               {opts.map((opt, i) => (
-                <div key={i} className="flex items-center justify-between p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
+                <div key={i} className="flex items-center justify-between p-4 bg-white rounded-xl border border-ink-200 shadow-sm">
                   <div className="flex items-center gap-3">
                     <span className="text-xl">{opt.icon}</span>
                     <div>
-                      <h4 className="text-sm font-bold text-stone-850">{opt.label}</h4>
-                      <p className="text-[10px] text-stone-400 font-semibold">Visibility mode for this post</p>
+                      <h4 className="text-sm font-bold text-ink-800">{opt.label}</h4>
+                      <p className="text-[10px] text-ink-400 font-semibold">Visibility mode for this post</p>
                     </div>
                   </div>
                   <input type="radio" checked={i === 1} className="w-4 h-4 accent-amber-500" readOnly />
@@ -420,28 +420,28 @@ export function ProductPreviewSection() {
 /* ─── 8. DYNAMIC MOBILE APP SECTION (WITH FULL REALISTIC SMARTPHONE MOCKUP) ─── */
 export function MobileAppSection() {
   return (
-    <section id="mobile" className="py-24 bg-stone-50 border-t border-stone-200/40 relative">
+    <section id="mobile" className="py-24 bg-ink-50 border-t border-ink-200/40 relative">
       <div className="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
         {/* Left Column (Details) */}
         <motion.div className="space-y-7 text-left" variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>📱 Mobile & Web App</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight leading-tight">
             Capture memories from your phone. Organize them beautifully on web.
           </h2>
-          <p className="text-lg text-stone-500 font-medium leading-relaxed">
+          <p className="text-lg text-ink-500 font-medium leading-relaxed">
             Use the mobile app to instantly upload photos, record voice memories, and share moments. Use the web platform to browse, manage albums, and experience your memories on a larger screen.
           </p>
           
           <div className="flex flex-wrap gap-4 pt-2">
-            <button className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-stone-900 text-white hover:scale-105 active:scale-95 transition-all shadow-md">
+            <button className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-ink-900 text-white hover:scale-105 active:scale-95 transition-all shadow-md">
               <span className="text-2xl">🍎</span>
               <div className="text-left">
                 <div className="text-[9px] opacity-70 font-semibold">Download on the</div>
                 <div className="text-sm font-extrabold">App Store</div>
               </div>
             </button>
-            <button className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-stone-900 text-white hover:scale-105 active:scale-95 transition-all shadow-md">
+            <button className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-ink-900 text-white hover:scale-105 active:scale-95 transition-all shadow-md">
               <span className="text-2xl">▶️</span>
               <div className="text-left">
                 <div className="text-[9px] opacity-70 font-semibold">Get it on</div>
@@ -458,16 +458,16 @@ export function MobileAppSection() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* REALISTIC PHONE CONTAINER WITH NOTCH, BEZEL, SCREEN, STATUS BAR & HARDWARE DETAILED CSS */}
-          <div className="relative w-[290px] h-[580px] bg-stone-900 rounded-[3rem] p-3 shadow-2xl border-4 border-stone-800 shadow-stone-400/30 flex flex-col justify-between overflow-hidden">
+          <div className="relative w-[290px] h-[580px] bg-ink-900 rounded-[3rem] p-3 shadow-2xl border-4 border-ink-800 shadow-ink-400/30 flex flex-col justify-between overflow-hidden">
             
             {/* Speaker Notch */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-stone-900 rounded-b-2xl z-30 flex items-center justify-center gap-2">
-              <div className="w-10 h-1 bg-stone-800 rounded-full" />
-              <div className="w-2.5 h-2.5 bg-stone-800 rounded-full" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-ink-900 rounded-b-2xl z-30 flex items-center justify-center gap-2">
+              <div className="w-10 h-1 bg-ink-800 rounded-full" />
+              <div className="w-2.5 h-2.5 bg-ink-800 rounded-full" />
             </div>
 
             {/* Screen Content Wrapper */}
-            <div className="w-full h-full bg-[#fdfcfa] rounded-[2.3rem] overflow-hidden flex flex-col relative z-10 border border-stone-800">
+            <div className="w-full h-full bg-[#fdfcfa] rounded-[2.3rem] overflow-hidden flex flex-col relative z-10 border border-ink-800">
               
               {/* Internal Screen Header / Status Bar */}
               <div className="bg-gradient-to-tr from-amber-500 to-amber-700 px-6 pt-7 pb-5 text-white flex flex-col justify-between shadow-md">
@@ -483,7 +483,7 @@ export function MobileAppSection() {
 
               {/* Screen Body */}
               <div className="flex-1 p-4 space-y-3.5 overflow-y-auto">
-                <p className="text-[10px] font-extrabold text-stone-400 uppercase tracking-wider text-left pl-0.5">Instant Capture Controls</p>
+                <p className="text-[10px] font-extrabold text-ink-400 uppercase tracking-wider text-left pl-0.5">Instant Capture Controls</p>
                 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="p-3 bg-rose-50 border border-rose-100 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-pointer hover:bg-rose-100/50">
@@ -494,9 +494,9 @@ export function MobileAppSection() {
                     <Mic className="w-5 h-5 text-amber-600 mb-1.5" />
                     <span className="text-[10px] font-extrabold text-amber-800">Audio Record</span>
                   </div>
-                  <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-pointer hover:bg-indigo-100/50">
-                    <FileText className="w-5 h-5 text-indigo-600 mb-1.5" />
-                    <span className="text-[10px] font-extrabold text-indigo-800">Text Journal</span>
+                  <div className="p-3 bg-brand-50 border border-brand-100 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-pointer hover:bg-brand-100/50">
+                    <FileText className="w-5 h-5 text-brand-600 mb-1.5" />
+                    <span className="text-[10px] font-extrabold text-brand-800">Text Journal</span>
                   </div>
                   <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-pointer hover:bg-emerald-100/50">
                     <Users className="w-5 h-5 text-emerald-600 mb-1.5" />
@@ -505,15 +505,15 @@ export function MobileAppSection() {
                 </div>
 
                 {/* Album Preview list inside phone screen */}
-                <div className="p-3 bg-white border border-stone-200/80 rounded-2xl shadow-sm text-left">
+                <div className="p-3 bg-white border border-ink-200/80 rounded-2xl shadow-sm text-left">
                   <span className="text-[8px] font-black text-amber-600 uppercase tracking-widest block mb-1">Quick album</span>
-                  <h4 className="text-xs font-black text-stone-800 mb-1">🌲 Camping Trip 2024</h4>
-                  <p className="text-[9px] text-stone-500 font-semibold">14 items • Protected Family Only</p>
+                  <h4 className="text-xs font-black text-ink-800 mb-1">🌲 Camping Trip 2024</h4>
+                  <p className="text-[9px] text-ink-500 font-semibold">14 items • Protected Family Only</p>
                 </div>
               </div>
 
               {/* Home Indicator line */}
-              <div className="w-24 h-1 bg-stone-300 rounded-full mx-auto mb-2" />
+              <div className="w-24 h-1 bg-ink-300 rounded-full mx-auto mb-2" />
 
             </div>
           </div>
@@ -537,11 +537,11 @@ export function MobileAppSection() {
 /* ─── 9. TRUST & SECURITY SECTION ─── */
 export function SecuritySection() {
   return (
-    <section className="py-24 bg-white border-t border-stone-200/40 relative">
+    <section className="py-24 bg-white border-t border-ink-200/40 relative">
       <div className="max-w-6xl mx-auto px-5 relative z-10">
         <motion.div className="text-center mb-16" variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>🛡️ Trust & Security</SectionBadge>
-          <h2 className="text-3xl md:text-5xl font-black text-stone-900 tracking-tight mb-4">
+          <h2 className="text-3xl md:text-5xl font-black text-ink-900 tracking-tight mb-4">
             Your personal memories deserve serious protection.
           </h2>
         </motion.div>
@@ -554,14 +554,14 @@ export function SecuritySection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="flex gap-4 p-6 rounded-3xl border border-stone-250/80 bg-gradient-to-br from-white to-stone-50/50 hover:shadow-md hover:border-amber-400/40 hover:-translate-y-1 transition-all duration-300 text-left"
+              className="flex gap-4 p-6 rounded-3xl border border-ink-200/80 bg-gradient-to-br from-white to-ink-50/50 hover:shadow-md hover:border-amber-400/40 hover:-translate-y-1 transition-all duration-300 text-left"
             >
               <div className="w-14 h-14 rounded-2xl bg-amber-50/50 border border-amber-100 flex items-center justify-center shrink-0 group hover:scale-105 transition-transform text-amber-700">
                 {resolveGlass3DIcon("privacy")}
               </div>
               <div>
-                <h3 className="font-extrabold text-sm text-stone-850 mb-1">{s.title}</h3>
-                <p className="text-xs text-stone-500 font-semibold leading-relaxed">{s.desc}</p>
+                <h3 className="font-extrabold text-sm text-ink-800 mb-1">{s.title}</h3>
+                <p className="text-xs text-ink-500 font-semibold leading-relaxed">{s.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -575,14 +575,14 @@ export function SecuritySection() {
 export function FAQSection() {
   const [open, setOpen] = useState(null);
   return (
-    <section id="faq" className="py-24 bg-gradient-to-br from-[#fdfcfa] via-amber-50/20 to-stone-50 border-t border-stone-200/40 relative">
+    <section id="faq" className="py-24 bg-gradient-to-br from-[#fdfcfa] via-amber-50/20 to-ink-50 border-t border-ink-200/40 relative">
       <div className="max-w-3xl mx-auto px-5 relative z-10">
         <motion.div className="text-center mb-12" variants={fadeUp()} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <SectionBadge>❔ FAQ</SectionBadge>
-          <h2 className="text-3xl md:text-4xl font-black text-stone-900 tracking-tight mb-3">
+          <h2 className="text-3xl md:text-4xl font-black text-ink-900 tracking-tight mb-3">
             Questions before you start?
           </h2>
-          <p className="text-stone-500 font-medium">Everything you need to know before creating your memory space.</p>
+          <p className="text-ink-500 font-medium">Everything you need to know before creating your memory space.</p>
         </motion.div>
 
         <div className="space-y-3">
@@ -593,17 +593,17 @@ export function FAQSection() {
               initial="hidden" 
               whileInView="show" 
               viewport={{ once: true }}
-              className="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+              className="rounded-2xl bg-white border border-ink-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
             >
               <button 
                 onClick={() => setOpen(open === i ? null : i)} 
-                className="w-full flex items-center justify-between p-5 text-left font-extrabold text-stone-800 hover:bg-stone-50 transition-colors text-sm md:text-base"
+                className="w-full flex items-center justify-between p-5 text-left font-extrabold text-ink-800 hover:bg-ink-50 transition-colors text-sm md:text-base"
               >
                 <span>{f.q}</span>
-                <ChevronDown size={18} className={`text-stone-400 transition-transform duration-300 shrink-0 ml-4 ${open === i ? "rotate-180" : ""}`} />
+                <ChevronDown size={18} className={`text-ink-400 transition-transform duration-300 shrink-0 ml-4 ${open === i ? "rotate-180" : ""}`} />
               </button>
               {open === i && (
-                <div className="px-5 pb-5 text-sm text-stone-500 leading-relaxed font-semibold border-t border-stone-100 pt-4">
+                <div className="px-5 pb-5 text-sm text-ink-500 leading-relaxed font-semibold border-t border-ink-100 pt-4">
                   {f.a}
                 </div>
               )}

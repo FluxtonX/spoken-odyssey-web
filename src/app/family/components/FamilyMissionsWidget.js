@@ -106,7 +106,7 @@ export default function FamilyMissionsWidget({ onContributeMission }) {
               className={`px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer shrink-0 ${
                 activeFilter === cat
                   ? "bg-[#4A3AFF] text-white shadow-xs"
-                  : "bg-white/80 dark:bg-slate-900/80 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-slate-800 hover:bg-stone-100"
+                  : "bg-white/80 dark:bg-ink-900/80 text-ink-600 dark:text-ink-300 border border-ink-200 dark:border-ink-800 hover:bg-ink-100"
               }`}
             >
               {cat === "ALL" ? "All Missions" : cat}
@@ -114,7 +114,7 @@ export default function FamilyMissionsWidget({ onContributeMission }) {
           ))}
         </div>
 
-        <span className="text-xs font-bold text-stone-500 dark:text-stone-400 shrink-0">
+        <span className="text-xs font-bold text-ink-500 dark:text-ink-400 shrink-0">
           {filteredMissions.length} Active Challenge{filteredMissions.length === 1 ? "" : "s"}
         </span>
       </div>
@@ -132,7 +132,7 @@ export default function FamilyMissionsWidget({ onContributeMission }) {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 bg-[#EEF2FF] dark:bg-indigo-950/80 text-[#4A3AFF] dark:text-indigo-300 rounded-full text-[11px] font-extrabold border border-[#C7D2FE]/60">
+                  <span className="px-3 py-1 bg-[#F3F2FF] dark:bg-brand-900/80 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[11px] font-extrabold border border-[#DADDE9]/60">
                     {mission.category}
                   </span>
 
@@ -147,22 +147,22 @@ export default function FamilyMissionsWidget({ onContributeMission }) {
                   )}
                 </div>
 
-                <h3 className="text-base font-bold text-stone-900 dark:text-white mb-1 leading-tight">
+                <h3 className="text-base font-bold text-ink-900 dark:text-white mb-1 leading-tight">
                   {mission.title}
                 </h3>
-                <p className="text-xs font-medium text-stone-500 dark:text-stone-400 leading-relaxed mb-4">
+                <p className="text-xs font-medium text-ink-500 dark:text-ink-400 leading-relaxed mb-4">
                   {mission.description}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-stone-100 dark:border-slate-800">
+              <div className="space-y-3 pt-3 border-t border-ink-100 dark:border-ink-800">
                 {/* Progress Bar */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] font-bold">
-                    <span className="text-stone-500 dark:text-stone-400">Family Participation</span>
-                    <span className="text-[#4A3AFF] dark:text-indigo-400">{mission.contributorCount} of {mission.totalCircleMembers} Members ({progressPercent}%)</span>
+                    <span className="text-ink-500 dark:text-ink-400">Family Participation</span>
+                    <span className="text-[#4A3AFF] dark:text-brand-400">{mission.contributorCount} of {mission.totalCircleMembers} Members ({progressPercent}%)</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-stone-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-ink-100 dark:bg-ink-800 overflow-hidden">
                     <div 
                       className="h-full bg-gradient-to-r from-[#4A3AFF] to-[#6366F1] rounded-full transition-all duration-500" 
                       style={{ width: `${progressPercent}%` }} 
@@ -178,7 +178,7 @@ export default function FamilyMissionsWidget({ onContributeMission }) {
                         key={i}
                         src={c.avatar}
                         alt={c.name}
-                        className="w-7 h-7 rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-2xs"
+                        className="w-7 h-7 rounded-full object-cover border-2 border-white dark:border-ink-900 shadow-2xs"
                         title={c.name}
                       />
                     ))}
@@ -186,7 +186,7 @@ export default function FamilyMissionsWidget({ onContributeMission }) {
 
                   <button
                     onClick={() => handleContribute(mission)}
-                    className="px-4 py-2 bg-[#4A3AFF] hover:bg-[#3b2ee0] text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0"
+                    className="px-4 py-2 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0"
                   >
                     <MessageSquare size={14} />
                     <span>Answer Prompt</span>

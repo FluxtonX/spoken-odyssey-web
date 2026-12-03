@@ -1,98 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Play, X } from "lucide-react";
+import { motion } from "framer-motion";
+
+const ease = [0.16, 1, 0.3, 1];
 
 export default function RicherLifeSection() {
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-
   return (
-    <section className="relative w-full overflow-hidden flex items-center min-h-[440px] sm:min-h-[480px] md:min-h-0 md:aspect-[2170/725] mt-12 sm:mt-16 lg:mt-24 xl:mt-28">
-      {/* ── Full Panoramic Background Artwork: rich life.png (Zero Zoom - Fits Natural Proportions) ── */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none">
+    <section className="relative bg-white px-3 sm:px-6">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.9, ease }}
+        className="relative mx-auto flex min-h-[560px] max-w-[1400px] items-center overflow-hidden rounded-[36px] md:min-h-0 md:aspect-[2170/860]"
+      >
         <img
           src="/rich life.png"
-          alt="A richer life with Spoken Odyssey"
-          className="w-full h-full object-cover object-[70%_center] md:object-center"
-          loading="eager"
+          alt="Moments from a richer life, gathered together"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_center] md:object-center"
+          loading="lazy"
         />
-        {/* Soft readability wash on small screens so text never clashes with cards on mobile */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent sm:from-white/65 sm:via-white/25 sm:to-transparent lg:hidden pointer-events-none" />
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent md:from-white/95 md:via-white/60 md:to-transparent" />
 
-      {/* ── Foreground Content: Left-aligned Text & Video CTA ── */}
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 w-full py-8 md:py-0">
-        <motion.div 
-          className="max-w-xs sm:max-w-sm md:max-w-md lg:max-w-[430px] xl:max-w-[470px] space-y-3 sm:space-y-4 lg:space-y-5"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {/* Eyebrow */}
-          <p className="text-[10px] sm:text-[11px] lg:text-xs font-black uppercase tracking-[0.22em] text-[#1E3A8A]">
-            MORE THAN MEMORIES
-          </p>
-
-          {/* Heading */}
-          <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-[44px] xl:text-[52px] font-black leading-[1.06] tracking-tight text-[#0B0E23]">
-            A richer{" "}
-            <span className="text-[#0055FF]">
-              life.
-            </span>
-          </h2>
-
-          {/* Description */}
-          <p className="text-xs sm:text-sm lg:text-[15px] leading-relaxed text-[#334155] font-normal max-w-xs sm:max-w-sm md:max-w-md">
-            Spoken Odyssey helps you capture everyday moments and life&apos;s biggest milestones, understand your story, and keep it alive for the people who matter most.
-          </p>
-
-          {/* Video CTA Link */}
-          
-        </motion.div>
-      </div>
-
-      {/* Video Modal Popup */}
-      <AnimatePresence>
-        {isVideoModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-            onClick={() => setIsVideoModalOpen(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setIsVideoModalOpen(false)}
-                className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30"
-                aria-label="Close video"
-              >
-                <X size={20} />
-              </button>
-
-              <div className="aspect-video w-full">
-                <iframe
-                  className="h-full w-full"
-                  src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
-                  title="Spoken Odyssey Demo"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <div className="relative z-10 w-full px-7 py-14 sm:px-12 lg:px-16">
+          <div className="max-w-[400px]">
+            <p className="eyebrow">More than memories</p>
+            <h2 className="mt-4 text-[44px] font-semibold leading-[0.98] tracking-[-0.04em] text-ink-900 sm:text-[64px]">
+              A richer
+              <span className="font-display italic text-brand-500"> life.</span>
+            </h2>
+            <p className="mt-6 text-[16px] leading-relaxed text-ink-600 sm:text-[17px]">
+              Spoken Odyssey helps you capture everyday moments and life&apos;s biggest milestones, understand your story, and keep it alive for the people who matter most.
+            </p>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

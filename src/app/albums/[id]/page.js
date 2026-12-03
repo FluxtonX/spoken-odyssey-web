@@ -80,7 +80,7 @@ function MemoryCardItem({ memory, onCardClick }) {
         className="figma-card overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer group flex flex-col h-full"
       >
         {coverImg && (
-          <div className="relative aspect-[4/2.5] bg-stone-200 dark:bg-slate-700 overflow-hidden">
+          <div className="relative aspect-[4/2.5] bg-ink-200 dark:bg-ink-700 overflow-hidden">
             <img 
               src={coverImg} 
               alt={memory.title || "Memory cover"} 
@@ -91,27 +91,27 @@ function MemoryCardItem({ memory, onCardClick }) {
             />
           </div>
         )}
-        <div className="p-5 flex flex-col justify-between flex-1 bg-white/90 dark:bg-slate-900/90">
+        <div className="p-5 flex flex-col justify-between flex-1 bg-white/90 dark:bg-ink-900/90">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4A3AFF] dark:text-indigo-400 flex items-center gap-1">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4A3AFF] dark:text-brand-400 flex items-center gap-1">
                 <ImageIcon size={12} /> {typeStr === "video" ? "Video" : "Photo"}
               </span>
-              <span className="text-xs font-semibold text-stone-400">{memory.date || memory.createdAt}</span>
+              <span className="text-xs font-semibold text-ink-400">{memory.date || memory.createdAt}</span>
             </div>
             <div className="flex items-start justify-between gap-2 mb-2">
-              <h3 className="font-bold text-lg text-stone-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
+              <h3 className="font-bold text-lg text-ink-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
                 {memory.title}
               </h3>
               <TaggedMembersBadge memory={memory} />
             </div>
-            <p className="text-xs font-medium text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed mb-4">
+            <p className="text-xs font-medium text-ink-500 dark:text-ink-400 line-clamp-2 leading-relaxed mb-4">
               {memory.description || memory.content}
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5 mt-auto">
             {(memory.tags || []).map(tag => (
-              <span key={tag} className="px-2.5 py-0.5 bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4A3AFF] dark:text-indigo-300 rounded-full text-[10px] font-bold border border-[#D1D9FF] dark:border-indigo-800/40">
+              <span key={tag} className="px-2.5 py-0.5 bg-[#F3F2FF] dark:bg-brand-900/60 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[10px] font-bold border border-[#DADDE9] dark:border-brand-800/40">
                 #{String(tag).replace(/^#/, "")}
               </span>
             ))}
@@ -125,40 +125,40 @@ function MemoryCardItem({ memory, onCardClick }) {
     return (
       <div 
         onClick={handleCardClick}
-        className="figma-card p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer group flex flex-col justify-between h-full bg-white/90 dark:bg-slate-900/90"
+        className="figma-card p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer group flex flex-col justify-between h-full bg-white/90 dark:bg-ink-900/90"
       >
         <div>
           <div className="flex items-center justify-between mb-3">
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#f59e0b] flex items-center gap-1">
               <Mic size={12} /> Voice
             </span>
-            <span className="text-xs font-semibold text-stone-400">{memory.date || memory.createdAt}</span>
+            <span className="text-xs font-semibold text-ink-400">{memory.date || memory.createdAt}</span>
           </div>
           <div className="flex items-start justify-between gap-2 mb-2">
-            <h3 className="font-bold text-lg text-stone-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
+            <h3 className="font-bold text-lg text-ink-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
               {memory.title}
             </h3>
             <TaggedMembersBadge memory={memory} />
           </div>
-          <p className="text-xs font-medium text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed mb-4">
+          <p className="text-xs font-medium text-ink-500 dark:text-ink-400 line-clamp-2 leading-relaxed mb-4">
             {memory.description || memory.content}
           </p>
 
           {/* Audio Waveform Bar */}
-          <div className="flex items-center gap-3 bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-full p-1.5 pr-4 mb-4 w-full">
+          <div className="flex items-center gap-3 bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-full p-1.5 pr-4 mb-4 w-full">
             <button className="h-8 w-8 shrink-0 rounded-full bg-[#4A3AFF] text-white flex items-center justify-center hover:scale-105 transition-transform shadow-xs">
               <Play size={14} fill="currentColor" className="ml-0.5" />
             </button>
             <div className="flex-1 flex items-center overflow-hidden">
               <div className="w-full border-t-2 border-dotted border-[#4A3AFF]/60 opacity-80" />
             </div>
-            <span className="text-[11px] font-bold text-stone-500 dark:text-stone-400">{memory.duration || "Voice"}</span>
+            <span className="text-[11px] font-bold text-ink-500 dark:text-ink-400">{memory.duration || "Voice"}</span>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-1.5 mt-auto">
           {(memory.tags || []).map(tag => (
-            <span key={tag} className="px-2.5 py-0.5 bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4A3AFF] dark:text-indigo-300 rounded-full text-[10px] font-bold border border-[#D1D9FF] dark:border-indigo-800/40">
+            <span key={tag} className="px-2.5 py-0.5 bg-[#F3F2FF] dark:bg-brand-900/60 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[10px] font-bold border border-[#DADDE9] dark:border-brand-800/40">
               #{String(tag).replace(/^#/, "")}
             </span>
           ))}
@@ -171,7 +171,7 @@ function MemoryCardItem({ memory, onCardClick }) {
   return (
     <div 
       onClick={handleCardClick}
-      className="figma-card p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer group flex flex-col justify-between h-full bg-white/90 dark:bg-slate-900/90"
+      className="figma-card p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer group flex flex-col justify-between h-full bg-white/90 dark:bg-ink-900/90"
     >
       <div>
         <div className="flex items-center justify-between mb-3">
@@ -181,7 +181,7 @@ function MemoryCardItem({ memory, onCardClick }) {
             {isMilestone ? <Award size={12} /> : <FileText size={12} />} 
             {isMilestone ? "Milestone" : "Written"}
           </span>
-          <span className="text-xs font-semibold text-stone-400">
+          <span className="text-xs font-semibold text-ink-400">
             {(() => {
               const raw = memory.date || memory.createdAt || memory.occurredAt || memory.displayDate;
               if (!raw && memory.year) return `${memory.month || "August"} ${memory.year}`;
@@ -195,12 +195,12 @@ function MemoryCardItem({ memory, onCardClick }) {
           </span>
         </div>
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="font-bold text-lg text-stone-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
+          <h3 className="font-bold text-lg text-ink-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
             {memory.title}
           </h3>
           <TaggedMembersBadge memory={memory} />
         </div>
-        <p className="text-xs font-medium text-stone-600 dark:text-stone-300 line-clamp-3 leading-relaxed mb-6">
+        <p className="text-xs font-medium text-ink-600 dark:text-ink-300 line-clamp-3 leading-relaxed mb-6">
           {(isMilestone && (memory.description === "Voice recording memory" || !memory.description)) 
             ? "Life milestone memory" 
             : (memory.description || memory.content || "No written description provided.")}
@@ -208,7 +208,7 @@ function MemoryCardItem({ memory, onCardClick }) {
       </div>
       <div className="flex flex-wrap gap-1.5 mt-auto">
         {(memory.tags || []).map(tag => (
-          <span key={tag} className="px-2.5 py-0.5 bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4A3AFF] dark:text-indigo-300 rounded-full text-[10px] font-bold border border-[#D1D9FF] dark:border-indigo-800/40">
+          <span key={tag} className="px-2.5 py-0.5 bg-[#F3F2FF] dark:bg-brand-900/60 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[10px] font-bold border border-[#DADDE9] dark:border-brand-800/40">
             #{String(tag).replace(/^#/, "")}
           </span>
         ))}
@@ -398,7 +398,7 @@ function AlbumDetailContent() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)]">
         <Loader2 className="animate-spin text-[#4A3AFF] mb-2" size={32} />
-        <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Loading album...</span>
+        <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">Loading album...</span>
       </div>
     );
   }
@@ -419,7 +419,7 @@ function AlbumDetailContent() {
           <motion.div variants={fadeInUp} className="mb-6">
             <Link 
               href={fromParam === "family" ? "/family" : fromParam === "profile" ? "/profile" : "/albums"} 
-              className="text-stone-500 dark:text-stone-400 hover:text-[#4A3AFF] dark:hover:text-white font-bold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+              className="text-ink-500 dark:text-ink-400 hover:text-[#4A3AFF] dark:hover:text-white font-bold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               <ArrowLeft size={16} />
               <span>{fromParam === "family" ? "Back to Family Space" : fromParam === "profile" ? "Back to Profile" : "Back to Albums"}</span>
@@ -429,7 +429,7 @@ function AlbumDetailContent() {
           {/* Top Dark Hero Cover Card (Exact Figma Match) */}
           <motion.div 
             variants={fadeInUp} 
-            className="relative w-full rounded-[24px] overflow-hidden min-h-[220px] md:min-h-[260px] bg-stone-900 text-white p-8 md:p-10 flex flex-col justify-end shadow-xl mb-8 group"
+            className="relative w-full rounded-[24px] overflow-hidden min-h-[220px] md:min-h-[260px] bg-ink-900 text-white p-8 md:p-10 flex flex-col justify-end shadow-xl mb-8 group"
           >
             {/* Background Cover Image */}
             <img 
@@ -468,7 +468,7 @@ function AlbumDetailContent() {
             {/* Bottom Left Album Title & Details */}
             <div className="relative z-10 max-w-3xl">
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-stone-300 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-ink-300 block">
                   {fromParam === "family" || album.privacy === "Family" ? "FAMILY SPACE SHARED ALBUM" : "ALBUM"}
                 </span>
                 {(fromParam === "family" || album.privacy === "Family") && (
@@ -480,7 +480,7 @@ function AlbumDetailContent() {
               <h1 className="text-[32px] sm:text-[36px] md:text-[40px] font-bold text-white tracking-tight leading-tight mb-2">
                 {album.title}
               </h1>
-              <p className="text-stone-300 text-sm md:text-[15px] font-medium leading-relaxed">
+              <p className="text-ink-300 text-sm md:text-[15px] font-medium leading-relaxed">
                 {album.subtitle || "The work that mattered. The work that didn't."}
               </p>
             </div>
@@ -488,31 +488,31 @@ function AlbumDetailContent() {
 
           {/* Contributor Facepile Bar for Family Albums */}
           {album.contributors && album.contributors.length > 0 && (
-            <motion.div variants={fadeInUp} className="figma-card p-4 mb-8 flex flex-wrap items-center justify-between gap-3 bg-white/90 dark:bg-slate-900/90 border border-[#C7D2FE]/70">
+            <motion.div variants={fadeInUp} className="figma-card p-4 mb-8 flex flex-wrap items-center justify-between gap-3 bg-white/90 dark:bg-ink-900/90 border border-[#DADDE9]/70">
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-2 overflow-hidden">
                   {album.contributors.map((c, idx) => (
                     c.avatar ? (
-                      <img key={idx} src={c.avatar} alt={c.name} className="inline-block h-8 w-8 rounded-full border-2 border-white dark:border-slate-800 object-cover shadow-xs" />
+                      <img key={idx} src={c.avatar} alt={c.name} className="inline-block h-8 w-8 rounded-full border-2 border-white dark:border-ink-800 object-cover shadow-xs" />
                     ) : (
-                      <div key={idx} className="inline-flex h-8 w-8 rounded-full border-2 border-white dark:border-slate-800 bg-[#4A3AFF] text-white font-bold text-xs items-center justify-center shadow-xs">
+                      <div key={idx} className="inline-flex h-8 w-8 rounded-full border-2 border-white dark:border-ink-800 bg-[#4A3AFF] text-white font-bold text-xs items-center justify-center shadow-xs">
                         {c.name ? c.name[0].toUpperCase() : "M"}
                       </div>
                     )
                   ))}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-white">
+                  <h4 className="text-xs font-bold text-ink-800 dark:text-white">
                     {album.contributors.length} {album.contributors.length === 1 ? "Family Contributor" : "Family Contributors"}
                   </h4>
-                  <p className="text-[11px] font-medium text-slate-500">
+                  <p className="text-[11px] font-medium text-ink-500">
                     {album.contributors.map(c => `${c.name} (${c.memoryCount})`).join(" · ")}
                   </p>
                 </div>
               </div>
               <button 
                 onClick={() => setIsContributeModalOpen(true)}
-                className="bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer active:scale-95"
+                className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer active:scale-95"
               >
                 <Plus size={14} strokeWidth={2.5} />
                 <span>Contribute Memory</span>
@@ -524,13 +524,13 @@ function AlbumDetailContent() {
           <motion.div variants={fadeInUp} className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
             {/* Stat 1: Memories */}
             <div className="figma-card p-5 text-center flex flex-col items-center justify-center transition-all hover:scale-[1.02]">
-              <div className="w-8 h-8 rounded-xl bg-[#EEF2FF] text-[#4A3AFF] flex items-center justify-center mb-2 shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-2 shadow-xs">
                 <BookOpen size={18} />
               </div>
-              <span className="text-2xl font-bold text-stone-900 dark:text-white leading-none mb-1">
+              <span className="text-2xl font-bold text-ink-900 dark:text-white leading-none mb-1">
                 {totalMemoriesCount}
               </span>
-              <span className="text-xs font-semibold text-stone-400">Memories</span>
+              <span className="text-xs font-semibold text-ink-400">Memories</span>
             </div>
 
             {/* Stat 2: Photos */}
@@ -538,10 +538,10 @@ function AlbumDetailContent() {
               <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2 shadow-xs">
                 <ImageIcon size={18} />
               </div>
-              <span className="text-2xl font-bold text-stone-900 dark:text-white leading-none mb-1">
+              <span className="text-2xl font-bold text-ink-900 dark:text-white leading-none mb-1">
                 {photosCount}
               </span>
-              <span className="text-xs font-semibold text-stone-400">Photos</span>
+              <span className="text-xs font-semibold text-ink-400">Photos</span>
             </div>
 
             {/* Stat 3: Voice */}
@@ -549,10 +549,10 @@ function AlbumDetailContent() {
               <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2 shadow-xs">
                 <Mic size={18} />
               </div>
-              <span className="text-2xl font-bold text-stone-900 dark:text-white leading-none mb-1">
+              <span className="text-2xl font-bold text-ink-900 dark:text-white leading-none mb-1">
                 {voiceCount}
               </span>
-              <span className="text-xs font-semibold text-stone-400">Voice</span>
+              <span className="text-xs font-semibold text-ink-400">Voice</span>
             </div>
 
             {/* Stat 4: Written */}
@@ -560,26 +560,26 @@ function AlbumDetailContent() {
               <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-2 shadow-xs">
                 <FileText size={18} />
               </div>
-              <span className="text-2xl font-bold text-stone-900 dark:text-white leading-none mb-1">
+              <span className="text-2xl font-bold text-ink-900 dark:text-white leading-none mb-1">
                 {writtenCount}
               </span>
-              <span className="text-xs font-semibold text-stone-400">Written</span>
+              <span className="text-xs font-semibold text-ink-400">Written</span>
             </div>
           </motion.div>
 
           {/* AI Album Summary Card (Exact Figma Match) */}
           <motion.div 
             variants={fadeInUp} 
-            className="bg-[#F4F5FF] dark:bg-slate-800/80 border border-[#E0E4FF] dark:border-slate-700/80 p-5 rounded-2xl mb-8 flex items-start gap-3.5 shadow-xs"
+            className="bg-[#F5F6FA] dark:bg-ink-800/80 border border-[#E0E4FF] dark:border-ink-700/80 p-5 rounded-2xl mb-8 flex items-start gap-3.5 shadow-xs"
           >
-            <div className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 text-[#4A3AFF] flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-white dark:bg-ink-900 text-[#4A3AFF] flex items-center justify-center shrink-0 shadow-xs">
               <Sparkles size={18} />
             </div>
             <div>
-              <h3 className="text-xs font-extrabold text-[#4A3AFF] dark:text-indigo-400 mb-1 uppercase tracking-wider">
+              <h3 className="text-xs font-extrabold text-[#4A3AFF] dark:text-brand-400 mb-1 uppercase tracking-wider">
                 AI Album Summary
               </h3>
-              <p className="text-xs md:text-[13px] text-stone-700 dark:text-stone-300 leading-relaxed font-medium">
+              <p className="text-xs md:text-[13px] text-ink-700 dark:text-ink-300 leading-relaxed font-medium">
                 This album captures themes of belonging and memory across career, work, craft. The emotional thread is one of quiet joy and deep connection — the kind only family can provide.
               </p>
             </div>
@@ -588,13 +588,13 @@ function AlbumDetailContent() {
           {/* View Filter Switcher & Add Memory Button Bar (Exact Figma Match) */}
           <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             {/* Left: View Filter Tabs (Grid / List / Story) */}
-            <div className="bg-white/80 dark:bg-slate-900/80 border border-[#C7D2FE]/70 dark:border-slate-800 p-1.5 rounded-[18px] inline-flex items-center gap-1 shadow-xs">
+            <div className="bg-white/80 dark:bg-ink-900/80 border border-[#DADDE9]/70 dark:border-ink-800 p-1.5 rounded-[18px] inline-flex items-center gap-1 shadow-xs">
               <button 
                 onClick={() => setViewMode("grid")}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === "grid" 
                     ? "bg-[#4A3AFF] text-white shadow-md" 
-                    : "text-stone-600 dark:text-stone-300 hover:bg-[#EEF2FF]"
+                    : "text-ink-600 dark:text-ink-300 hover:bg-[#F3F2FF]"
                 }`}
               >
                 <Grid size={14} />
@@ -605,7 +605,7 @@ function AlbumDetailContent() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === "list" 
                     ? "bg-[#4A3AFF] text-white shadow-md" 
-                    : "text-stone-600 dark:text-stone-300 hover:bg-[#EEF2FF]"
+                    : "text-ink-600 dark:text-ink-300 hover:bg-[#F3F2FF]"
                 }`}
               >
                 <List size={14} />
@@ -616,7 +616,7 @@ function AlbumDetailContent() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === "story" 
                     ? "bg-[#4A3AFF] text-white shadow-md" 
-                    : "text-stone-600 dark:text-stone-300 hover:bg-[#EEF2FF]"
+                    : "text-ink-600 dark:text-ink-300 hover:bg-[#F3F2FF]"
                 }`}
               >
                 <BookOpen size={14} />
@@ -627,7 +627,7 @@ function AlbumDetailContent() {
             {/* Right: + Add Memory Button */}
             <button 
               onClick={handleAddMemory}
-              className="bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 max-w-max"
+              className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 max-w-max"
             >
               <Plus size={16} strokeWidth={2.5} />
               <span>Add Memory</span>
@@ -637,16 +637,16 @@ function AlbumDetailContent() {
           {/* Empty Album State */}
           {memoriesList.length === 0 && !isLoading && (
             <motion.div variants={fadeInUp} className="figma-card p-12 flex flex-col items-center justify-center text-center my-6">
-              <div className="w-16 h-16 rounded-full bg-[#EEF2FF] text-[#4A3AFF] flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-16 h-16 rounded-full bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-4 shadow-sm">
                 <BookOpen size={32} strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl font-bold text-stone-900 dark:text-white mb-2">No Memories In This Album Yet</h2>
-              <p className="text-stone-500 dark:text-stone-400 max-w-md text-sm leading-relaxed mb-6">
+              <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-2">No Memories In This Album Yet</h2>
+              <p className="text-ink-500 dark:text-ink-400 max-w-md text-sm leading-relaxed mb-6">
                 This album is currently empty. You or connected family members can contribute voice stories, photo memories, and written notes to build this collection.
               </p>
               <button 
                 onClick={handleAddMemory}
-                className="bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <Plus size={16} strokeWidth={2.5} />
                 <span>+ Contribute First Memory</span>
@@ -683,7 +683,7 @@ function AlbumDetailContent() {
                   >
                     <div className="flex items-center gap-4 min-w-0 flex-1">
                       <div className={`w-10 h-10 rounded-2xl ${
-                        isPhoto ? "bg-emerald-50 text-emerald-600" : type === "written" ? "bg-purple-50 text-purple-600" : "bg-[#EEF2FF] text-[#4A3AFF]"
+                        isPhoto ? "bg-emerald-50 text-emerald-600" : type === "written" ? "bg-purple-50 text-purple-600" : "bg-[#F3F2FF] text-[#4A3AFF]"
                       } font-bold text-sm flex items-center justify-center shrink-0 shadow-xs`}>
                         {isPhoto ? <ImageIcon size={18} /> : type === "written" ? <FileText size={18} /> : <Mic size={18} />}
                       </div>
@@ -691,14 +691,14 @@ function AlbumDetailContent() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
-                            <h3 className="font-bold text-base text-stone-900 dark:text-white truncate group-hover:text-[#4A3AFF] transition-colors">
+                            <h3 className="font-bold text-base text-ink-900 dark:text-white truncate group-hover:text-[#4A3AFF] transition-colors">
                               {memory.title}
                             </h3>
-                            <span className="text-xs text-stone-400 font-semibold shrink-0">• {memory.date}</span>
+                            <span className="text-xs text-ink-400 font-semibold shrink-0">• {memory.date}</span>
                           </div>
                           <TaggedMembersBadge memory={memory} />
                         </div>
-                        <p className="text-xs font-medium text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                        <p className="text-xs font-medium text-ink-500 dark:text-ink-400 truncate mt-0.5">
                           {memory.description}
                         </p>
                       </div>
@@ -706,11 +706,11 @@ function AlbumDetailContent() {
 
                     <div className="flex items-center gap-3 shrink-0">
                       {(memory.tags || []).slice(0, 2).map(tag => (
-                        <span key={tag} className="hidden sm:inline-block px-2.5 py-0.5 bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4A3AFF] dark:text-indigo-300 rounded-full text-[10px] font-bold">
+                        <span key={tag} className="hidden sm:inline-block px-2.5 py-0.5 bg-[#F3F2FF] dark:bg-brand-900/60 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[10px] font-bold">
                           {tag}
                         </span>
                       ))}
-                      <ChevronRight size={16} className="text-stone-400 group-hover:text-[#4A3AFF] transition" />
+                      <ChevronRight size={16} className="text-ink-400 group-hover:text-[#4A3AFF] transition" />
                     </div>
                   </motion.div>
                 );
@@ -724,7 +724,7 @@ function AlbumDetailContent() {
               <div className="relative pl-6 sm:pl-10 space-y-10 max-w-4xl">
                 
                 {/* Continuous Vertical Timeline Connecting Line */}
-                <div className="absolute left-[17px] sm:left-[23px] top-6 bottom-6 w-[2px] bg-[#C7D2FE]/70 dark:bg-slate-700/70" />
+                <div className="absolute left-[17px] sm:left-[23px] top-6 bottom-6 w-[2px] bg-[#DADDE9]/70 dark:bg-ink-700/70" />
 
                 {paginatedMemories.map((memory) => {
                   const type = (memory.type || "Voice").toLowerCase();
@@ -738,33 +738,33 @@ function AlbumDetailContent() {
                       className="relative flex items-start gap-4 sm:gap-6 group cursor-pointer"
                     >
                       {/* Circular Type Icon Node (Exact Figma Match) */}
-                      <div className="w-[36px] h-[36px] sm:w-[42px] sm:h-[42px] rounded-full bg-[#4A3AFF] text-white flex items-center justify-center shrink-0 z-10 shadow-md ring-4 ring-white dark:ring-slate-900 group-hover:scale-110 transition-transform">
+                      <div className="w-[36px] h-[36px] sm:w-[42px] sm:h-[42px] rounded-full bg-[#4A3AFF] text-white flex items-center justify-center shrink-0 z-10 shadow-md ring-4 ring-white dark:ring-ink-900 group-hover:scale-110 transition-transform">
                         {isPhoto ? <ImageIcon size={18} /> : type === "written" ? <FileText size={18} /> : <Mic size={18} />}
                       </div>
 
                       {/* Timeline Story Content Block */}
                       <div className="flex-1 pt-0.5">
                         {/* Date Header */}
-                        <p className="text-xs font-semibold text-stone-400 dark:text-stone-500 mb-1">
+                        <p className="text-xs font-semibold text-ink-400 dark:text-ink-500 mb-1">
                           {memory.date || "Tuesday, 14 March"}
                         </p>
 
                         {/* Title */}
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="text-lg sm:text-xl font-bold text-stone-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
+                          <h3 className="text-lg sm:text-xl font-bold text-ink-900 dark:text-white leading-tight group-hover:text-[#4A3AFF] transition-colors">
                             {memory.title}
                           </h3>
                           <TaggedMembersBadge memory={memory} />
                         </div>
 
                         {/* Story Text Snippet */}
-                        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-medium leading-relaxed max-w-3xl mb-3">
+                        <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 font-medium leading-relaxed max-w-3xl mb-3">
                           {memory.description || "No story text available."}
                         </p>
 
                         {/* Wide Hero Photo Banner if Photo Memory (Exact Figma Match) */}
                         {isPhoto && (
-                          <div className="w-full max-w-3xl h-48 sm:h-56 md:h-64 rounded-[20px] overflow-hidden bg-stone-200 dark:bg-slate-700 shadow-md my-4 border border-[#C7D2FE]/50">
+                          <div className="w-full max-w-3xl h-48 sm:h-56 md:h-64 rounded-[20px] overflow-hidden bg-ink-200 dark:bg-ink-700 shadow-md my-4 border border-[#DADDE9]/50">
                             <img 
                               src={memory.image || "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80"} 
                               alt={memory.title} 
@@ -790,7 +790,7 @@ function AlbumDetailContent() {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-4 py-2 rounded-lg border border-[#C7D2FE] text-stone-700 font-bold bg-white hover:bg-[#EEF2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                className="px-4 py-2 rounded-lg border border-[#DADDE9] text-ink-700 font-bold bg-white hover:bg-[#F3F2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
               >
                 Previous
               </button>
@@ -802,7 +802,7 @@ function AlbumDetailContent() {
                   className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors ${
                     currentPage === page
                       ? 'bg-[#4A3AFF] text-white'
-                      : 'border border-[#C7D2FE] text-stone-700 bg-white hover:bg-[#EEF2FF]'
+                      : 'border border-[#DADDE9] text-ink-700 bg-white hover:bg-[#F3F2FF]'
                   }`}
                 >
                   {page}
@@ -812,7 +812,7 @@ function AlbumDetailContent() {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 rounded-lg border border-[#C7D2FE] text-stone-700 font-bold bg-white hover:bg-[#EEF2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                className="px-4 py-2 rounded-lg border border-[#DADDE9] text-ink-700 font-bold bg-white hover:bg-[#F3F2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
               >
                 Next
               </button>
@@ -849,11 +849,11 @@ function AlbumDetailContent() {
 
       {/* Delete Confirmation Modal */}
       {isDeleteModalOpen && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 animate-fade-in">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-ink-950/55 backdrop-blur-sm p-4 animate-fade-in">
           <div className="w-full max-w-sm rounded-[2rem] bg-white shadow-2xl animate-scale-up overflow-hidden relative">
-            <div className="flex items-center justify-between border-b border-[#4f37ff]/20 p-5">
-              <h3 className="text-lg font-black text-stone-900">Delete Album</h3>
-              <button onClick={() => setIsDeleteModalOpen(false)} className="text-stone-900 hover:text-stone-600 cursor-pointer">
+            <div className="flex items-center justify-between border-b border-[#4A3AFF]/20 p-5">
+              <h3 className="text-lg font-black text-ink-900">Delete Album</h3>
+              <button onClick={() => setIsDeleteModalOpen(false)} className="text-ink-900 hover:text-ink-600 cursor-pointer">
                 <X size={20} strokeWidth={2.5} />
               </button>
             </div>
@@ -863,20 +863,20 @@ function AlbumDetailContent() {
                   <Trash2 size={24} />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-stone-900">Are you sure?</p>
-                  <p className="text-xs font-semibold text-stone-500">This action cannot be undone.</p>
+                  <p className="text-sm font-bold text-ink-900">Are you sure?</p>
+                  <p className="text-xs font-semibold text-ink-500">This action cannot be undone.</p>
                 </div>
               </div>
               
-              <p className="text-sm font-medium text-stone-600">
-                Deleting <span className="font-bold text-stone-900">"{album?.title}"</span> will permanently remove this album and all its memories.
+              <p className="text-sm font-medium text-ink-600">
+                Deleting <span className="font-bold text-ink-900">"{album?.title}"</span> will permanently remove this album and all its memories.
               </p>
 
               <div className="flex gap-3 pt-2">
                 <button 
                   onClick={() => setIsDeleteModalOpen(false)}
                   disabled={isDeleting}
-                  className="flex-1 rounded-xl border border-[#c8c5ff] py-3 text-sm font-bold text-stone-900 hover:bg-stone-50 transition cursor-pointer disabled:opacity-50"
+                  className="flex-1 rounded-xl border border-[#D0CCFF] py-3 text-sm font-bold text-ink-900 hover:bg-ink-50 transition cursor-pointer disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -950,14 +950,14 @@ function ContributeMemoryModal({ albumId, token, onClose, onSuccess }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-      <div className="bg-white dark:bg-[#162033] border border-stone-200/80 dark:border-stone-850 rounded-[2.5rem] w-full max-w-lg p-6 md:p-8 shadow-2xl relative">
-        <button onClick={onClose} className="absolute top-6 right-6 text-stone-400 hover:text-stone-700 dark:hover:text-white transition cursor-pointer">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
+      <div className="bg-white dark:bg-[#181C33] border border-ink-200/80 dark:border-ink-800 rounded-[2.5rem] w-full max-w-lg p-6 md:p-8 shadow-2xl relative">
+        <button onClick={onClose} className="absolute top-6 right-6 text-ink-400 hover:text-ink-700 dark:hover:text-white transition cursor-pointer">
           <X size={20} />
         </button>
 
-        <h2 className="text-2xl font-black text-stone-850 dark:text-white mb-2">Contribute to Family Album</h2>
-        <p className="text-xs text-stone-500 font-medium mb-6">Select one of your voice, photo, or written memories to include in this shared album.</p>
+        <h2 className="text-2xl font-black text-ink-800 dark:text-white mb-2">Contribute to Family Album</h2>
+        <p className="text-xs text-ink-500 font-medium mb-6">Select one of your voice, photo, or written memories to include in this shared album.</p>
 
         {errorMsg && (
           <div className="p-3 mb-4 rounded-xl bg-red-50 text-red-600 text-xs font-bold">
@@ -966,9 +966,9 @@ function ContributeMemoryModal({ albumId, token, onClose, onSuccess }) {
         )}
 
         {userMemories.length === 0 ? (
-          <div className="py-8 text-center border border-dashed border-stone-200 rounded-2xl p-4">
-            <p className="text-sm font-bold text-stone-700 dark:text-stone-300">No unlinked memories found</p>
-            <p className="text-xs text-stone-400 mt-1">Create a new memory first to contribute to this family album.</p>
+          <div className="py-8 text-center border border-dashed border-ink-200 rounded-2xl p-4">
+            <p className="text-sm font-bold text-ink-700 dark:text-ink-300">No unlinked memories found</p>
+            <p className="text-xs text-ink-400 mt-1">Create a new memory first to contribute to this family album.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -980,15 +980,15 @@ function ContributeMemoryModal({ albumId, token, onClose, onSuccess }) {
                     key={mem.id}
                     onClick={() => setSelectedMemoryId(mem.id)}
                     className={`p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition ${
-                      isSelected ? "border-[#4A3AFF] bg-[#EEF2FF] dark:bg-indigo-950/40" : "border-stone-200 dark:border-stone-700 hover:bg-stone-50"
+                      isSelected ? "border-[#4A3AFF] bg-[#F3F2FF] dark:bg-brand-900/40" : "border-ink-200 dark:border-ink-700 hover:bg-ink-50"
                     }`}
                   >
                     <div>
-                      <h4 className="text-sm font-bold text-stone-850 dark:text-white">{mem.title}</h4>
-                      <p className="text-xs text-stone-500 font-medium">{mem.type || "Voice"} · {mem.date || "Recent"}</p>
+                      <h4 className="text-sm font-bold text-ink-800 dark:text-white">{mem.title}</h4>
+                      <p className="text-xs text-ink-500 font-medium">{mem.type || "Voice"} · {mem.date || "Recent"}</p>
                     </div>
                     <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                      isSelected ? "border-[#4A3AFF] bg-[#4A3AFF] text-white" : "border-stone-300"
+                      isSelected ? "border-[#4A3AFF] bg-[#4A3AFF] text-white" : "border-ink-300"
                     }`}>
                       {isSelected && <Check size={12} strokeWidth={3} />}
                     </div>
@@ -998,13 +998,13 @@ function ContributeMemoryModal({ albumId, token, onClose, onSuccess }) {
             </div>
 
             <div className="flex gap-3 pt-3">
-              <button type="button" onClick={onClose} className="flex-1 py-3.5 border rounded-2xl text-stone-700 font-bold text-sm hover:bg-stone-50 cursor-pointer">
+              <button type="button" onClick={onClose} className="flex-1 py-3.5 border rounded-2xl text-ink-700 font-bold text-sm hover:bg-ink-50 cursor-pointer">
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!selectedMemoryId || isSubmitting}
-                className="flex-1 py-3.5 bg-[#4A3AFF] text-white font-bold rounded-2xl text-sm shadow-md hover:bg-[#3b2dd1] transition cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 bg-[#4A3AFF] text-white font-bold rounded-2xl text-sm shadow-md hover:bg-[#3A2AE6] transition cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : "Link to Album"}
               </button>
@@ -1021,7 +1021,7 @@ export default function AlbumDetailPage() {
     <Suspense fallback={
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)]">
         <div className="w-8 h-8 rounded-full border-4 border-[var(--brand)] border-t-transparent animate-spin mb-2" />
-        <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Loading album...</span>
+        <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">Loading album...</span>
       </div>
     }>
       <AlbumDetailContent />

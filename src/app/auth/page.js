@@ -355,45 +355,57 @@ export default function AuthPage() {
 
   if (isSubmitting || isVerifying) {
     return (
-      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-white relative animate-fade-in">
+      <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-ink-950 text-white animate-fade-in">
+        <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(74,58,255,0.45),transparent)] blur-2xl" />
         {/* Skip button in top right */}
         <button 
           onClick={() => {
             setIsSubmitting(false);
             setIsVerifying(false);
           }}
-          className="absolute top-6 right-8 text-stone-400 font-semibold text-sm hover:text-stone-600 transition cursor-pointer"
+          className="absolute right-8 top-6 z-10 rounded-full px-3 py-1.5 text-sm font-medium text-white/50 transition hover:bg-white/10 hover:text-white"
         >
           Skip &times;
         </button>
 
         {/* 5-bar Soundwave logo animation */}
-        <div className="flex items-end justify-center gap-2 h-16 mb-8">
-          <span className="w-2.5 bg-[#4A3AFF] rounded-full animate-soundwave-1" />
-          <span className="w-2.5 bg-[#4A3AFF] rounded-full animate-soundwave-2" />
-          <span className="w-2.5 bg-[#4A3AFF] rounded-full animate-soundwave-3" />
-          <span className="w-2.5 bg-[#4A3AFF] rounded-full animate-soundwave-4" />
-          <span className="w-2.5 bg-[#4A3AFF] rounded-full animate-soundwave-5" />
+        <div className="relative mb-10 flex h-16 items-end justify-center gap-2">
+          <span className="w-2.5 bg-gradient-to-t from-brand-500 to-[#B9A8FF] rounded-full animate-soundwave-1" />
+          <span className="w-2.5 bg-gradient-to-t from-brand-500 to-[#B9A8FF] rounded-full animate-soundwave-2" />
+          <span className="w-2.5 bg-gradient-to-t from-brand-500 to-[#B9A8FF] rounded-full animate-soundwave-3" />
+          <span className="w-2.5 bg-gradient-to-t from-brand-500 to-[#B9A8FF] rounded-full animate-soundwave-4" />
+          <span className="w-2.5 bg-gradient-to-t from-brand-500 to-[#B9A8FF] rounded-full animate-soundwave-5" />
         </div>
 
         {/* Spoken Odyssey brand */}
-        <h2 className="text-[#4A3AFF] font-black text-3xl tracking-tight mb-20">
-          Spoken Odyssey
+        <h2 className="relative mb-16 font-display text-[44px] leading-none text-white">
+          Spoken <span className="italic text-white/70">Odyssey</span>
         </h2>
 
         {/* Tagline */}
         <div className="text-center">
-          <p className="text-xs font-black tracking-[0.25em] text-stone-500 uppercase mb-4">
+          <p className="relative mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/50">
             Preserving your legacy...
           </p>
-          <div className="w-64 h-[1.5px] bg-gradient-to-r from-transparent via-[#4A3AFF]/60 to-transparent mx-auto" />
+          <div className="mx-auto h-px w-64 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
         </div>
       </div>
     );
   }
 
   const renderTabSelector = (current) => (
-    <div className="flex p-1 bg-stone-100/70 rounded-[14px] w-full mb-8">
+    <>
+    <div className="mb-8">
+      <h1 className="font-display text-[44px] leading-[0.95] text-ink-900">
+        {current === "signup" ? "Begin your Odyssey" : "Welcome back"}
+      </h1>
+      <p className="mt-3 text-[15px] text-ink-500">
+        {current === "signup"
+          ? "Create a private home for the stories that matter."
+          : "Sign in to continue capturing your story."}
+      </p>
+    </div>
+    <div className="mb-8 flex w-full rounded-full bg-ink-100/80 p-1">
       <button
         type="button"
         onClick={() => {
@@ -401,10 +413,10 @@ export default function AuthPage() {
           setSuccessMsg("");
           setView("login");
         }}
-        className={`flex-1 py-2.5 text-center text-xs font-black rounded-xl transition-all cursor-pointer ${
+        className={`flex-1 rounded-full py-2.5 text-center text-[13px] font-semibold transition-all ${
           current === "login"
-            ? "bg-white text-stone-900 shadow-sm"
-            : "text-stone-400 hover:text-stone-600"
+            ? "bg-white text-ink-900 shadow-[0_1px_3px_rgba(11,14,36,0.12)]"
+            : "text-ink-400 hover:text-ink-600"
         }`}
       >
         Sign In
@@ -416,27 +428,28 @@ export default function AuthPage() {
           setSuccessMsg("");
           setView("signup");
         }}
-        className={`flex-1 py-2.5 text-center text-xs font-black rounded-xl transition-all cursor-pointer ${
+        className={`flex-1 rounded-full py-2.5 text-center text-[13px] font-semibold transition-all ${
           current === "signup"
-            ? "bg-white text-stone-900 shadow-sm"
-            : "text-stone-400 hover:text-stone-600"
+            ? "bg-white text-ink-900 shadow-[0_1px_3px_rgba(11,14,36,0.12)]"
+            : "text-ink-400 hover:text-ink-600"
         }`}
       >
         Create Account
       </button>
     </div>
+    </>
   );
 
   return (
     <AuthLayout view={view}>
-      <div className="w-full max-w-sm mx-auto relative z-10 py-6">
+      <div className="relative z-10 mx-auto w-full max-w-[400px] py-6">
         
         {/* Back Button */}
         {view !== "login" && view !== "signup" && view !== "reset" && (
           <div className="absolute -top-12 left-0">
             <button
               onClick={() => setView("login")}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 shadow-sm hover:border-[var(--brand)] hover:bg-slate-100 transition-all text-stone-750 dark:text-stone-300 cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 shadow-sm hover:border-[var(--brand)] hover:bg-ink-100 transition-all text-ink-700 dark:text-ink-300 cursor-pointer"
             >
               <ChevronLeft size={18} />
             </button>
@@ -445,8 +458,8 @@ export default function AuthPage() {
 
         {/* Pending Invitation Banner */}
         {hasPendingInvite && (
-          <div className="mb-5 p-3.5 bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-2xl text-center shadow-xs animate-fade-in">
-            <p className="text-xs font-bold text-[#4A3AFF] dark:text-indigo-300 flex items-center justify-center gap-1.5">
+          <div className="mb-5 p-3.5 bg-brand-50/90 dark:bg-brand-900/50 border border-brand-200 dark:border-brand-800 rounded-2xl text-center shadow-xs animate-fade-in">
+            <p className="text-xs font-bold text-[#4A3AFF] dark:text-brand-300 flex items-center justify-center gap-1.5">
               <span>✨</span>
               <span>Register or sign in to join the Family Circle!</span>
             </p>
@@ -455,15 +468,15 @@ export default function AuthPage() {
 
         {/* Status Messages */}
         {successMsg && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-400 p-4 text-xs font-bold shadow-sm animate-fade-in">
+          <div className="mb-6 flex items-center gap-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-400 p-4 text-[13px] font-medium animate-fade-in">
             <CheckCircle2 size={16} className="shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {errorMsg && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-400 p-4 text-xs font-bold shadow-sm animate-fade-in">
-            <span className="shrink-0 text-base">⚠️</span>
+          <div className="mb-6 flex items-center gap-2 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-400 p-4 text-[13px] font-medium animate-fade-in">
+            <span className="mt-px h-2 w-2 shrink-0 rounded-full bg-rose-500" aria-hidden="true" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -475,12 +488,12 @@ export default function AuthPage() {
 
             <form onSubmit={handleLoginSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">Email address</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">Email address</label>
                 <input 
                   type="email" 
                   placeholder="you@example.com" 
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                  className="w-full px-4 py-3 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -488,7 +501,7 @@ export default function AuthPage() {
 
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-3 pl-0.5">
-                  <label className="block text-xs font-bold text-stone-700">Password</label>
+                  <label className="block text-[13px] font-medium text-ink-700">Password</label>
                   <button
                     type="button"
                     onClick={() => {
@@ -506,14 +519,14 @@ export default function AuthPage() {
                     type={showPassword ? "text" : "password"} 
                     placeholder="••••••••" 
                     required
-                    className="w-full px-4 py-3 pr-12 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                    className="w-full px-4 py-3 pr-12 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition cursor-pointer"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -524,7 +537,7 @@ export default function AuthPage() {
               <button 
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3b2dd1] disabled:opacity-60 text-white font-bold transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer mt-2"
+                className="w-full h-12 rounded-full bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-60 text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_30px_-10px_rgba(74,58,255,0.6)] hover:-translate-y-px transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer mt-2"
               >
                 <span>Sign In</span>
                 <span className="text-base font-medium">&rarr;</span>
@@ -533,19 +546,19 @@ export default function AuthPage() {
 
             <div className="relative my-6 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-stone-200 dark:border-stone-800" />
+                <div className="w-full border-t border-ink-200 dark:border-ink-800" />
               </div>
-              <span className="relative px-3 bg-white text-xs font-semibold text-stone-400">or continue with</span>
+              <span className="relative px-3 bg-white text-xs font-semibold text-ink-400">or continue with</span>
             </div>
 
             <button 
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 py-3 rounded-xl bg-white border border-stone-200 hover:bg-stone-50 transition-all active:scale-[0.98] shadow-sm text-sm cursor-pointer"
+              className="w-full h-12 flex items-center justify-center gap-3 rounded-full bg-white border border-ink-900/[0.1] hover:border-ink-900/20 hover:bg-ink-50 transition-all active:scale-[0.98] text-sm"
             >
               <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" className="w-5 h-5" />
-              <span className="font-bold text-stone-750">Continue with Google</span>
+              <span className="font-bold text-ink-700">Continue with Google</span>
             </button>
           </div>
         )}
@@ -560,24 +573,24 @@ export default function AuthPage() {
                 setSuccessMsg("");
                 setView("login");
               }}
-              className="text-stone-400 hover:text-stone-600 transition text-sm font-semibold flex items-center gap-1.5 mb-6 cursor-pointer"
+              className="text-ink-400 hover:text-ink-600 transition text-sm font-semibold flex items-center gap-1.5 mb-6 cursor-pointer"
             >
               &larr; Back
             </button>
 
             <div className="mb-6">
-              <h1 className="text-2xl font-black tracking-tight text-stone-900 dark:text-white mb-2 font-sans">Reset password</h1>
-              <p className="text-xs lg:text-[13px] font-semibold text-stone-400 leading-relaxed max-w-xs">Enter your email and we'll send you instructions to reset your password.</p>
+              <h1 className="font-display mb-2 text-[38px] leading-none text-ink-900">Reset password</h1>
+              <p className="text-xs lg:text-[13px] font-semibold text-ink-400 leading-relaxed max-w-xs">Enter your email and we'll send you instructions to reset your password.</p>
             </div>
 
             <form onSubmit={handleResetSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">Email address</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">Email address</label>
                 <input
                   type="email"
                   placeholder="you@example.com"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                  className="w-full px-4 py-3 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -586,7 +599,7 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3b2dd1] disabled:opacity-60 text-white font-bold transition-all text-center text-sm cursor-pointer shadow-sm active:scale-[0.99] font-sans"
+                className="w-full h-12 rounded-full bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-60 text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_30px_-10px_rgba(74,58,255,0.6)] hover:-translate-y-px transition-all text-center text-sm cursor-pointer active:scale-[0.99] font-sans"
               >
                 Send reset link
               </button>
@@ -603,26 +616,26 @@ export default function AuthPage() {
                 setSuccessMsg("");
                 setView("reset");
               }}
-              className="text-stone-400 hover:text-stone-600 transition text-sm font-semibold flex items-center gap-1.5 mb-6 cursor-pointer"
+              className="text-ink-400 hover:text-ink-600 transition text-sm font-semibold flex items-center gap-1.5 mb-6 cursor-pointer"
             >
               &larr; Change Email
             </button>
 
             <div className="mb-6 text-left">
-              <div className="w-12 h-12 rounded-2xl bg-[#EEF2FF] text-[#4A3AFF] flex items-center justify-center mb-4 border border-[#C7D2FE]/60 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-4 border border-[#DADDE9]/60 shadow-sm">
                 <Lock size={22} />
               </div>
-              <h1 className="text-2xl font-black tracking-tight text-stone-900 dark:text-white mb-2 font-sans">
+              <h1 className="font-display mb-2 text-[38px] leading-none text-ink-900">
                 Enter Verification Code
               </h1>
-              <p className="text-xs lg:text-[13px] font-semibold text-stone-500 leading-relaxed">
-                We sent a 6-digit OTP code to <strong className="text-stone-800 dark:text-white">{email}</strong> via Brevo. Enter the code and your new password below.
+              <p className="text-xs lg:text-[13px] font-semibold text-ink-500 leading-relaxed">
+                We sent a 6-digit OTP code to <strong className="text-ink-800 dark:text-white">{email}</strong> via Brevo. Enter the code and your new password below.
               </p>
             </div>
 
             <form onSubmit={handleResetOtpSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">
                   6-Digit OTP Code
                 </label>
                 <input 
@@ -630,28 +643,28 @@ export default function AuthPage() {
                   maxLength={6}
                   placeholder="849204" 
                   required
-                  className="w-full p-3 text-center tracking-[0.5em] font-mono text-xl rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-bold text-stone-800 placeholder-stone-300 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)]"
+                  className="w-full p-3 text-center tracking-[0.5em] font-mono text-xl h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-bold text-ink-800 placeholder-ink-300 transition-all"
                   value={resetOtpCode}
                   onChange={(e) => setResetOtpCode(e.target.value.replace(/\D/g, ""))}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">New Password</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">New Password</label>
                 <div className="relative">
                   <input 
                     type={showResetPass ? "text" : "password"} 
                     placeholder="••••••••" 
                     required
                     minLength={6}
-                    className="w-full px-4 py-3 pr-12 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                    className="w-full px-4 py-3 pr-12 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                     value={newResetPassword}
                     onChange={(e) => setNewResetPassword(e.target.value)}
                   />
                   <button
                     type="button"
                     onClick={() => setShowResetPass(!showResetPass)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition cursor-pointer p-1"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition cursor-pointer p-1"
                     title={showResetPass ? "Hide password" : "Show password"}
                   >
                     {showResetPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -660,21 +673,21 @@ export default function AuthPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">Confirm New Password</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">Confirm New Password</label>
                 <div className="relative">
                   <input 
                     type={showConfirmResetPass ? "text" : "password"} 
                     placeholder="••••••••" 
                     required
                     minLength={6}
-                    className="w-full px-4 py-3 pr-12 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                    className="w-full px-4 py-3 pr-12 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                     value={confirmResetPassword}
                     onChange={(e) => setConfirmResetPassword(e.target.value)}
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmResetPass(!showConfirmResetPass)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition cursor-pointer p-1"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition cursor-pointer p-1"
                     title={showConfirmResetPass ? "Hide password" : "Show password"}
                   >
                     {showConfirmResetPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -685,7 +698,7 @@ export default function AuthPage() {
               <button 
                 type="submit"
                 disabled={isSubmitting || resetOtpCode.length !== 6}
-                className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3b2dd1] disabled:opacity-60 text-white font-bold transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer shadow-sm mt-4"
+                className="w-full h-12 rounded-full bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-60 text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_30px_-10px_rgba(74,58,255,0.6)] hover:-translate-y-px transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer shadow-sm mt-4"
               >
                 {isSubmitting ? (
                   <>
@@ -733,44 +746,44 @@ export default function AuthPage() {
 
             <form onSubmit={handleSignupSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">Full name</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">Full name</label>
                 <input 
                   type="text" 
                   placeholder="Your full name" 
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                  className="w-full px-4 py-3 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">Email address</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">Email address</label>
                 <input 
                   type="email" 
                   placeholder="you@example.com" 
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                  className="w-full px-4 py-3 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">Password</label>
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">Password</label>
                 <div className="relative">
                   <input 
                     type={showPassword ? "text" : "password"} 
                     placeholder="••••••••" 
                     required
-                    className="w-full px-4 py-3 pr-12 rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] text-sm"
+                    className="w-full px-4 py-3 pr-12 h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-medium text-ink-900 placeholder-ink-400 transition-all text-sm"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition cursor-pointer"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -783,9 +796,9 @@ export default function AuthPage() {
                   type="checkbox" 
                   required 
                   id="terms"
-                  className="rounded border-stone-300 text-[var(--brand)] focus:ring-[var(--brand)] h-4 w-4 cursor-pointer" 
+                  className="rounded border-ink-300 text-[var(--brand)] focus:ring-[var(--brand)] h-4 w-4 cursor-pointer" 
                 />
-                <label htmlFor="terms" className="text-xs font-medium text-stone-500 leading-normal cursor-pointer select-none">
+                <label htmlFor="terms" className="text-xs font-medium text-ink-500 leading-normal cursor-pointer select-none">
                   I agree to the <Link href="/terms" className="text-[var(--brand)] font-semibold hover:underline">Terms of Service</Link> and <Link href="/privacy" className="text-[var(--brand)] font-semibold hover:underline">Privacy Policy</Link>
                 </label>
               </div>
@@ -793,7 +806,7 @@ export default function AuthPage() {
               <button 
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3b2dd1] disabled:opacity-60 text-white font-bold transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer mt-4"
+                className="w-full h-12 rounded-full bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-60 text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_30px_-10px_rgba(74,58,255,0.6)] hover:-translate-y-px transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer mt-4"
               >
                 <span>Create Account</span>
                 <span className="text-base font-medium">&rarr;</span>
@@ -802,19 +815,19 @@ export default function AuthPage() {
 
             <div className="relative my-6 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-stone-200 dark:border-stone-800" />
+                <div className="w-full border-t border-ink-200 dark:border-ink-800" />
               </div>
-              <span className="relative px-3 bg-white text-xs font-semibold text-stone-400">or continue with</span>
+              <span className="relative px-3 bg-white text-xs font-semibold text-ink-400">or continue with</span>
             </div>
 
             <button 
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 py-3 rounded-xl bg-white border border-stone-200 hover:bg-stone-50 transition-all active:scale-[0.98] shadow-sm text-sm cursor-pointer"
+              className="w-full h-12 flex items-center justify-center gap-3 rounded-full bg-white border border-ink-900/[0.1] hover:border-ink-900/20 hover:bg-ink-50 transition-all active:scale-[0.98] text-sm"
             >
               <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" className="w-5 h-5" />
-              <span className="font-bold text-stone-750">Continue with Google</span>
+              <span className="font-bold text-ink-700">Continue with Google</span>
             </button>
           </div>
         )}
@@ -826,16 +839,16 @@ export default function AuthPage() {
               <div className="w-12 h-12 rounded-2xl bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center mb-4 border border-[var(--brand)]/20 shadow-sm">
                 <Mail size={22} />
               </div>
-              <h1 className="text-2xl font-black tracking-tight text-[var(--ink)] dark:text-white mb-2">Verify Your Email</h1>
-              <p className="text-sm font-semibold text-stone-500">
-                To activate your account, enter the 6-digit verification code below. Use code <span className="text-stone-800 dark:text-stone-200 font-extrabold">555555</span> for instant testing.
+              <h1 className="font-display mb-2 text-[38px] leading-none text-ink-900">Verify your email</h1>
+              <p className="text-sm font-semibold text-ink-500">
+                To activate your account, enter the 6-digit verification code below. Use code <span className="text-ink-800 dark:text-ink-200 font-extrabold">555555</span> for instant testing.
               </p>
             </div>
 
             {/* Code Verification Input Form */}
             <form onSubmit={handleVerifyCode} className="space-y-4 mb-6">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 pl-0.5">
+                <label className="mb-2 block text-[13px] font-medium text-ink-700">
                   6-Digit Code
                 </label>
                 <input 
@@ -843,7 +856,7 @@ export default function AuthPage() {
                   maxLength={6}
                   placeholder="555555" 
                   required
-                  className="w-full p-3 text-center tracking-[0.5em] font-mono text-xl rounded-xl border border-[#C7D2FE]/70 bg-[#F0F1FF]/30 focus:bg-white focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none font-bold text-stone-800 placeholder-stone-300 transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)]"
+                  className="w-full p-3 text-center tracking-[0.5em] font-mono text-xl h-12 rounded-[14px] border border-ink-900/[0.1] bg-white focus:border-brand-500/60 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] outline-none font-bold text-ink-800 placeholder-ink-300 transition-all"
                   value={verificationCode}
                   onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, ""))}
                 />
@@ -852,26 +865,26 @@ export default function AuthPage() {
               <button 
                 type="submit"
                 disabled={isVerifying || verificationCode.length !== 6}
-                className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3b2dd1] disabled:opacity-60 text-white font-bold transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer"
+                className="w-full h-12 rounded-full bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-60 text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_30px_-10px_rgba(74,58,255,0.6)] hover:-translate-y-px transition-all text-center flex items-center justify-center gap-2 text-sm cursor-pointer"
               >
                 <span>Verify Code</span>
                 <span className="text-base font-medium">&rarr;</span>
               </button>
             </form>
 
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs font-semibold text-stone-600">
+            <div className="rounded-xl border border-ink-200 bg-ink-50 p-4 text-xs font-semibold text-ink-600">
               Or verify by checking your email inbox for the verification link we sent.
             </div>
 
             <div className="mt-8 text-center text-xs">
-              <p className="text-stone-500 font-semibold mb-2">Didn&apos;t receive the link?</p>
+              <p className="text-ink-500 font-semibold mb-2">Didn&apos;t receive the link?</p>
               <button 
                 type="button"
                 onClick={handleResendVerification}
                 disabled={timer > 0 || isResending || !password}
                 className={`inline-flex items-center gap-1.5 font-black text-sm cursor-pointer ${
                   timer > 0 || !password
-                    ? "text-stone-400" 
+                    ? "text-ink-400" 
                     : "text-[var(--brand)] hover:underline"
                 }`}
               >
@@ -890,7 +903,7 @@ export default function AuthPage() {
               </button>
             </div>
 
-            <div className="mt-8 text-center text-sm border-t border-stone-100 pt-6">
+            <div className="mt-8 text-center text-sm border-t border-ink-100 pt-6">
               <button
                 type="button"
                 onClick={() => setView("login")}

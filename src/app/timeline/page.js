@@ -217,8 +217,8 @@ export default function TimelinePage() {
           
           {/* Header */}
           <motion.div variants={fadeInUp} className="mb-6 md:mb-8">
-            <h1 className="text-[28px] sm:text-[36px] md:text-[40px] font-black text-stone-900 tracking-tight leading-tight mb-1 md:mb-2">My Timeline</h1>
-            <p className="text-stone-500 font-medium text-[14px] sm:text-[15px]">
+            <h1 className="text-[28px] sm:text-[36px] md:text-[40px] font-black text-ink-900 tracking-tight leading-tight mb-1 md:mb-2">My Timeline</h1>
+            <p className="text-ink-500 font-medium text-[14px] sm:text-[15px]">
               {totalEntries} entries across {yearsActive} {yearsActive === 1 ? 'year' : 'years'}
             </p>
           </motion.div>
@@ -239,8 +239,8 @@ export default function TimelinePage() {
                   onClick={() => setActiveType(type)}
                   className={`px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-[12px] sm:text-[13px] font-bold transition-all shadow-xs border shrink-0 ${
                     activeType === type 
-                      ? "bg-white border-[#C7D2FE] text-[#4A3AFF]" 
-                      : "bg-transparent border-transparent text-stone-500 hover:bg-[#EEF2FF] hover:text-stone-700"
+                      ? "bg-white border-[#DADDE9] text-[#4A3AFF]" 
+                      : "bg-transparent border-transparent text-ink-500 hover:bg-[#F3F2FF] hover:text-ink-700"
                   }`}
                 >
                   {type}
@@ -249,15 +249,15 @@ export default function TimelinePage() {
             </div>
 
             {/* Right: Group By Filters */}
-            <div className="flex items-center gap-1 sm:gap-2 bg-[#EAEBFF]/50 backdrop-blur-sm p-1 rounded-full border border-[#C7D2FE]/50 shadow-xs self-start lg:self-auto shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2 bg-[#EEEDFF]/50 backdrop-blur-sm p-1 rounded-full border border-[#DADDE9]/50 shadow-xs self-start lg:self-auto shrink-0">
               {["Year", "Month", "Week", "Today"].map(group => (
                 <button
                   key={group}
                   onClick={() => setGroupBy(group)}
                   className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-[12px] font-bold transition-all ${
                     groupBy === group
-                      ? "bg-white text-[#4A3AFF] shadow-xs border border-[#C7D2FE]"
-                      : "text-stone-500 hover:text-stone-800 border border-transparent"
+                      ? "bg-white text-[#4A3AFF] shadow-xs border border-[#DADDE9]"
+                      : "text-ink-500 hover:text-ink-800 border border-transparent"
                   }`}
                 >
                   {group}
@@ -269,24 +269,24 @@ export default function TimelinePage() {
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-20">
               <Loader2 size={36} className="animate-spin text-[#4A3AFF] mb-4" />
-              <p className="text-stone-500 font-bold tracking-wide uppercase text-[12px]">Loading Timeline...</p>
+              <p className="text-ink-500 font-bold tracking-wide uppercase text-[12px]">Loading Timeline...</p>
             </div>
           ) : groupedMemories.length === 0 ? (
-            <motion.div variants={fadeInUp} className="flex flex-col items-center justify-center py-20 border border-dashed border-[#C7D2FE] bg-white/40 rounded-[24px] p-6 text-center">
-              <Filter size={44} className="text-[#C7D2FE] mb-4" />
-              <h3 className="text-lg font-bold text-stone-800 mb-1">No entries found</h3>
-              <p className="text-sm text-stone-500 max-w-sm">Try adjusting your type or group filters to see more memories.</p>
+            <motion.div variants={fadeInUp} className="flex flex-col items-center justify-center py-20 border border-dashed border-[#DADDE9] bg-white/40 rounded-[24px] p-6 text-center">
+              <Filter size={44} className="text-[#DADDE9] mb-4" />
+              <h3 className="text-lg font-bold text-ink-800 mb-1">No entries found</h3>
+              <p className="text-sm text-ink-500 max-w-sm">Try adjusting your type or group filters to see more memories.</p>
             </motion.div>
           ) : (
             <div className="relative pl-3 sm:pl-8 md:pl-24 max-w-6xl mx-auto">
-              <div className="absolute left-[16px] sm:left-[29px] md:left-[101px] top-4 bottom-0 w-[2px] bg-[#C7D2FE]" />
+              <div className="absolute left-[16px] sm:left-[29px] md:left-[101px] top-4 bottom-0 w-[2px] bg-[#DADDE9]" />
 
               {groupedMemories.map(({ key, items }) => {
                 const nodeColor = items[0]?.type === "voice" || items[0]?.type === "milestone" ? "#f59e0b" : items[0]?.type === "star" ? "#4A3AFF" : "#4A3AFF";
                 return (
                   <div key={key} className="relative mb-12 sm:mb-16 md:mb-20">
-                    <div className="absolute w-4 h-4 sm:w-5 sm:h-5 bg-[#EEF2FF] rounded-full border-[3px] sm:border-[4px] -left-[8px] sm:-left-[11px] top-[10px] sm:top-[14px]" style={{ borderColor: nodeColor }} />
-                    <motion.h2 variants={fadeInUp} className="text-[22px] sm:text-[26px] md:text-[28px] font-black text-stone-900 tracking-tight ml-5 sm:ml-8 mb-4 sm:mb-6 pt-1 sm:pt-2">
+                    <div className="absolute w-4 h-4 sm:w-5 sm:h-5 bg-[#F3F2FF] rounded-full border-[3px] sm:border-[4px] -left-[8px] sm:-left-[11px] top-[10px] sm:top-[14px]" style={{ borderColor: nodeColor }} />
+                    <motion.h2 variants={fadeInUp} className="text-[22px] sm:text-[26px] md:text-[28px] font-black text-ink-900 tracking-tight ml-5 sm:ml-8 mb-4 sm:mb-6 pt-1 sm:pt-2">
                       {key}
                     </motion.h2>
                     <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 ml-2 sm:ml-6 md:ml-10">
@@ -309,7 +309,7 @@ export default function TimelinePage() {
                               variants={fadeInUp} 
                               key={memory.id || memory._id} 
                               onClick={openView}
-                              className="figma-card flex flex-col justify-between group cursor-pointer h-full overflow-hidden bg-white border border-[#C7D2FE] p-5 sm:p-6 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-[20px] sm:rounded-[24px]"
+                              className="figma-card flex flex-col justify-between group cursor-pointer h-full overflow-hidden bg-white border border-[#DADDE9] p-5 sm:p-6 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-[20px] sm:rounded-[24px]"
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -318,12 +318,12 @@ export default function TimelinePage() {
                                     <span className="text-[11px] font-bold uppercase tracking-widest text-[#f59e0b]">VOICE</span>
                                   </div>
                                   <div className="flex items-center gap-1.5 shrink-0">
-                                    {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-stone-500" />}
-                                    <span className="text-[12px] font-bold text-stone-500">{dateStr}</span>
+                                    {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-ink-500" />}
+                                    <span className="text-[12px] font-bold text-ink-500">{dateStr}</span>
                                   </div>
                                 </div>
-                                <h3 className="text-[16px] sm:text-[18px] font-black text-stone-900 leading-snug mb-2 line-clamp-2 group-hover:text-[#4A3AFF] transition-colors">{memory.title}</h3>
-                                <p className="text-[13px] sm:text-[14px] text-stone-500 font-medium leading-relaxed line-clamp-2 mb-4">
+                                <h3 className="text-[16px] sm:text-[18px] font-black text-ink-900 leading-snug mb-2 line-clamp-2 group-hover:text-[#4A3AFF] transition-colors">{memory.title}</h3>
+                                <p className="text-[13px] sm:text-[14px] text-ink-500 font-medium leading-relaxed line-clamp-2 mb-4">
                                   {memory.description || "No transcript available for this voice memory."}
                                 </p>
                               </div>
@@ -340,10 +340,10 @@ export default function TimelinePage() {
                             variants={fadeInUp} 
                             key={memory.id || memory._id} 
                             onClick={openView}
-                            className="figma-card flex flex-col group cursor-pointer h-full overflow-hidden bg-white border border-[#C7D2FE] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-[20px] sm:rounded-[24px]"
+                            className="figma-card flex flex-col group cursor-pointer h-full overflow-hidden bg-white border border-[#DADDE9] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-[20px] sm:rounded-[24px]"
                           >
                             {hasVisualMedia && (
-                              <div className="bg-stone-900 relative overflow-hidden h-40 sm:h-44 w-full shrink-0">
+                              <div className="bg-ink-900 relative overflow-hidden h-40 sm:h-44 w-full shrink-0">
                                 {coverVid ? (
                                   <div className="relative w-full h-full">
                                     <video src={coverVid} className="w-full h-full object-cover opacity-80" />
@@ -370,17 +370,17 @@ export default function TimelinePage() {
                                 <div className="flex items-center justify-between gap-2 mb-3">
                                   <div className="flex items-center gap-1.5">
                                     {coverVid ? <Film size={15} strokeWidth={2.5} className="text-[#ec4899]" /> : getTypeIcon(memory.type)}
-                                    <span className="text-[11px] font-bold uppercase tracking-widest text-stone-600">
+                                    <span className="text-[11px] font-bold uppercase tracking-widest text-ink-600">
                                       {coverVid ? "VIDEO" : coverImg ? "PHOTO" : (memory.type || "MEMORY").toUpperCase()}
                                     </span>
                                   </div>
                                   <div className="flex items-center gap-1.5 shrink-0">
-                                    {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-stone-500" />}
-                                    <span className="text-[12px] font-bold text-stone-500">{dateStr}</span>
+                                    {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-ink-500" />}
+                                    <span className="text-[12px] font-bold text-ink-500">{dateStr}</span>
                                   </div>
                                 </div>
-                                <h3 className="text-[16px] sm:text-[18px] font-black text-stone-900 leading-snug mb-2 line-clamp-2 group-hover:text-[#4A3AFF] transition-colors">{memory.title}</h3>
-                                <p className="text-[13px] sm:text-[14px] text-stone-500 font-medium leading-relaxed line-clamp-3">
+                                <h3 className="text-[16px] sm:text-[18px] font-black text-ink-900 leading-snug mb-2 line-clamp-2 group-hover:text-[#4A3AFF] transition-colors">{memory.title}</h3>
+                                <p className="text-[13px] sm:text-[14px] text-ink-500 font-medium leading-relaxed line-clamp-3">
                                   {memory.description || "Captured moment in time. Continuing the journey."}
                                 </p>
                               </div>

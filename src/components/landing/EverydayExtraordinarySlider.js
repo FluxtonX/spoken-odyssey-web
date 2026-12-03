@@ -2,126 +2,48 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-// Columns grouped into 2-row pairs:
-// [Row 1 Item, Row 2 Item]
-// Initially visible 4 columns display the exact 8 cards from the screenshot:
-// Row 1: Family, Achievements, Travel, Concerts
-// Row 2: Pets, Sports, Together, Journeys
-const CHAPTER_PAIRS = [
-  [
-    {
-      id: "family",
-      title: "Family",
-      subtitle: "The people who matter most",
-      image: "/landing/chapters/chapter-family.jpg",
-    },
-    {
-      id: "pets",
-      title: "Pets",
-      subtitle: "The companions by your side",
-      image: "/landing/chapters/chapter-pets.jpg",
-    },
-  ],
-  [
-    {
-      id: "achievements",
-      title: "Achievements",
-      subtitle: "The moments you worked for",
-      image: "/landing/chapters/chapter-achievements.jpg",
-    },
-    {
-      id: "sports",
-      title: "Sports",
-      subtitle: "The passions that make you feel alive",
-      image: "/landing/chapters/chapter-sports.jpg",
-    },
-  ],
-  [
-    {
-      id: "travel",
-      title: "Travel",
-      subtitle: "The places that stay with you",
-      image: "/landing/chapters/chapter-travel.jpg",
-    },
-    {
-      id: "together",
-      title: "Together",
-      subtitle: "The moments shared around the table",
-      image: "/landing/chapters/chapter-together.jpg",
-    },
-  ],
-  [
-    {
-      id: "concerts",
-      title: "Concerts",
-      subtitle: "The experiences you never forget",
-      image: "/landing/chapters/chapter-concerts.jpg",
-    },
-    {
-      id: "journeys",
-      title: "Journeys",
-      subtitle: "The memories made along the way",
-      image: "/landing/chapters/chapter-journeys.jpg",
-    },
-  ],
-  [
-    {
-      id: "adventures",
-      title: "Adventures",
-      subtitle: "The places you explore",
-      image: "/landing/adventure.jpg",
-    },
-    {
-      id: "birthdays",
-      title: "Birthdays",
-      subtitle: "The milestones you celebrate",
-      image: "/landing/birthday.jpg",
-    },
-  ],
-  [
-    {
-      id: "weddings",
-      title: "Weddings",
-      subtitle: "The moments you cherish",
-      image: "/landing/wedding.jpg",
-    },
-    {
-      id: "celebrations",
-      title: "Celebrations",
-      subtitle: "Joy that echoes forever",
-      image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800",
-    },
-  ],
+// Life chapters shown in the landing slider (optimised 3:4 crops in /landing/chapters-hd).
+const CHAPTERS = [
+  { id: "family", title: "Family", subtitle: "The people who matter most", image: "/landing/chapters-hd/family.jpg" },
+  { id: "travel", title: "Travel", subtitle: "The places that stay with you", image: "/landing/chapters-hd/travel.jpg" },
+  { id: "birthdays", title: "Birthdays", subtitle: "The milestones you celebrate", image: "/landing/chapters-hd/birthdays.jpg" },
+  { id: "concerts", title: "Concerts", subtitle: "The experiences you never forget", image: "/landing/chapters-hd/concerts.jpg" },
+  { id: "pets", title: "Pets", subtitle: "The companions by your side", image: "/landing/chapters-hd/pets.jpg" },
+  { id: "weddings", title: "Weddings", subtitle: "The moments you cherish", image: "/landing/chapters-hd/weddings.jpg" },
+  { id: "together", title: "Together", subtitle: "Nights shared around the fire", image: "/landing/chapters-hd/together.jpg" },
+  { id: "sports", title: "Sports", subtitle: "The passions that make you feel alive", image: "/landing/chapters-hd/sports.jpg" },
+  { id: "journeys", title: "Journeys", subtitle: "The memories made along the way", image: "/landing/chapters-hd/journeys.jpg" },
+  { id: "cities", title: "Cities", subtitle: "The streets that shaped you", image: "/landing/chapters-hd/cities.jpg" },
+  { id: "adventures", title: "Adventures", subtitle: "The places you explore", image: "/landing/chapters-hd/adventures.jpg" },
 ];
 
 export default function EverydayExtraordinarySlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef(null);
-  const [columnWidth, setColumnWidth] = useState(0);
+  const [cardWidth, setCardWidth] = useState(0);
   const [visibleCount, setVisibleCount] = useState(4);
-  const gap = 24;
+  const gap = 20;
 
-  const totalColumns = CHAPTER_PAIRS.length;
-  const maxIndex = Math.max(0, totalColumns - visibleCount);
+  const total = CHAPTERS.length;
+  const maxIndex = Math.max(0, total - visibleCount);
 
   const updateDimensions = useCallback(() => {
-    if (containerRef.current) {
-      const containerWidth = containerRef.current.clientWidth;
-      let count = 4;
-      if (window.innerWidth < 640) {
-        count = 1;
-        setColumnWidth(containerWidth * 0.86);
-      } else if (window.innerWidth < 1024) {
-        count = 2;
-        setColumnWidth((containerWidth - gap) / 2);
-      } else {
-        count = 4;
-        setColumnWidth((containerWidth - 3 * gap) / 4);
-      }
-      setVisibleCount(count);
+    if (!containerRef.current) return;
+    const containerWidth = containerRef.current.clientWidth;
+    let count = 4;
+    if (window.innerWidth < 640) {
+      count = 1;
+      setCardWidth(containerWidth * 0.78);
+    } else if (window.innerWidth < 1024) {
+      count = 2;
+      setCardWidth((containerWidth - gap) / 2.3);
+    } else {
+      count = 4;
+      setCardWidth((containerWidth - 3 * gap) / 4.25);
     }
+    setVisibleCount(count);
   }, [gap]);
 
   useEffect(() => {
@@ -130,155 +52,94 @@ export default function EverydayExtraordinarySlider() {
     return () => window.removeEventListener("resize", updateDimensions);
   }, [updateDimensions]);
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : maxIndex));
-  };
+  // Clamp on render so a resize (fewer/more visible cards) never strands the slider.
+  const index = Math.min(currentIndex, maxIndex);
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
-  };
+  const handlePrev = () => setCurrentIndex(index > 0 ? index - 1 : maxIndex);
+  const handleNext = () => setCurrentIndex(index < maxIndex ? index + 1 : 0);
+
+  const progress = maxIndex === 0 ? 1 : (index + 1) / (maxIndex + 1);
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-18">
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        
-        {/* Header Block with Prev / Next Navigation Controls */}
-        <div className="mb-8 sm:mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            {/* Eyebrow */}
-            <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.24em] text-[#0066FF] mb-1.5">
-              FOR EVERY CHAPTER OF LIFE
+    <section className="relative overflow-hidden bg-white py-24 sm:py-32">
+      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow">For every chapter of life</p>
+            <h2 className="mt-4 text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] text-ink-900 sm:text-[56px]">
+              From the everyday
+              <span className="font-display block text-ink-500 italic">to the extraordinary.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-[16px] leading-relaxed text-ink-500">
+              Capture the moments that matter most — wherever life takes you.
             </p>
-
-            {/* Main Heading & Subtitle */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black leading-tight tracking-tight text-[#0B0E23]">
-                From the everyday to the extraordinary.
-              </h2>
-              <p className="text-xs sm:text-[13px] font-medium text-[#64748B] mt-1 sm:mt-0">
-                Capture the moments that matter most &mdash; wherever life takes you.
-              </p>
-            </div>
           </div>
 
-          {/* Next & Prev Arrows */}
-          <div className="flex items-center gap-2 shrink-0 self-end lg:self-auto">
+          <div className="flex shrink-0 items-center gap-2 self-start lg:self-auto">
             <button
               type="button"
               onClick={handlePrev}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition-all duration-200 hover:border-[#0066FF] hover:text-[#0066FF] hover:bg-slate-50 active:scale-95 cursor-pointer"
-              aria-label="Previous cards"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-ink-900/10 bg-white text-ink-800 transition hover:border-ink-900/25 hover:bg-ink-50 active:scale-95"
+              aria-label="Previous chapters"
             >
-              <ChevronLeft size={18} strokeWidth={2.4} />
+              <ArrowLeft size={18} />
             </button>
-
             <button
               type="button"
               onClick={handleNext}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition-all duration-200 hover:border-[#0066FF] hover:text-[#0066FF] hover:bg-slate-50 active:scale-95 cursor-pointer"
-              aria-label="Next cards"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-ink-900 text-white transition hover:bg-ink-800 active:scale-95"
+              aria-label="Next chapters"
             >
-              <ChevronRight size={18} strokeWidth={2.4} />
+              <ArrowRight size={18} />
             </button>
           </div>
         </div>
 
-        {/* 2-Row Carousel Viewport */}
-        <div className="overflow-hidden" ref={containerRef}>
+        <div className="overflow-visible" ref={containerRef}>
           <motion.div
             className="flex"
             style={{ gap: `${gap}px` }}
-            animate={{
-              x: -(currentIndex * (columnWidth + gap)),
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 260,
-              damping: 30,
-              mass: 0.7,
-            }}
+            animate={{ x: -(index * (cardWidth + gap)) }}
+            transition={{ type: "spring", stiffness: 220, damping: 30, mass: 0.8 }}
           >
-            {CHAPTER_PAIRS.map((pair, colIndex) => (
-              <div
-                key={colIndex}
-                style={{
-                  width: columnWidth ? `${columnWidth}px` : "23%",
-                  flexShrink: 0,
-                }}
-                className="flex flex-col gap-6 sm:gap-7"
+            {CHAPTERS.map((chapter, index) => (
+              <article
+                key={chapter.id}
+                style={{ width: cardWidth ? `${cardWidth}px` : "23%", flexShrink: 0 }}
+                className="group relative aspect-[3/4] select-none overflow-hidden rounded-[28px] bg-ink-100"
               >
-                {/* Row 1 Card */}
-                {pair[0] && (
-                  <div className="group cursor-pointer select-none flex flex-col">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-slate-100/90 transition-all duration-300 group-hover:shadow-[0_10px_25px_rgba(0,102,255,0.14)] group-hover:-translate-y-0.5">
-                      <img
-                        src={pair[0].image}
-                        alt={pair[0].title}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    </div>
-
-                    <div className="mt-3 pl-0.5">
-                      <h3 className="text-[16px] sm:text-[17px] font-bold leading-snug text-[#0B0E23] transition-colors group-hover:text-[#0066FF]">
-                        {pair[0].title}
-                      </h3>
-                      <p className="mt-0.5 text-xs sm:text-[13px] font-medium text-[#0066FF]">
-                        {pair[0].subtitle}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Row 2 Card */}
-                {pair[1] && (
-                  <div className="group cursor-pointer select-none flex flex-col">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-slate-100/90 transition-all duration-300 group-hover:shadow-[0_10px_25px_rgba(0,102,255,0.14)] group-hover:-translate-y-0.5">
-                      <img
-                        src={pair[1].image}
-                        alt={pair[1].title}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    </div>
-
-                    <div className="mt-3 pl-0.5">
-                      <h3 className="text-[16px] sm:text-[17px] font-bold leading-snug text-[#0B0E23] transition-colors group-hover:text-[#0066FF]">
-                        {pair[1].title}
-                      </h3>
-                      <p className="mt-0.5 text-xs sm:text-[13px] font-medium text-[#0066FF]">
-                        {pair[1].subtitle}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
+                <img
+                  src={chapter.image}
+                  alt={chapter.title}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                  loading="lazy"
+                  draggable={false}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent" />
+                <div className="absolute left-5 top-5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium tracking-wide text-white backdrop-blur-md">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-6">
+                  <h3 className="font-display text-[34px] leading-none text-white">{chapter.title}</h3>
+                  <p className="mt-2 text-[14px] text-white/75">{chapter.subtitle}</p>
+                </div>
+              </article>
             ))}
           </motion.div>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="mt-8 flex items-center justify-center gap-2">
-          {Array.from({ length: maxIndex + 1 }).map((_, dotIndex) => {
-            const isActive = currentIndex === dotIndex;
-            return (
-              <button
-                key={dotIndex}
-                type="button"
-                onClick={() => setCurrentIndex(dotIndex)}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  isActive
-                    ? "h-2 w-6 bg-[#0066FF] shadow-[0_2px_6px_rgba(0,102,255,0.35)]"
-                    : "h-2 w-2 bg-[#BFDBFE] hover:bg-[#93C5FD]"
-                }`}
-                aria-label={`Go to slide ${dotIndex + 1}`}
-              />
-            );
-          })}
+        <div className="mt-10 flex items-center gap-4">
+          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink-900/[0.07]">
+            <motion.div
+              className="h-full rounded-full bg-ink-900"
+              animate={{ width: `${progress * 100}%` }}
+              transition={{ type: "spring", stiffness: 200, damping: 30 }}
+            />
+          </div>
+          <span className="font-mono text-[12px] tabular-nums text-ink-400">
+            {String(index + 1).padStart(2, "0")} / {String(maxIndex + 1).padStart(2, "0")}
+          </span>
         </div>
-
       </div>
     </section>
   );

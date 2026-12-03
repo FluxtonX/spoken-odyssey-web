@@ -99,22 +99,22 @@ export default function AuthActionClient() {
         <div className="absolute -top-12 left-0">
           <Link
             href="/auth"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 shadow-sm hover:border-[var(--brand)] hover:bg-slate-100 transition-all text-stone-750 dark:text-stone-300"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 shadow-sm hover:border-[var(--brand)] hover:bg-ink-100 transition-all text-ink-700 dark:text-ink-300"
           >
             <ChevronLeft size={18} />
           </Link>
         </div>
 
         {successMsg && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-400 p-4 text-xs font-bold shadow-sm animate-fade-in">
+          <div className="mb-6 flex items-center gap-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-400 p-4 text-[13px] font-medium animate-fade-in">
             <CheckCircle2 size={16} className="shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {errorMsg && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-400 p-4 text-xs font-bold shadow-sm animate-fade-in">
-            <span className="shrink-0 text-base">⚠️</span>
+          <div className="mb-6 flex items-center gap-2 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-400 p-4 text-[13px] font-medium animate-fade-in">
+            <span className="mt-px h-2 w-2 shrink-0 rounded-full bg-rose-500" aria-hidden="true" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -124,7 +124,7 @@ export default function AuthActionClient() {
             <h1 className="text-2xl font-black tracking-tight text-[var(--ink)] dark:text-white">
               Invalid Link
             </h1>
-            <p className="text-sm font-semibold text-stone-500">
+            <p className="text-sm font-semibold text-ink-500">
               This authentication link is invalid or has expired.
             </p>
             <Link
@@ -145,7 +145,7 @@ export default function AuthActionClient() {
               <h1 className="text-2xl font-black tracking-tight text-[var(--ink)] dark:text-white mb-2">
                 {isSubmitting ? "Verifying Email..." : successMsg ? "Email Verified" : "Verification Failed"}
               </h1>
-              <p className="text-sm font-semibold text-stone-500">
+              <p className="text-sm font-semibold text-ink-500">
                 {isSubmitting
                   ? "Please wait while we confirm your email address."
                   : successMsg
@@ -173,14 +173,14 @@ export default function AuthActionClient() {
               <h1 className="text-3xl font-black tracking-tight text-[var(--ink)] dark:text-white mb-2">
                 Set New Password
               </h1>
-              <p className="text-sm font-semibold text-stone-500">
+              <p className="text-sm font-semibold text-ink-500">
                 Choose a strong password for your account.
               </p>
             </div>
 
             <form onSubmit={handleResetSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-black text-stone-500 uppercase tracking-wider mb-2 pl-1">
+                <label className="block text-xs font-black text-ink-500 uppercase tracking-wider mb-2 pl-1">
                   New Password
                 </label>
                 <input
@@ -189,13 +189,13 @@ export default function AuthActionClient() {
                   minLength={6}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15 outline-none font-bold text-[var(--ink)] dark:text-white transition-all shadow-sm text-sm"
+                  className="w-full p-4 rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15 outline-none font-bold text-[var(--ink)] dark:text-white transition-all shadow-sm text-sm"
                   placeholder="••••••••"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black text-stone-500 uppercase tracking-wider mb-2 pl-1">
+                <label className="block text-xs font-black text-ink-500 uppercase tracking-wider mb-2 pl-1">
                   Confirm Password
                 </label>
                 <input
@@ -204,7 +204,7 @@ export default function AuthActionClient() {
                   minLength={6}
                   value={confirmPassword}
                   onChange={(event) => setConfirmPassword(event.target.value)}
-                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15 outline-none font-bold text-[var(--ink)] dark:text-white transition-all shadow-sm text-sm"
+                  className="w-full p-4 rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/15 outline-none font-bold text-[var(--ink)] dark:text-white transition-all shadow-sm text-sm"
                   placeholder="••••••••"
                 />
               </div>

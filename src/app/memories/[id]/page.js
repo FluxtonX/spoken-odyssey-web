@@ -437,7 +437,7 @@ function MemoryDetailContent() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)]">
         <div className="w-8 h-8 rounded-full border-4 border-[var(--brand)] border-t-transparent animate-spin mb-2" />
-        <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Loading memory...</span>
+        <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">Loading memory...</span>
       </div>
     );
   }
@@ -445,11 +445,11 @@ function MemoryDetailContent() {
   if (!memory || !album) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)] px-4 text-center">
-        <h2 className="text-2xl font-extrabold text-stone-800 mb-2">Memory Not Found</h2>
-        <p className="text-stone-500 text-sm max-w-md mb-6">The requested memory could not be loaded or may no longer be available.</p>
+        <h2 className="text-2xl font-extrabold text-ink-800 mb-2">Memory Not Found</h2>
+        <p className="text-ink-500 text-sm max-w-md mb-6">The requested memory could not be loaded or may no longer be available.</p>
         <button
           onClick={() => router.push("/memories")}
-          className="px-6 py-2.5 rounded-xl bg-[#4A3AFF] text-white font-bold text-sm shadow-md hover:bg-[#3b2dd1] transition-all cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-[#4A3AFF] text-white font-bold text-sm shadow-md hover:bg-[#3A2AE6] transition-all cursor-pointer"
         >
           Back to Memories
         </button>
@@ -576,13 +576,13 @@ function MemoryDetailContent() {
                     {memory.type}
                   </span>
                   {memory.mood && (
-                    <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-black text-stone-550 border border-stone-200/50 dark:border-stone-700/50">
+                    <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-black text-ink-600 border border-ink-200/50 dark:border-ink-700/50">
                       {memory.mood}
                     </span>
                   )}
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink)] dark:text-white mb-2">{memory.title}</h1>
-                <p className="text-xs sm:text-sm font-semibold text-stone-500 mb-6 leading-relaxed">{memory.description}</p>
+                <p className="text-xs sm:text-sm font-semibold text-ink-500 mb-6 leading-relaxed">{memory.description}</p>
                 
                 <VoicePlayer memory={memory} />
               </div>
@@ -596,19 +596,19 @@ function MemoryDetailContent() {
                       {memory.type}
                     </span>
                     {memory.mood && (
-                      <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-black text-stone-550 border border-stone-200/50 dark:border-stone-700/50">
+                      <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-black text-ink-600 border border-ink-200/50 dark:border-ink-700/50">
                         {memory.mood}
                       </span>
                     )}
                   </div>
                   <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink)] dark:text-white mb-2">{memory.title}</h1>
-                  <p className="text-xs sm:text-sm font-semibold text-stone-550 leading-relaxed">{memory.description}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-ink-600 leading-relaxed">{memory.description}</p>
                 </div>
               </div>
             )}
             {/* Action Buttons & Comments */}
-            <div className="border-t border-stone-100 dark:border-stone-800/60 px-5 py-3.5 bg-[var(--surface)] text-left">
-              <div className="mb-3 flex items-center justify-between px-1 text-[10px] font-bold text-stone-400">
+            <div className="border-t border-ink-100 dark:border-ink-800/60 px-5 py-3.5 bg-[var(--surface)] text-left">
+              <div className="mb-3 flex items-center justify-between px-1 text-[10px] font-bold text-ink-400">
                 <span className="flex items-center gap-1 select-none">
                   {reaction && <span className={selectedReaction?.color}>{selectedReaction?.icon}</span>}
                   {likesCount} reactions &nbsp;·&nbsp; {sharesCount} shares
@@ -618,7 +618,7 @@ function MemoryDetailContent() {
                 </button>
               </div>
 
-              <div className="relative flex items-center justify-between gap-1.5 border-t border-stone-100 dark:border-stone-800/60 pt-2 pb-1">
+              <div className="relative flex items-center justify-between gap-1.5 border-t border-ink-100 dark:border-ink-800/60 pt-2 pb-1">
                 {reactionPickerOpen && (
                   <div className="absolute bottom-full left-0 z-20 mb-2 flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl animate-scale-up">
                     {reactions.map((item) => (
@@ -640,8 +640,8 @@ function MemoryDetailContent() {
                   onMouseLeave={clearHoldTimer}
                   onTouchStart={startReactionHold}
                   onTouchEnd={quickReact}
-                  className={`group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold transition hover:bg-stone-50 dark:hover:bg-stone-800/50 cursor-pointer ${
-                    reaction ? selectedReaction?.color : "text-stone-600 hover:text-[var(--brand)]"
+                  className={`group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold transition hover:bg-ink-50 dark:hover:bg-ink-800/50 cursor-pointer ${
+                    reaction ? selectedReaction?.color : "text-ink-600 hover:text-[var(--brand)]"
                   }`}
                 >
                   <span className="text-lg leading-none">{reaction ? selectedReaction?.icon : "♥"}</span>
@@ -650,8 +650,8 @@ function MemoryDetailContent() {
                 
                 <button
                   onClick={() => setCommentsOpen((current) => !current)}
-                  className={`group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold transition hover:bg-stone-50 dark:hover:bg-stone-800/50 cursor-pointer ${
-                    commentsOpen ? "text-[var(--brand)]" : "text-stone-600 hover:text-[var(--brand)]"
+                  className={`group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold transition hover:bg-ink-50 dark:hover:bg-ink-800/50 cursor-pointer ${
+                    commentsOpen ? "text-[var(--brand)]" : "text-ink-600 hover:text-[var(--brand)]"
                   }`}
                 >
                   <MessageCircle size={18} className="transition-transform group-active:scale-90" />
@@ -660,7 +660,7 @@ function MemoryDetailContent() {
                 
                 <button
                   onClick={handleShare}
-                  className="group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold text-stone-600 transition hover:bg-stone-50 dark:hover:bg-stone-800/50 hover:text-[var(--brand)] cursor-pointer"
+                  className="group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold text-ink-600 transition hover:bg-ink-50 dark:hover:bg-ink-800/50 hover:text-[var(--brand)] cursor-pointer"
                 >
                   <Share2 size={18} className="transition-transform group-active:scale-90" />
                   <span className="text-xs">{shareNotice || "Share"}</span>
@@ -684,12 +684,12 @@ function MemoryDetailContent() {
         <aside className="space-y-5">
           <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm text-left">
             <div className="flex items-center gap-3">
-              <img src={owner?.avatar} alt="" className="h-12 w-12 rounded-full object-cover border border-stone-200" />
+              <img src={owner?.avatar} alt="" className="h-12 w-12 rounded-full object-cover border border-ink-200" />
               <div className="min-w-0">
                 <Link href={`/people/${owner?.id}`} className="block truncate text-sm font-black hover:text-[var(--brand)]">
                   {owner?.name}
                 </Link>
-                <p className="truncate text-xs font-bold text-stone-500">{owner?.role}</p>
+                <p className="truncate text-xs font-bold text-ink-500">{owner?.role}</p>
               </div>
             </div>
 
@@ -701,7 +701,7 @@ function MemoryDetailContent() {
           </section>
 
           <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm text-left">
-            <h2 className="text-sm font-black uppercase tracking-wide text-stone-500">Tags</h2>
+            <h2 className="text-sm font-black uppercase tracking-wide text-ink-500">Tags</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {memory.tags && memory.tags.length > 0 ? (
                 memory.tags.map((tag) => (
@@ -710,7 +710,7 @@ function MemoryDetailContent() {
                   </span>
                 ))
               ) : (
-                <span className="text-xs font-semibold text-stone-400">No tags</span>
+                <span className="text-xs font-semibold text-ink-400">No tags</span>
               )}
             </div>
           </section>
@@ -728,7 +728,7 @@ function MemoryDetailContent() {
       )}
       
       {showShareToast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl bg-slate-900 border border-stone-800 text-white p-4 text-xs font-bold shadow-lg animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl bg-ink-900 border border-ink-800 text-white p-4 text-xs font-bold shadow-lg animate-fade-in">
           <span>🔗 Memory link copied to clipboard!</span>
         </div>
       )}
@@ -739,7 +739,7 @@ function MemoryDetailContent() {
 function InfoRow({ icon: Icon, label, value }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg bg-[var(--background)] px-3 py-3">
-      <span className="flex items-center gap-2 text-xs font-black uppercase tracking-wide text-stone-500">
+      <span className="flex items-center gap-2 text-xs font-black uppercase tracking-wide text-ink-500">
         <Icon size={14} />
         {label}
       </span>
@@ -827,15 +827,15 @@ function EditSheet({ memory, onClose, onUpdate }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/45 p-0 backdrop-blur-sm sm:items-center sm:p-4 text-left">
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-ink-950/55 p-0 backdrop-blur-sm sm:items-center sm:p-4 text-left">
       <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl sm:max-w-xl sm:rounded-2xl flex flex-col justify-between">
         <div>
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-black tracking-tight text-[var(--ink)] dark:text-white">Edit Memory</h2>
-              <p className="mt-1.5 text-xs font-bold text-stone-500">Update memory properties and attachments.</p>
+              <p className="mt-1.5 text-xs font-bold text-ink-500">Update memory properties and attachments.</p>
             </div>
-            <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer text-stone-600 dark:text-stone-300">
+            <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer text-ink-600 dark:text-ink-300">
               <X size={18} />
             </button>
           </div>
@@ -848,7 +848,7 @@ function EditSheet({ memory, onClose, onUpdate }) {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 pl-0.5 mb-1.5">Title</label>
+              <label className="block text-xs font-bold uppercase tracking-wide text-ink-400 pl-0.5 mb-1.5">Title</label>
               <input 
                 type="text"
                 required
@@ -859,7 +859,7 @@ function EditSheet({ memory, onClose, onUpdate }) {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 pl-0.5 mb-1.5">Description</label>
+              <label className="block text-xs font-bold uppercase tracking-wide text-ink-400 pl-0.5 mb-1.5">Description</label>
               <textarea 
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -871,7 +871,7 @@ function EditSheet({ memory, onClose, onUpdate }) {
             {memory.type === "Text" ? (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 pl-0.5 mb-2">Background Preset</label>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-ink-400 pl-0.5 mb-2">Background Preset</label>
                   <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x">
                     {postBackgrounds.map((bg) => {
                       const isSelected = backgroundId === bg.id;
@@ -885,7 +885,7 @@ function EditSheet({ memory, onClose, onUpdate }) {
                             isSelected ? "border-[var(--brand)] scale-105" : "border-transparent opacity-70 hover:opacity-100"
                           }`}
                         >
-                          <span className="text-[10px] font-black uppercase text-center select-none truncate px-1 drop-shadow-sm text-stone-850 dark:text-white">
+                          <span className="text-[10px] font-black uppercase text-center select-none truncate px-1 drop-shadow-sm text-ink-800 dark:text-white">
                             {bg.overlayEmoji || bg.name.slice(0, 3)}
                           </span>
                         </button>
@@ -895,7 +895,7 @@ function EditSheet({ memory, onClose, onUpdate }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 pl-0.5 mb-2">Font Family</label>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-ink-400 pl-0.5 mb-2">Font Family</label>
                   <select 
                     value={fontId}
                     onChange={(e) => setFontId(e.target.value)}
@@ -911,18 +911,18 @@ function EditSheet({ memory, onClose, onUpdate }) {
               </div>
             ) : (memory.type === "Photo" || memory.type === "Video") ? (
               <div className="space-y-3">
-                <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 pl-0.5 mb-1.5">Replace Attachments</label>
-                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-stone-200 bg-slate-50 p-6 text-center dark:border-stone-850 dark:bg-slate-900/50 hover:bg-stone-50 transition">
+                <label className="block text-xs font-bold uppercase tracking-wide text-ink-400 pl-0.5 mb-1.5">Replace Attachments</label>
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-ink-200 bg-ink-50 p-6 text-center dark:border-ink-800 dark:bg-ink-900/50 hover:bg-ink-50 transition">
                   <Upload className="mb-2 text-[var(--brand)]" size={22} />
                   <span className="text-xs font-black text-[var(--ink)] dark:text-white">Upload new files</span>
-                  <span className="mt-0.5 text-[10px] text-stone-550">Choose {memory.type === "Photo" ? "photos" : "videos"} from your device</span>
+                  <span className="mt-0.5 text-[10px] text-ink-600">Choose {memory.type === "Photo" ? "photos" : "videos"} from your device</span>
                   <input type="file" multiple accept={memory.type === "Photo" ? "image/*" : "video/*"} onChange={handleFiles} className="sr-only" />
                 </label>
 
                 {previews.length > 0 && (
                   <div className="flex gap-2 overflow-x-auto pb-1 max-w-full">
                     {previews.map((item, index) => (
-                      <div key={index} className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden border border-stone-200">
+                      <div key={index} className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden border border-ink-200">
                         {memory.type === "Photo" ? (
                           <img src={item.url} alt="" className="h-full w-full object-cover" />
                         ) : (
@@ -937,16 +937,16 @@ function EditSheet({ memory, onClose, onUpdate }) {
               </div>
             ) : memory.type === "Voice" ? (
               <div className="space-y-3">
-                <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 pl-0.5 mb-1.5">Replace Voice Note</label>
-                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-stone-200 bg-slate-50 p-6 text-center dark:border-stone-850 dark:bg-slate-900/50 hover:bg-stone-50 transition">
+                <label className="block text-xs font-bold uppercase tracking-wide text-ink-400 pl-0.5 mb-1.5">Replace Voice Note</label>
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-ink-200 bg-ink-50 p-6 text-center dark:border-ink-800 dark:bg-ink-900/50 hover:bg-ink-50 transition">
                   <Mic className="mb-2 text-[var(--brand)]" size={22} />
                   <span className="text-xs font-black text-[var(--ink)] dark:text-white">Choose audio recording file</span>
-                  <span className="mt-0.5 text-[10px] text-stone-550">Replaces current recording (.mp3, .wav, .m4a)</span>
+                  <span className="mt-0.5 text-[10px] text-ink-600">Replaces current recording (.mp3, .wav, .m4a)</span>
                   <input type="file" accept="audio/*" onChange={handleVoice} className="sr-only" />
                 </label>
 
                 {previews.length > 0 && (
-                  <div className="text-[10px] font-bold text-stone-500 bg-stone-100 p-2 rounded-lg truncate">
+                  <div className="text-[10px] font-bold text-ink-500 bg-ink-100 p-2 rounded-lg truncate">
                     🎵 Selected: {previews[0].name}
                   </div>
                 )}
@@ -958,7 +958,7 @@ function EditSheet({ memory, onClose, onUpdate }) {
                 type="button"
                 onClick={onClose}
                 disabled={isSaving}
-                className="flex-1 py-3.5 border border-stone-200 dark:border-stone-700 rounded-xl text-stone-700 dark:text-stone-300 font-extrabold text-sm hover:bg-stone-50 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 py-3.5 border border-ink-200 dark:border-ink-700 rounded-xl text-ink-700 dark:text-ink-300 font-extrabold text-sm hover:bg-ink-50 dark:hover:bg-ink-800 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -982,7 +982,7 @@ export default function MemoryDetailPage() {
     <Suspense fallback={
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)]">
         <div className="w-8 h-8 rounded-full border-4 border-[var(--brand)] border-t-transparent animate-spin mb-2" />
-        <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Loading memory...</span>
+        <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">Loading memory...</span>
       </div>
     }>
       <MemoryDetailContent />

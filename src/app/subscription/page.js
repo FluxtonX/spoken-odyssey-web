@@ -136,7 +136,7 @@ export default function SubscriptionPage() {
         <div className="w-full mt-2 md:mt-6 px-4 md:px-8 max-w-6xl mx-auto flex flex-col">
           
           {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-stone-400 mb-2">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-400 mb-2">
             <span>Dashboard</span>
             <ChevronRight size={14} />
             <span className="text-[#4A3AFF] font-bold">Subscription</span>
@@ -144,10 +144,10 @@ export default function SubscriptionPage() {
 
           {/* Page Title & Subtitle */}
           <motion.div variants={fadeInUp} className="mb-8">
-            <h1 className="text-[32px] md:text-[40px] font-extrabold text-stone-900 tracking-tight leading-tight mb-1">
+            <h1 className="text-[32px] md:text-[40px] font-extrabold text-ink-900 tracking-tight leading-tight mb-1">
               Subscription & Storage
             </h1>
-            <p className="text-stone-500 font-medium text-[15px]">
+            <p className="text-ink-500 font-medium text-[15px]">
               Manage your plan, storage, and billing.
             </p>
           </motion.div>
@@ -177,17 +177,17 @@ export default function SubscriptionPage() {
             {/* Top Bar: Title & Export Button */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-[20px] font-bold text-stone-900 leading-tight">
+                <h2 className="text-[20px] font-bold text-ink-900 leading-tight">
                   Storage Usage
                 </h2>
-                <p className="text-[14px] font-medium text-stone-500 mt-1">
-                  <span className="font-bold text-stone-800">{currentPlan.usedStorageGb} GB</span> of {currentPlan.totalStorageGb} GB used ({usedPercentage}%)
+                <p className="text-[14px] font-medium text-ink-500 mt-1">
+                  <span className="font-bold text-ink-800">{currentPlan.usedStorageGb} GB</span> of {currentPlan.totalStorageGb} GB used ({usedPercentage}%)
                 </p>
               </div>
 
               <button
                 onClick={handleExportData}
-                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-800 font-bold border border-stone-200/90 rounded-full px-5 py-2.5 text-[13px] shadow-sm hover:shadow transition-all cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-ink-50 text-ink-800 font-bold border border-ink-200/90 rounded-full px-5 py-2.5 text-[13px] shadow-sm hover:shadow transition-all cursor-pointer shrink-0"
               >
                 <Download size={15} className="text-[#4A3AFF]" />
                 Export Data
@@ -195,7 +195,7 @@ export default function SubscriptionPage() {
             </div>
 
             {/* Combined Storage Multi-Bar */}
-            <div className="w-full h-3.5 bg-stone-200/70 rounded-full overflow-hidden flex my-6 p-0.5">
+            <div className="w-full h-3.5 bg-ink-200/70 rounded-full overflow-hidden flex my-6 p-0.5">
               {/* Voice (4.2GB) */}
               <div className="h-full bg-[#4A3AFF] rounded-l-full transition-all duration-1000" style={{ width: `${(4.2 / currentPlan.totalStorageGb) * 100}%` }} />
               {/* Photos (2.1GB) */}
@@ -212,48 +212,48 @@ export default function SubscriptionPage() {
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#4A3AFF]" />
-                  <span className="text-[13px] font-semibold text-stone-600">Voice recordings</span>
+                  <span className="text-[13px] font-semibold text-ink-600">Voice recordings</span>
                 </div>
-                <div className="w-full h-1.5 bg-stone-200/70 rounded-full overflow-hidden mb-2">
+                <div className="w-full h-1.5 bg-ink-200/70 rounded-full overflow-hidden mb-2">
                   <div className="h-full bg-[#4A3AFF] rounded-full" style={{ width: "70%" }} />
                 </div>
-                <span className="text-[14px] font-bold text-stone-900">4.2 GB</span>
+                <span className="text-[14px] font-bold text-ink-900">4.2 GB</span>
               </div>
 
               {/* Photos */}
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-                  <span className="text-[13px] font-semibold text-stone-600">Photos</span>
+                  <span className="text-[13px] font-semibold text-ink-600">Photos</span>
                 </div>
-                <div className="w-full h-1.5 bg-stone-200/70 rounded-full overflow-hidden mb-2">
+                <div className="w-full h-1.5 bg-ink-200/70 rounded-full overflow-hidden mb-2">
                   <div className="h-full bg-[#10B981] rounded-full" style={{ width: "40%" }} />
                 </div>
-                <span className="text-[14px] font-bold text-stone-900">2.1 GB</span>
+                <span className="text-[14px] font-bold text-ink-900">2.1 GB</span>
               </div>
 
               {/* Written */}
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
-                  <span className="text-[13px] font-semibold text-stone-600">Written journals</span>
+                  <span className="text-[13px] font-semibold text-ink-600">Written journals</span>
                 </div>
-                <div className="w-full h-1.5 bg-stone-200/70 rounded-full overflow-hidden mb-2">
+                <div className="w-full h-1.5 bg-ink-200/70 rounded-full overflow-hidden mb-2">
                   <div className="h-full bg-[#F59E0B] rounded-full" style={{ width: "20%" }} />
                 </div>
-                <span className="text-[14px] font-bold text-stone-900">0.8 GB</span>
+                <span className="text-[14px] font-bold text-ink-900">0.8 GB</span>
               </div>
 
               {/* Other */}
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#334155]" />
-                  <span className="text-[13px] font-semibold text-stone-600">Other</span>
+                  <span className="text-[13px] font-semibold text-ink-600">Other</span>
                 </div>
-                <div className="w-full h-1.5 bg-stone-200/70 rounded-full overflow-hidden mb-2">
+                <div className="w-full h-1.5 bg-ink-200/70 rounded-full overflow-hidden mb-2">
                   <div className="h-full bg-[#334155] rounded-full" style={{ width: "10%" }} />
                 </div>
-                <span className="text-[14px] font-bold text-stone-900">0.3 GB</span>
+                <span className="text-[14px] font-bold text-ink-900">0.3 GB</span>
               </div>
             </div>
           </motion.div>
@@ -262,18 +262,18 @@ export default function SubscriptionPage() {
               SECTION 2: CHOOSE A PLAN HEADER & TOGGLE
               ==================================================== */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <h2 className="text-[24px] md:text-[28px] font-bold text-stone-900 tracking-tight">
+            <h2 className="text-[24px] md:text-[28px] font-bold text-ink-900 tracking-tight">
               Choose a Plan
             </h2>
 
             {/* Monthly / Yearly Toggle Pill Container */}
-            <div className="bg-white/80 backdrop-blur-md border border-stone-200/80 rounded-full p-1 flex items-center shadow-sm shrink-0">
+            <div className="bg-white/80 backdrop-blur-md border border-ink-200/80 rounded-full p-1 flex items-center shadow-sm shrink-0">
               <button
                 onClick={() => setBillingCycle("monthly")}
                 className={`px-5 py-2 rounded-full text-[13px] font-bold transition-all cursor-pointer ${
                   billingCycle === "monthly"
                     ? "bg-[#4A3AFF] text-white shadow-sm"
-                    : "text-stone-600 hover:text-stone-900"
+                    : "text-ink-600 hover:text-ink-900"
                 }`}
               >
                 Monthly
@@ -283,7 +283,7 @@ export default function SubscriptionPage() {
                 className={`px-5 py-2 rounded-full text-[13px] font-bold transition-all flex items-center gap-2 cursor-pointer ${
                   billingCycle === "yearly"
                     ? "bg-[#4A3AFF] text-white shadow-sm"
-                    : "text-stone-600 hover:text-stone-900"
+                    : "text-ink-600 hover:text-ink-900"
                 }`}
               >
                 <span>Yearly</span>
@@ -302,44 +302,44 @@ export default function SubscriptionPage() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
           >
             {/* 1. FREE PLAN CARD */}
-            <div className="figma-card rounded-[24px] p-6 flex flex-col justify-between border border-[#C7D2FE]/70 h-full relative">
+            <div className="figma-card rounded-[24px] p-6 flex flex-col justify-between border border-[#DADDE9]/70 h-full relative">
               <div>
-                <h3 className="text-[20px] font-bold text-stone-900 mb-2">Free</h3>
+                <h3 className="text-[20px] font-bold text-ink-900 mb-2">Free</h3>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-[40px] font-extrabold text-stone-900 tracking-tight">$0</span>
-                  <span className="text-[14px] font-semibold text-stone-500">/mo</span>
+                  <span className="text-[40px] font-extrabold text-ink-900 tracking-tight">$0</span>
+                  <span className="text-[14px] font-semibold text-ink-500">/mo</span>
                 </div>
-                <hr className="border-t border-stone-200/80 my-4" />
+                <hr className="border-t border-ink-200/80 my-4" />
 
                 <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>15 GB total storage</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Voice recordings (up to 10 min)</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Photo memories</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Written journals</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>5 family members</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Basic AI insights</span>
                   </li>
                 </ul>
               </div>
 
-              <button className="w-full bg-stone-100/90 text-stone-800 font-bold border border-stone-300/80 rounded-2xl py-3 text-[14px] cursor-default text-center mt-4">
+              <button className="w-full bg-ink-100/90 text-ink-800 font-bold border border-ink-300/80 rounded-2xl py-3 text-[14px] cursor-default text-center mt-4">
                 {currentPlan.name === "Free" ? "Current Plan" : "Downgrade to Free"}
               </button>
             </div>
@@ -351,7 +351,7 @@ export default function SubscriptionPage() {
                 ⭐ MOST POPULAR
               </div>
 
-              <div className="rounded-[24px] p-6 flex flex-col justify-between bg-gradient-to-b from-[#635BFF] to-[#4A3AFF] text-white border-2 border-indigo-400/80 shadow-2xl shadow-[#4A3AFF]/30 h-full relative overflow-hidden transform hover:-translate-y-1 transition-all">
+              <div className="rounded-[24px] p-6 flex flex-col justify-between bg-gradient-to-b from-[#635BFF] to-[#4A3AFF] text-white border-2 border-brand-400/80 shadow-2xl shadow-[#4A3AFF]/30 h-full relative overflow-hidden transform hover:-translate-y-1 transition-all">
                 <div>
                   <h3 className="text-[20px] font-bold text-white mb-2">Plus</h3>
                   <div className="flex items-baseline gap-1 mb-4">
@@ -405,7 +405,7 @@ export default function SubscriptionPage() {
                 ) : (
                   <button 
                     onClick={() => handleOpenCheckout("Plus")}
-                    className="w-full bg-white hover:bg-stone-50 text-[#4A3AFF] font-extrabold shadow-lg rounded-2xl py-3.5 text-[14px] text-center transition-all cursor-pointer mt-4"
+                    className="w-full bg-white hover:bg-ink-50 text-[#4A3AFF] font-extrabold shadow-lg rounded-2xl py-3.5 text-[14px] text-center transition-all cursor-pointer mt-4"
                   >
                     Upgrade to Plus
                   </button>
@@ -414,47 +414,47 @@ export default function SubscriptionPage() {
             </div>
 
             {/* 3. PRO PLAN CARD */}
-            <div className="figma-card rounded-[24px] p-6 flex flex-col justify-between border border-[#C7D2FE]/70 h-full relative">
+            <div className="figma-card rounded-[24px] p-6 flex flex-col justify-between border border-[#DADDE9]/70 h-full relative">
               <div>
-                <h3 className="text-[20px] font-bold text-stone-900 mb-2">Pro</h3>
+                <h3 className="text-[20px] font-bold text-ink-900 mb-2">Pro</h3>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-[40px] font-extrabold text-stone-900 tracking-tight">
+                  <span className="text-[40px] font-extrabold text-ink-900 tracking-tight">
                     {billingCycle === "yearly" ? "$12" : "$15"}
                   </span>
-                  <span className="text-[14px] font-semibold text-stone-500">/mo</span>
+                  <span className="text-[14px] font-semibold text-ink-500">/mo</span>
                 </div>
-                <hr className="border-t border-stone-200/80 my-4" />
+                <hr className="border-t border-ink-200/80 my-4" />
 
                 <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>500 GB total storage</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Everything in Plus</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Unlimited family members</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Legacy DNA analysis</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>AI biography generation</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Voice cloning & preservation</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Professional export (PDF/video)</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Dedicated support</span>
                   </li>
@@ -468,7 +468,7 @@ export default function SubscriptionPage() {
               ) : (
                 <button 
                   onClick={() => handleOpenCheckout("Pro")}
-                  className="w-full bg-[#4A3AFF] hover:bg-[#3b2ee0] text-white font-bold rounded-2xl py-3.5 text-[14px] text-center shadow-md hover:shadow-lg transition-all cursor-pointer mt-4"
+                  className="w-full bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-2xl py-3.5 text-[14px] text-center shadow-md hover:shadow-lg transition-all cursor-pointer mt-4"
                 >
                   Upgrade to Pro
                 </button>
@@ -476,43 +476,43 @@ export default function SubscriptionPage() {
             </div>
 
             {/* 4. FAMILY PLAN CARD */}
-            <div className="figma-card rounded-[24px] p-6 flex flex-col justify-between border border-[#C7D2FE]/70 h-full relative">
+            <div className="figma-card rounded-[24px] p-6 flex flex-col justify-between border border-[#DADDE9]/70 h-full relative">
               <div>
-                <h3 className="text-[20px] font-bold text-stone-900 mb-2">Family</h3>
+                <h3 className="text-[20px] font-bold text-ink-900 mb-2">Family</h3>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-[40px] font-extrabold text-stone-900 tracking-tight">
+                  <span className="text-[40px] font-extrabold text-ink-900 tracking-tight">
                     {billingCycle === "yearly" ? "$16" : "$20"}
                   </span>
-                  <span className="text-[14px] font-semibold text-stone-500">/mo</span>
+                  <span className="text-[14px] font-semibold text-ink-500">/mo</span>
                 </div>
-                <hr className="border-t border-stone-200/80 my-4" />
+                <hr className="border-t border-ink-200/80 my-4" />
 
                 <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>1 TB shared family storage</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Everything in Pro</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Up to 10 accounts</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Shared family timeline</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Family AI reports</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Collaborative albums</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700">
+                  <li className="flex items-start gap-2.5 text-[13px] font-semibold text-ink-700">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                     <span>Family legacy vault</span>
                   </li>
@@ -526,7 +526,7 @@ export default function SubscriptionPage() {
               ) : (
                 <button 
                   onClick={() => handleOpenCheckout("Family")}
-                  className="w-full bg-[#4A3AFF] hover:bg-[#3b2ee0] text-white font-bold rounded-2xl py-3.5 text-[14px] text-center shadow-md hover:shadow-lg transition-all cursor-pointer mt-4"
+                  className="w-full bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-2xl py-3.5 text-[14px] text-center shadow-md hover:shadow-lg transition-all cursor-pointer mt-4"
                 >
                   Get Family Plan
                 </button>
@@ -539,10 +539,10 @@ export default function SubscriptionPage() {
               ==================================================== */}
           <motion.div 
             variants={fadeInUp} 
-            className="figma-card w-full rounded-[24px] overflow-hidden mb-10 border border-[#C7D2FE]/70"
+            className="figma-card w-full rounded-[24px] overflow-hidden mb-10 border border-[#DADDE9]/70"
           >
-            <div className="p-6 border-b border-stone-200/70">
-              <h2 className="text-[20px] font-bold text-stone-900">
+            <div className="p-6 border-b border-ink-200/70">
+              <h2 className="text-[20px] font-bold text-ink-900">
                 Billing History
               </h2>
             </div>
@@ -550,18 +550,18 @@ export default function SubscriptionPage() {
             <div className="w-full overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-stone-50/50 text-[11px] font-extrabold text-stone-400 uppercase tracking-wider border-b border-stone-200/60">
+                  <tr className="bg-ink-50/50 text-[11px] font-extrabold text-ink-400 uppercase tracking-wider border-b border-ink-200/60">
                     <th className="py-3.5 px-6">DATE</th>
                     <th className="py-3.5 px-6">PLAN</th>
                     <th className="py-3.5 px-6">AMOUNT</th>
                     <th className="py-3.5 px-6">STATUS</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200/60 text-[14px] font-semibold text-stone-800">
+                <tbody className="divide-y divide-ink-200/60 text-[14px] font-semibold text-ink-800">
                   {billingHistory.map((item) => (
                     <tr key={item.id} className="hover:bg-white/60 transition-colors">
                       <td className="py-4 px-6">{item.date}</td>
-                      <td className="py-4 px-6 text-stone-600">{item.plan}</td>
+                      <td className="py-4 px-6 text-ink-600">{item.plan}</td>
                       <td className="py-4 px-6">{item.amount}</td>
                       <td className="py-4 px-6">
                         <span className={`font-bold px-3 py-1 rounded-full text-[12px] ${
@@ -584,7 +584,7 @@ export default function SubscriptionPage() {
               ==================================================== */}
           <motion.div 
             variants={fadeInUp}
-            className="w-full bg-gradient-to-r from-[#4A3AFF] to-[#3b2ee0] rounded-[24px] p-8 text-white flex flex-col md:flex-row items-center justify-between shadow-xl relative overflow-hidden"
+            className="w-full bg-gradient-to-r from-[#4A3AFF] to-[#3A2AE6] rounded-[24px] p-8 text-white flex flex-col md:flex-row items-center justify-between shadow-xl relative overflow-hidden"
           >
             {/* Background Light Effects */}
             <div className="absolute right-0 top-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
@@ -604,7 +604,7 @@ export default function SubscriptionPage() {
 
             <button 
               onClick={() => alert("Connecting to Spoken Odyssey Institutional Sales team...")}
-              className="bg-white hover:bg-stone-50 text-[#4A3AFF] font-bold text-[14px] px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer shrink-0 z-10"
+              className="bg-white hover:bg-ink-50 text-[#4A3AFF] font-bold text-[14px] px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer shrink-0 z-10"
             >
               Contact Sales
             </button>
@@ -617,12 +617,12 @@ export default function SubscriptionPage() {
             ==================================================== */}
         <AnimatePresence>
           {checkoutModal && (
-            <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-50 bg-ink-950/55 backdrop-blur-sm flex items-center justify-center p-4">
               <motion.div 
                 initial={{ scale: 0.95, opacity: 0, y: 15 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.95, opacity: 0, y: 15 }}
-                className="bg-white rounded-[24px] p-6 md:p-7 max-w-[440px] w-full shadow-2xl relative border border-stone-200 overflow-hidden"
+                className="bg-white rounded-[24px] p-6 md:p-7 max-w-[440px] w-full shadow-2xl relative border border-ink-200 overflow-hidden"
               >
                 {/* ----------------------------------------------------
                     STEP 1: REVIEW YOUR PLAN (Figma Screenshot 1)
@@ -634,59 +634,59 @@ export default function SubscriptionPage() {
                       {/* Top Stepper Indicator */}
                       <div className="flex items-center gap-1.5">
                         <span className="w-6 h-1 bg-[#4A3AFF] rounded-full" />
-                        <span className="w-6 h-1 bg-stone-200 rounded-full" />
+                        <span className="w-6 h-1 bg-ink-200 rounded-full" />
                       </div>
 
                       <button
                         onClick={() => setCheckoutModal(null)}
-                        className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-ink-100 hover:bg-ink-200 text-ink-500 flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <X size={16} />
                       </button>
                     </div>
 
-                    <h3 className="text-[20px] font-bold text-stone-900 mb-4">
+                    <h3 className="text-[20px] font-bold text-ink-900 mb-4">
                       Review your plan
                     </h3>
 
                     {/* Plan Summary Box */}
-                    <div className="bg-[#F4F6FF] rounded-2xl p-5 border border-[#D1D9FF]/70 mb-5 flex items-center justify-between">
+                    <div className="bg-[#F5F6FA] rounded-2xl p-5 border border-[#DADDE9]/70 mb-5 flex items-center justify-between">
                       <div>
-                        <h4 className="text-[17px] font-bold text-stone-900 leading-tight">
+                        <h4 className="text-[17px] font-bold text-ink-900 leading-tight">
                           {checkoutModal.planName} Plan
                         </h4>
-                        <p className="text-[13px] font-medium text-stone-500 mt-1">
+                        <p className="text-[13px] font-medium text-ink-500 mt-1">
                           {checkoutModal.storageGb} GB storage · Billed {billingCycle}
                         </p>
                       </div>
 
                       <div className="flex items-baseline gap-0.5">
                         <span className="text-[22px] font-extrabold text-[#4A3AFF]">${checkoutModal.price}</span>
-                        <span className="text-[13px] font-semibold text-stone-500">/mo</span>
+                        <span className="text-[13px] font-semibold text-ink-500">/mo</span>
                       </div>
                     </div>
 
                     {/* 2x2 Feature Pills Grid */}
                     <div className="grid grid-cols-2 gap-2.5 mb-6">
                       {checkoutModal.features.slice(0, 4).map((feat, idx) => (
-                        <div key={idx} className="bg-stone-50 border border-stone-200/80 rounded-xl p-2.5 flex items-center gap-2">
+                        <div key={idx} className="bg-ink-50 border border-ink-200/80 rounded-xl p-2.5 flex items-center gap-2">
                           <Check size={14} className="text-emerald-500 shrink-0" />
-                          <span className="text-[12px] font-semibold text-stone-700 leading-tight line-clamp-1">{feat}</span>
+                          <span className="text-[12px] font-semibold text-ink-700 leading-tight line-clamp-1">{feat}</span>
                         </div>
                       ))}
                     </div>
 
                     {/* Cost Breakdown Lines */}
                     <div className="space-y-2 mb-6 text-[14px]">
-                      <div className="flex justify-between font-medium text-stone-600">
+                      <div className="flex justify-between font-medium text-ink-600">
                         <span>{checkoutModal.planName} Plan ({billingCycle})</span>
                         <span>${checkoutModal.price.toFixed(2)}/mo</span>
                       </div>
-                      <div className="flex justify-between font-medium text-stone-600">
+                      <div className="flex justify-between font-medium text-ink-600">
                         <span>Tax</span>
                         <span>$0.00</span>
                       </div>
-                      <div className="flex justify-between font-bold text-stone-900 text-[16px] pt-2 border-t border-stone-100">
+                      <div className="flex justify-between font-bold text-ink-900 text-[16px] pt-2 border-t border-ink-100">
                         <span>Total today</span>
                         <span className="text-[#4A3AFF]">${checkoutModal.price.toFixed(2)}</span>
                       </div>
@@ -695,12 +695,12 @@ export default function SubscriptionPage() {
                     {/* Action Button */}
                     <button
                       onClick={() => setCheckoutModal(prev => (prev ? { ...prev, step: 2 } : null))}
-                      className="w-full bg-[#4A3AFF] hover:bg-[#3b2ee0] text-white font-bold text-[15px] py-3.5 rounded-2xl text-center shadow-lg transition-all cursor-pointer"
+                      className="w-full bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold text-[15px] py-3.5 rounded-2xl text-center shadow-lg transition-all cursor-pointer"
                     >
                       Continue to Payment
                     </button>
 
-                    <p className="text-[12px] font-medium text-stone-400 text-center mt-3">
+                    <p className="text-[12px] font-medium text-ink-400 text-center mt-3">
                       Cancel any time. No hidden fees.
                     </p>
                   </div>
@@ -717,7 +717,7 @@ export default function SubscriptionPage() {
                         <button
                           type="button"
                           onClick={() => setCheckoutModal(prev => (prev ? { ...prev, step: 1 } : null))}
-                          className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition-colors cursor-pointer"
+                          className="w-8 h-8 rounded-full bg-ink-100 hover:bg-ink-200 text-ink-600 flex items-center justify-center transition-colors cursor-pointer"
                         >
                           <ArrowLeft size={16} />
                         </button>
@@ -730,18 +730,18 @@ export default function SubscriptionPage() {
                       <button
                         type="button"
                         onClick={() => setCheckoutModal(null)}
-                        className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-ink-100 hover:bg-ink-200 text-ink-500 flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <X size={16} />
                       </button>
                     </div>
 
-                    <h3 className="text-[20px] font-bold text-stone-900 mb-4">
+                    <h3 className="text-[20px] font-bold text-ink-900 mb-4">
                       Payment details
                     </h3>
 
                     {/* SSL Security Info Banner */}
-                    <div className="bg-[#F4F6FF] text-[#4A3AFF] rounded-xl p-3.5 flex items-center gap-2.5 text-[13px] font-bold border border-[#D1D9FF]/70 mb-5">
+                    <div className="bg-[#F5F6FA] text-[#4A3AFF] rounded-xl p-3.5 flex items-center gap-2.5 text-[13px] font-bold border border-[#DADDE9]/70 mb-5">
                       <Lock size={16} className="shrink-0 text-[#4A3AFF]" />
                       <span>Your payment is secured with 256-bit SSL encryption</span>
                     </div>
@@ -749,7 +749,7 @@ export default function SubscriptionPage() {
                     {/* Form Fields */}
                     <div className="space-y-4 mb-5">
                       <div>
-                        <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1">
+                        <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1">
                           Name on card
                         </label>
                         <input
@@ -758,12 +758,12 @@ export default function SubscriptionPage() {
                           value={paymentForm.nameOnCard}
                           onChange={(e) => setPaymentForm(prev => ({ ...prev, nameOnCard: e.target.value }))}
                           placeholder="Abc"
-                          className="w-full px-4 py-3 bg-stone-50/80 border border-stone-200 rounded-xl text-[14px] font-medium text-stone-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                          className="w-full px-4 py-3 bg-ink-50/80 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1">
+                        <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1">
                           Card number
                         </label>
                         <input
@@ -772,13 +772,13 @@ export default function SubscriptionPage() {
                           value={paymentForm.cardNumber}
                           onChange={(e) => setPaymentForm(prev => ({ ...prev, cardNumber: e.target.value }))}
                           placeholder="1234 8746 4748 3838"
-                          className="w-full px-4 py-3 bg-stone-50/80 border border-stone-200 rounded-xl text-[14px] font-medium text-stone-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                          className="w-full px-4 py-3 bg-ink-50/80 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1">
+                          <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1">
                             Expiry
                           </label>
                           <input
@@ -787,11 +787,11 @@ export default function SubscriptionPage() {
                             value={paymentForm.expiry}
                             onChange={(e) => setPaymentForm(prev => ({ ...prev, expiry: e.target.value }))}
                             placeholder="12/21"
-                            className="w-full px-4 py-3 bg-stone-50/80 border border-stone-200 rounded-xl text-[14px] font-medium text-stone-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                            className="w-full px-4 py-3 bg-ink-50/80 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
                           />
                         </div>
                         <div>
-                          <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1">
+                          <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1">
                             CVV
                           </label>
                           <input
@@ -801,14 +801,14 @@ export default function SubscriptionPage() {
                             value={paymentForm.cvv}
                             onChange={(e) => setPaymentForm(prev => ({ ...prev, cvv: e.target.value }))}
                             placeholder="123"
-                            className="w-full px-4 py-3 bg-stone-50/80 border border-stone-200 rounded-xl text-[14px] font-medium text-stone-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                            className="w-full px-4 py-3 bg-ink-50/80 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800 focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* Total Due Line */}
-                    <div className="flex justify-between items-center py-3 text-[14px] font-bold text-stone-800 border-t border-stone-100 mb-5">
+                    <div className="flex justify-between items-center py-3 text-[14px] font-bold text-ink-800 border-t border-ink-100 mb-5">
                       <span>Total due today</span>
                       <span className="text-[#4A3AFF] text-[16px]">${checkoutModal.price.toFixed(2)}</span>
                     </div>
@@ -817,7 +817,7 @@ export default function SubscriptionPage() {
                     <button
                       type="submit"
                       disabled={isProcessingPayment}
-                      className="w-full bg-[#4A3AFF] hover:bg-[#3b2ee0] disabled:bg-[#4A3AFF]/80 text-white font-bold text-[15px] py-3.5 rounded-2xl text-center shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:bg-[#4A3AFF]/80 text-white font-bold text-[15px] py-3.5 rounded-2xl text-center shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isProcessingPayment ? (
                         <>
@@ -842,21 +842,21 @@ export default function SubscriptionPage() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-[24px] font-extrabold text-stone-900 mb-2">
+                    <h3 className="text-[24px] font-extrabold text-ink-900 mb-2">
                       You're on {checkoutModal.planName}!
                     </h3>
 
                     {/* Subtitle */}
-                    <p className="text-[14px] font-medium text-stone-500 mb-6 max-w-sm leading-relaxed">
+                    <p className="text-[14px] font-medium text-ink-500 mb-6 max-w-sm leading-relaxed">
                       Your plan has been upgraded. You now have access to {checkoutModal.storageGb} GB of storage and all {checkoutModal.planName} features.
                     </p>
 
                     {/* What's next Box */}
-                    <div className="w-full bg-[#F4F6FF] rounded-2xl p-5 border border-[#D1D9FF]/70 mb-6 text-left">
+                    <div className="w-full bg-[#F5F6FA] rounded-2xl p-5 border border-[#DADDE9]/70 mb-6 text-left">
                       <h4 className="text-[13px] font-bold text-[#4A3AFF] mb-3 uppercase tracking-wider">
                         What's next?
                       </h4>
-                      <ul className="space-y-2.5 text-[13px] font-semibold text-stone-700">
+                      <ul className="space-y-2.5 text-[13px] font-semibold text-ink-700">
                         <li className="flex items-center gap-2.5">
                           <Check size={15} className="text-[#4A3AFF] shrink-0" />
                           <span>Your new storage is available immediately</span>
@@ -875,7 +875,7 @@ export default function SubscriptionPage() {
                     {/* Primary Button */}
                     <button
                       onClick={handleCompleteUpgrade}
-                      className="w-full bg-[#4A3AFF] hover:bg-[#3b2ee0] text-white font-bold text-[15px] py-3.5 rounded-2xl text-center shadow-lg transition-all cursor-pointer"
+                      className="w-full bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold text-[15px] py-3.5 rounded-2xl text-center shadow-lg transition-all cursor-pointer"
                     >
                       Explore {checkoutModal.planName} Features
                     </button>

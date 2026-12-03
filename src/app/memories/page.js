@@ -337,7 +337,7 @@ export default function MyArchive() {
     if (type === "text" || type === "written") return <FileText size={16} strokeWidth={2.5} className="text-[#10b981]" />;
     if (type === "thought") return <Lightbulb size={16} strokeWidth={2.5} className="text-[#8b5cf6]" />;
     if (type === "photo" || type === "visual" || type === "image") return <ImageIcon size={16} strokeWidth={2.5} className="text-[#3b82f6]" />;
-    return <FileText size={16} strokeWidth={2.5} className="text-stone-400" />;
+    return <FileText size={16} strokeWidth={2.5} className="text-ink-400" />;
   };
 
   const getTypeLabel = (typeStr) => {
@@ -355,7 +355,7 @@ export default function MyArchive() {
     if (type === "text" || type === "written") return "text-[#10b981]";
     if (type === "thought") return "text-[#8b5cf6]";
     if (type === "photo" || type === "visual" || type === "image") return "text-[#3b82f6]";
-    return "text-stone-500";
+    return "text-ink-500";
   };
 
   return (
@@ -370,19 +370,19 @@ export default function MyArchive() {
       >
         <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <button onClick={() => router.back()} className="flex items-center gap-1.5 text-stone-500 hover:text-stone-800 font-bold text-[13px] mb-4 transition-colors w-max">
+            <button onClick={() => router.back()} className="flex items-center gap-1.5 text-ink-500 hover:text-ink-800 font-bold text-[13px] mb-4 transition-colors w-max">
               <ArrowLeft size={16} strokeWidth={2.5} /> Back
             </button>
-            <h1 className="text-4xl font-black text-stone-900 tracking-tight mb-2">My Odyssey</h1>
-            <p className="text-stone-500 font-medium">
+            <h1 className="mb-2 text-[34px] font-semibold leading-none tracking-[-0.035em] text-ink-900 md:text-[42px]">My <span className="font-display italic text-ink-500">Odyssey</span></h1>
+            <p className="text-ink-500 font-medium">
               You have <span className="font-bold text-[var(--brand)]">{filteredMemories.length} memories</span> matching your criteria.
             </p>
           </div>
           <button
             onClick={openPublishModal}
-            className="bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white px-6 py-3 rounded-2xl font-bold transition-all active:scale-95 shadow-md flex items-center justify-center gap-2"
+            className="btn-primary h-11 px-5 text-[14px]"
           >
-            <Plus size={20} strokeWidth={2.5} />
+            <Plus size={17} strokeWidth={2.4} />
             <span>Add memory</span>
           </button>
         </motion.div>
@@ -395,17 +395,17 @@ export default function MyArchive() {
                 key={type}
                 onClick={() => setActiveType(type)}
                 className={clsx(
-                  "px-5 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap border",
+                  "h-9 px-4 rounded-full text-[13px] font-medium transition-all whitespace-nowrap border",
                   activeType === type
-                    ? "bg-white border-[#4A3AFF] text-stone-900 shadow-sm"
-                    : "bg-transparent border-[#4A3AFF]/30 text-stone-600 hover:bg-white/40"
+                    ? "bg-ink-900 border-ink-900 text-white shadow-[0_6px_16px_-8px_rgba(11,14,36,0.6)]"
+                    : "bg-white border-ink-900/10 text-ink-600 hover:border-ink-900/25 hover:text-ink-900"
                 )}
               >
                 {type}
               </button>
             ))}
             
-            <div className="h-6 w-px bg-[#C7D2FE] mx-2 hidden sm:block"></div>
+            <div className="h-6 w-px bg-[#DADDE9] mx-2 hidden sm:block"></div>
 
             {years.map((year) => {
               if (year === "All") return null;
@@ -414,10 +414,10 @@ export default function MyArchive() {
                   key={year}
                   onClick={() => setActiveYear(year)}
                   className={clsx(
-                    "px-5 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap border",
+                    "h-9 px-4 rounded-full text-[13px] font-medium transition-all whitespace-nowrap border",
                     activeYear === year
-                      ? "bg-white border-[#4A3AFF] text-stone-900 shadow-sm"
-                      : "bg-transparent border-[#4A3AFF]/30 text-stone-600 hover:bg-white/40"
+                      ? "bg-ink-900 border-ink-900 text-white shadow-[0_6px_16px_-8px_rgba(11,14,36,0.6)]"
+                      : "bg-white border-ink-900/10 text-ink-600 hover:border-ink-900/25 hover:text-ink-900"
                   )}
                 >
                   {year}
@@ -431,7 +431,7 @@ export default function MyArchive() {
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value)}
-              className="bg-white border border-[#C7D2FE] text-stone-600 text-[14px] font-semibold rounded-[14px] px-4 py-2 focus:outline-none focus:border-[#4A3AFF] focus:ring-1 focus:ring-[#4A3AFF] transition-all cursor-pointer appearance-none pr-10 relative shadow-sm"
+              className="bg-white border border-[#DADDE9] text-ink-600 text-[14px] font-semibold rounded-[14px] px-4 py-2 focus:outline-none focus:border-[#4A3AFF] focus:ring-1 focus:ring-[#4A3AFF] transition-all cursor-pointer appearance-none pr-10 relative shadow-sm"
               style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%236b7280\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'%3E%3C/path%3E%3C/svg%3E")', backgroundPosition: 'right 0.75rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.2em 1.2em' }}
             >
               <option value="newest">Newest first</option>
@@ -465,12 +465,12 @@ export default function MyArchive() {
 
         {/* Grid / List Results */}
         {filteredMemories.length === 0 ? (
-          <motion.div variants={fadeInUp} className="w-full py-20 flex flex-col items-center justify-center border-2 border-dashed border-[#C7D2FE]/50 rounded-[24px] bg-white/40">
-            <div className="w-16 h-16 bg-[#F4F5FF] rounded-full flex items-center justify-center text-[#4A3AFF] mb-4">
+          <motion.div variants={fadeInUp} className="w-full py-20 flex flex-col items-center justify-center border-2 border-dashed border-[#DADDE9]/50 rounded-[24px] bg-white/40">
+            <div className="w-16 h-16 bg-[#F5F6FA] rounded-full flex items-center justify-center text-[#4A3AFF] mb-4">
               <Search size={28} />
             </div>
-            <h3 className="text-xl font-bold text-stone-800 mb-2">No memories found</h3>
-            <p className="text-stone-500 text-center max-w-sm">Try adjusting your filters or search query, or publish a new memory.</p>
+            <h3 className="text-xl font-bold text-ink-800 mb-2">No memories found</h3>
+            <p className="text-ink-500 text-center max-w-sm">Try adjusting your filters or search query, or publish a new memory.</p>
             <button
               onClick={() => {
                 setSearchQuery("");
@@ -513,7 +513,7 @@ export default function MyArchive() {
                     variants={fadeInUp}
                     key={memory._id || memory.id} 
                     onClick={openView}
-                    className="w-full flex items-center p-5 bg-[#EEF2FF]/60 backdrop-blur-md rounded-2xl border border-[#818CF8]/60 hover:bg-white transition-all cursor-pointer group shadow-sm"
+                    className="w-full flex items-center p-5 bg-[#F3F2FF]/60 backdrop-blur-md rounded-2xl border border-[#818CF8]/60 hover:bg-white transition-all cursor-pointer group shadow-sm"
                   >
                     <div className="flex items-center gap-5">
                       <div className={clsx(
@@ -531,10 +531,10 @@ export default function MyArchive() {
                       <div className="flex flex-col justify-center flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
                           <div className="flex items-center gap-2 min-w-0">
-                            {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={14} className="text-stone-400 shrink-0" />}
-                            <h3 className="text-[16px] font-bold text-stone-900 group-hover:text-[#4A3AFF] transition-colors truncate">{memory.title}</h3>
+                            {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={14} className="text-ink-400 shrink-0" />}
+                            <h3 className="text-[16px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors truncate">{memory.title}</h3>
                             {memory.deviceSource === "AI_GLASSES" && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
                                 👓 Glasses POV
                               </span>
                             )}
@@ -546,7 +546,7 @@ export default function MyArchive() {
                             <TaggedMembersBadge memory={memory} />
                           </div>
                         </div>
-                        <span className="text-[13px] font-medium text-stone-500">{dateStr}</span>
+                        <span className="text-[13px] font-medium text-ink-500">{dateStr}</span>
                       </div>
                     </div>
                   </motion.div>
@@ -571,19 +571,19 @@ export default function MyArchive() {
                             <img 
                               src={memory.ownerAvatarUrl || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop"} 
                               alt={memory.ownerDisplayName || "Author"} 
-                              className="w-8 h-8 rounded-full object-cover border border-[#C7D2FE]"
+                              className="w-8 h-8 rounded-full object-cover border border-[#DADDE9]"
                             />
                             <div className="flex flex-col">
-                              <span className="font-bold text-[13px] text-stone-900 leading-tight">
+                              <span className="font-bold text-[13px] text-ink-900 leading-tight">
                                 {memory.ownerDisplayName || "Author"}
                               </span>
-                              <span className="text-[11px] text-stone-500 font-medium">{dateStr}</span>
+                              <span className="text-[11px] text-ink-500 font-medium">{dateStr}</span>
                             </div>
                           </div>
                           
                           <div className="flex items-center gap-2 flex-wrap">
                             {memory.deviceSource === "AI_GLASSES" && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shadow-xs">
                                 👓 Glasses POV
                               </span>
                             )}
@@ -601,14 +601,14 @@ export default function MyArchive() {
                           </div>
                         </div>
                         <div className="flex items-start justify-between gap-2 mb-3">
-                          <h3 className="text-[22px] font-bold text-stone-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
+                          <h3 className="text-[22px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
                           <TaggedMembersBadge memory={memory} />
                         </div>
-                        {memory.description && <p className="text-stone-500 mb-6 line-clamp-2 text-[15px] leading-relaxed">{memory.description}</p>}
+                        {memory.description && <p className="text-ink-500 mb-6 line-clamp-2 text-[15px] leading-relaxed">{memory.description}</p>}
                       </div>
                       <div className="flex flex-wrap gap-2 mt-auto">
                         {(memory.tags && memory.tags.length > 0 ? memory.tags : ['memory']).map((tag) => (
-                          <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-stone-500">
+                          <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-ink-500">
                             {tag}
                           </span>
                         ))}
@@ -630,7 +630,7 @@ export default function MyArchive() {
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center gap-2 flex-wrap">
                           {memory.deviceSource === "AI_GLASSES" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shadow-xs">
                               👓 Glasses POV
                             </span>
                           )}
@@ -640,15 +640,15 @@ export default function MyArchive() {
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-stone-500" />}
-                          <span className="text-xs font-semibold text-stone-500">{dateStr}</span>
+                          {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-ink-500" />}
+                          <span className="text-xs font-semibold text-ink-500">{dateStr}</span>
                         </div>
                       </div>
                       <div className="flex items-start justify-between gap-2 mb-3">
-                        <h3 className="text-[22px] font-bold text-stone-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
+                        <h3 className="text-[22px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
                         <TaggedMembersBadge memory={memory} />
                       </div>
-                      <p className="text-stone-500 mb-6 line-clamp-2 text-[15px] leading-relaxed">
+                      <p className="text-ink-500 mb-6 line-clamp-2 text-[15px] leading-relaxed">
                         {memory.description || "No transcript available for this voice memory."}
                       </p>
                     </div>
@@ -659,7 +659,7 @@ export default function MyArchive() {
 
                     <div className="flex flex-wrap gap-2 mt-auto">
                       {(memory.tags && memory.tags.length > 0 ? memory.tags : ['memory']).map((tag) => (
-                        <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-stone-500">
+                        <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-ink-500">
                           {tag}
                         </span>
                       ))}
@@ -676,7 +676,7 @@ export default function MyArchive() {
                   className="figma-card overflow-hidden group break-inside-avoid cursor-pointer flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full mb-6"
                 >
                   {hasMedia && (
-                    <div className="bg-stone-900 relative overflow-hidden h-56 w-full shrink-0">
+                    <div className="bg-ink-900 relative overflow-hidden h-56 w-full shrink-0">
                       {coverImg ? (
                         <img 
                           src={coverImg} 
@@ -704,7 +704,7 @@ export default function MyArchive() {
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center gap-2 flex-wrap">
                           {memory.deviceSource === "AI_GLASSES" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shadow-xs">
                               👓 Glasses POV
                             </span>
                           )}
@@ -718,23 +718,23 @@ export default function MyArchive() {
                             <TimeCapsuleCountdown unlockAt={memory.unlockAt} />
                           )}
                           <div className="flex items-center gap-1.5">
-                            {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-stone-500" />}
-                            <span className="text-[13px] font-bold text-stone-700">{dateStr}</span>
+                            {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-ink-500" />}
+                            <span className="text-[13px] font-bold text-ink-700">{dateStr}</span>
                           </div>
                         </div>
                       </div>
                       <div className="flex items-start justify-between gap-2 mb-3">
-                        <h3 className="text-xl font-bold text-stone-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
+                        <h3 className="text-xl font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
                         <TaggedMembersBadge memory={memory} />
                       </div>
-                      <p className="text-stone-500 mb-6 text-[15px] leading-relaxed line-clamp-3">
+                      <p className="text-ink-500 mb-6 text-[15px] leading-relaxed line-clamp-3">
                         {memory.description}
                       </p>
                     </div>
                     
                     <div className="flex flex-wrap gap-2 mt-auto">
                       {(memory.tags && memory.tags.length > 0 ? memory.tags : ['memory']).map((tag) => (
-                        <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-stone-500">
+                        <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-ink-500">
                           {tag}
                         </span>
                       ))}
@@ -750,7 +750,7 @@ export default function MyArchive() {
           <div className="w-full pt-8 flex justify-center">
             <button
               onClick={() => setVisibleCount((prev) => prev + 12)}
-              className="px-8 py-3 rounded-full bg-[#EEF2FF] text-[#4A3AFF] font-bold text-sm border border-[#C7D2FE] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-sm"
+              className="px-8 py-3 rounded-full bg-[#F3F2FF] text-[#4A3AFF] font-bold text-sm border border-[#DADDE9] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-sm"
             >
               Load More Memories ({filteredMemories.length - visibleCount} remaining)
             </button>

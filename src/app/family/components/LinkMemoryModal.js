@@ -61,40 +61,40 @@ export default function LinkMemoryModal({ isOpen, onClose, familyCircleId, album
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-[#C7D2FE]/70 dark:border-slate-800 rounded-[24px] shadow-2xl p-6 md:p-8 max-h-[85vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-xl bg-white dark:bg-ink-900 border border-[#DADDE9]/70 dark:border-ink-800 rounded-[24px] shadow-2xl p-6 md:p-8 max-h-[85vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-stone-100 dark:border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-ink-100 dark:border-ink-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#EEF2FF] dark:bg-indigo-950 text-[#4A3AFF] dark:text-indigo-300 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-full bg-[#F3F2FF] dark:bg-brand-900 text-[#4A3AFF] dark:text-brand-300 flex items-center justify-center font-bold">
               <Link2 size={20} />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-stone-900 dark:text-white leading-tight">
+              <h2 className="text-xl font-bold text-ink-900 dark:text-white leading-tight">
                 {albumId ? "Contribute Memory to Family Album" : "Link Memory to Family Space"}
               </h2>
-              <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
+              <p className="text-xs font-medium text-ink-500 dark:text-ink-400">
                 Share a memory without changing its original ownership.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-stone-100 dark:bg-slate-800 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-ink-100 dark:bg-ink-800 text-ink-500 hover:text-ink-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Prominent Action Banner to Create New Memory directly */}
-        <div className="my-3 p-3.5 bg-gradient-to-r from-[#EEF2FF] to-indigo-50/80 dark:from-slate-800 dark:to-slate-800/60 border border-[#C7D2FE]/80 dark:border-slate-700 rounded-2xl flex items-center justify-between gap-3">
+        <div className="my-3 p-3.5 bg-gradient-to-r from-[#F3F2FF] to-brand-50/80 dark:from-ink-800 dark:to-ink-800/60 border border-[#DADDE9]/80 dark:border-ink-700 rounded-2xl flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-[#4A3AFF] text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
               <Plus size={18} />
             </div>
             <div className="min-w-0">
-              <h4 className="text-xs font-bold text-stone-900 dark:text-white truncate">Want to share something new?</h4>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate">Record a voice story or note directly into this Family Album.</p>
+              <h4 className="text-xs font-bold text-ink-900 dark:text-white truncate">Want to share something new?</h4>
+              <p className="text-[11px] text-ink-500 dark:text-ink-400 truncate">Record a voice story or note directly into this Family Album.</p>
             </div>
           </div>
           <button
@@ -102,7 +102,7 @@ export default function LinkMemoryModal({ isOpen, onClose, familyCircleId, album
               onClose();
               window.dispatchEvent(new CustomEvent("openPublishModal", { detail: { albumId, visibility: "Family" } }));
             }}
-            className="px-3.5 py-2 bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer"
+            className="px-3.5 py-2 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer"
           >
             <Plus size={14} />
             <span>Create New Memory</span>
@@ -118,16 +118,16 @@ export default function LinkMemoryModal({ isOpen, onClose, familyCircleId, album
           )}
 
           {loading ? (
-            <div className="py-12 text-center text-sm font-medium text-stone-400">
+            <div className="py-12 text-center text-sm font-medium text-ink-400">
               Loading your published memories...
             </div>
           ) : memories.length === 0 ? (
             <div className="py-12 text-center flex flex-col items-center justify-center">
               <FolderHeart size={32} className="text-[#4A3AFF] mb-2" />
-              <p className="text-sm font-bold text-stone-700 dark:text-stone-300">
+              <p className="text-sm font-bold text-ink-700 dark:text-ink-300">
                 No memories available to link
               </p>
-              <p className="text-xs text-stone-400 max-w-xs mt-1">
+              <p className="text-xs text-ink-400 max-w-xs mt-1">
                 Create and publish a memory in your Personal Odyssey first, or click + Record Story above!
               </p>
             </div>
@@ -144,17 +144,17 @@ export default function LinkMemoryModal({ isOpen, onClose, familyCircleId, album
               return (
                 <div
                   key={mem.id}
-                  className="flex items-center justify-between p-4 bg-stone-50/80 dark:bg-slate-800/60 border border-stone-200/60 dark:border-slate-700/50 rounded-[16px] hover:border-[#4A3AFF]/40 transition"
+                  className="flex items-center justify-between p-4 bg-ink-50/80 dark:bg-ink-800/60 border border-ink-200/60 dark:border-ink-700/50 rounded-[16px] hover:border-[#4A3AFF]/40 transition"
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-2">
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-700 border border-stone-200 dark:border-slate-600 flex items-center justify-center shrink-0 text-[#4A3AFF]">
+                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-ink-700 border border-ink-200 dark:border-ink-600 flex items-center justify-center shrink-0 text-[#4A3AFF]">
                       <FormatIcon size={18} />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="font-bold text-sm text-stone-900 dark:text-white truncate">
+                      <h4 className="font-bold text-sm text-ink-900 dark:text-white truncate">
                         {mem.title || "Untitled Memory"}
                       </h4>
-                      <p className="text-xs text-stone-500 dark:text-stone-400 truncate">
+                      <p className="text-xs text-ink-500 dark:text-ink-400 truncate">
                         {mem.occurredAt
                           ? new Date(mem.occurredAt).toLocaleDateString()
                           : "Recent"} • {mem.type || "Text"}
@@ -168,7 +168,7 @@ export default function LinkMemoryModal({ isOpen, onClose, familyCircleId, album
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer ${
                       isLinked
                         ? "bg-emerald-100 text-emerald-700 border border-emerald-300"
-                        : "bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white shadow-md active:scale-95"
+                        : "bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white shadow-md active:scale-95"
                     }`}
                   >
                     {isLinked ? (
@@ -190,10 +190,10 @@ export default function LinkMemoryModal({ isOpen, onClose, familyCircleId, album
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-stone-100 dark:border-slate-800 flex justify-end">
+        <div className="pt-3 border-t border-ink-100 dark:border-ink-800 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 rounded-xl text-xs font-bold transition cursor-pointer"
+            className="px-5 py-2.5 bg-ink-100 dark:bg-ink-800 text-ink-700 dark:text-ink-200 hover:bg-ink-200 rounded-xl text-xs font-bold transition cursor-pointer"
           >
             Done
           </button>

@@ -80,24 +80,24 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg overflow-hidden bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-indigo-100 dark:border-slate-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-lg overflow-hidden bg-white dark:bg-ink-900 rounded-3xl shadow-2xl border border-brand-100 dark:border-ink-800">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-stone-100 dark:border-slate-800/80 bg-gradient-to-r from-[#EEF2FF] to-white dark:from-slate-900 dark:to-slate-800">
+        <div className="flex items-center justify-between p-6 border-b border-ink-100 dark:border-ink-800/80 bg-gradient-to-r from-[#F3F2FF] to-white dark:from-ink-900 dark:to-ink-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#4A3AFF] text-white flex items-center justify-center shadow-md">
               <FolderHeart size={20} />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-stone-900 dark:text-white">Create Family Space Album</h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 font-medium">Bound directly to your connected Family Space.</p>
+              <h3 className="text-lg font-bold text-ink-900 dark:text-white">Create Family Space Album</h3>
+              <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Bound directly to your connected Family Space.</p>
             </div>
           </div>
 
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-stone-100 dark:bg-slate-800 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-ink-100 dark:bg-ink-800 text-ink-500 hover:text-ink-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -112,7 +112,7 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-ink-600 dark:text-ink-300">
               Album Title <span className="text-red-500">*</span>
             </label>
             <input
@@ -120,13 +120,13 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
               placeholder="e.g. Summer Family Trip 2026"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 outline-none focus:border-[#4A3AFF] transition"
+              className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 outline-none focus:border-[#4A3AFF] transition"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-ink-600 dark:text-ink-300">
               Subtitle / Description
             </label>
             <textarea
@@ -134,18 +134,18 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
               rows={2}
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm font-medium rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 outline-none focus:border-[#4A3AFF] transition resize-none"
+              className="w-full px-4 py-2.5 text-sm font-medium rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 outline-none focus:border-[#4A3AFF] transition resize-none"
             />
           </div>
 
           {/* Custom Cover File Upload Dropzone */}
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300 block">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-ink-600 dark:text-ink-300 block">
               Cover Photo
             </label>
 
             {filePreview ? (
-              <div className="relative aspect-[16/7] w-full rounded-2xl overflow-hidden border border-indigo-200 dark:border-slate-700 group">
+              <div className="relative aspect-[16/7] w-full rounded-2xl overflow-hidden border border-brand-200 dark:border-ink-700 group">
                 <img src={filePreview} alt="Cover Preview" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <button
@@ -159,9 +159,9 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                <label className="flex items-center justify-center gap-2 p-3.5 border-2 border-dashed border-indigo-200 dark:border-slate-700 rounded-2xl cursor-pointer hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition">
+                <label className="flex items-center justify-center gap-2 p-3.5 border-2 border-dashed border-brand-200 dark:border-ink-700 rounded-2xl cursor-pointer hover:bg-brand-50/50 dark:hover:bg-ink-800/50 transition">
                   <Upload size={18} className="text-[#4A3AFF]" />
-                  <span className="text-xs font-bold text-stone-700 dark:text-stone-300">Upload Custom Cover Photo</span>
+                  <span className="text-xs font-bold text-ink-700 dark:text-ink-300">Upload Custom Cover Photo</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -172,7 +172,7 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
 
                 {/* Preset Themes Selector */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Or choose a theme preset:</span>
+                  <span className="text-[11px] font-semibold text-ink-500 dark:text-ink-400">Or choose a theme preset:</span>
                   <div className="grid grid-cols-4 gap-2.5">
                     {COVER_PRESETS.map((presetUrl, i) => (
                       <div
@@ -197,18 +197,18 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
           </div>
 
           {/* Footer Actions */}
-          <div className="flex gap-3 pt-4 border-t border-stone-100 dark:border-slate-800">
+          <div className="flex gap-3 pt-4 border-t border-ink-100 dark:border-ink-800">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 text-xs font-bold text-stone-600 dark:text-stone-300 bg-stone-100 dark:bg-slate-800 rounded-2xl hover:bg-stone-200 transition cursor-pointer"
+              className="flex-1 py-3 text-xs font-bold text-ink-600 dark:text-ink-300 bg-ink-100 dark:bg-ink-800 rounded-2xl hover:bg-ink-200 transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-3 text-xs font-bold text-white bg-[#4A3AFF] hover:bg-[#3b2dd1] rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3 text-xs font-bold text-white bg-[#4A3AFF] hover:bg-[#3A2AE6] rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

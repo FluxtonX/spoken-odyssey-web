@@ -11,8 +11,17 @@ import LandingFooter from "@/components/landing/LandingFooter";
 
 function LoadingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-      <div className="w-8 h-8 rounded-full border-4 border-[var(--brand)] border-t-transparent animate-spin" />
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[var(--background)]" role="status" aria-live="polite">
+      <div className="relative h-16 w-16">
+        <div className="absolute inset-0 animate-ping rounded-full bg-brand-500/15 [animation-duration:1.8s]" />
+        <img src="/brand/odyssey-mark.png" alt="" className="relative h-16 w-16 object-contain" />
+      </div>
+      <div className="flex h-5 items-end gap-[3px]" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span key={i} className="h-full w-[3px] animate-eq rounded-full bg-ink-300" style={{ animationDelay: `${i * 0.12}s` }} />
+        ))}
+      </div>
+      <span className="sr-only">Loading Spoken Odyssey…</span>
     </div>
   );
 }
@@ -58,8 +67,8 @@ export default function LayoutShell({ children }) {
       <div className="relative flex flex-1 flex-col overflow-hidden md:flex-row">
         <DashboardBackground />
 
-        <main className="relative z-10 min-w-0 w-full flex-1 pb-20 transition-all duration-300 md:pb-0 md:pl-24 lg:pl-64">
-          <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 md:px-8 md:pb-12 md:pt-8">
+        <main className="relative z-10 min-w-0 w-full flex-1 pb-24 transition-all duration-300 md:pb-0 md:pl-20 lg:pl-64">
+          <div className="mx-auto w-full max-w-[1360px] px-4 py-6 sm:px-6 md:px-8 md:pb-16 md:pt-7 lg:px-10">
             {children}
           </div>
         </main>
@@ -67,7 +76,9 @@ export default function LayoutShell({ children }) {
         <PublishWizard />
         <MemoryViewModal />
       </div>
-      <LandingFooter />
+      <div className="relative z-10 md:pl-20 lg:pl-64">
+        <LandingFooter />
+      </div>
     </div>
   );
 }

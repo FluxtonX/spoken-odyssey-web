@@ -106,11 +106,11 @@ export default function UserTagPicker({ taggedUsers = [], onChange }) {
 
   return (
     <div className="w-full relative" ref={dropdownRef}>
-      <label className="block text-[13px] font-bold text-stone-700 mb-2 flex items-center justify-between">
+      <label className="block text-[13px] font-bold text-ink-700 mb-2 flex items-center justify-between">
         <span className="flex items-center gap-1.5">
           <AtSign size={14} className="text-[#4A3AFF]" /> Tag People & Family
         </span>
-        <span className="text-stone-400 text-xs font-normal">Optional</span>
+        <span className="text-ink-400 text-xs font-normal">Optional</span>
       </label>
 
       {/* Selected Tag Pills */}
@@ -119,7 +119,7 @@ export default function UserTagPicker({ taggedUsers = [], onChange }) {
           {taggedUsers.map((user) => (
             <span
               key={user.id}
-              className="inline-flex items-center gap-2 bg-[#EEF2FF] border border-[#C7D2FE] text-[#4A3AFF] px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition-transform hover:scale-105"
+              className="inline-flex items-center gap-2 bg-[#F3F2FF] border border-[#DADDE9] text-[#4A3AFF] px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition-transform hover:scale-105"
             >
               <span className="w-5 h-5 rounded-full bg-[#4A3AFF] text-white flex items-center justify-center text-[10px] font-black uppercase overflow-hidden">
                 {user.avatar ? (
@@ -143,7 +143,7 @@ export default function UserTagPicker({ taggedUsers = [], onChange }) {
 
       {/* Input Field */}
       <div className="relative">
-        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
+        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400">
           <AtSign size={16} />
         </div>
         <input
@@ -152,13 +152,13 @@ export default function UserTagPicker({ taggedUsers = [], onChange }) {
           onChange={handleInputChange}
           onFocus={() => setIsOpen(true)}
           placeholder="Type @ to tag a family member or connection..."
-          className="w-full border border-stone-200 rounded-2xl pl-10 pr-10 py-3 focus:outline-none focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/20 transition-all font-medium text-stone-800 text-sm shadow-sm"
+          className="w-full border border-ink-200 rounded-2xl pl-10 pr-10 py-3 focus:outline-none focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/20 transition-all font-medium text-ink-800 text-sm shadow-sm"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600"
           >
             <X size={16} />
           </button>
@@ -167,16 +167,16 @@ export default function UserTagPicker({ taggedUsers = [], onChange }) {
 
       {/* Autocomplete Dropdown */}
       {isOpen && (
-        <div className="absolute z-50 left-0 right-0 mt-2 bg-white border border-stone-200 rounded-2xl shadow-xl max-h-60 overflow-y-auto p-2">
+        <div className="absolute z-50 left-0 right-0 mt-2 bg-white border border-ink-200 rounded-2xl shadow-xl max-h-60 overflow-y-auto p-2">
           {isLoading ? (
-            <div className="p-4 text-center text-xs text-stone-400 font-medium">Loading connections...</div>
+            <div className="p-4 text-center text-xs text-ink-400 font-medium">Loading connections...</div>
           ) : filteredConnections.length > 0 ? (
             filteredConnections.map((user) => (
               <button
                 key={user.id}
                 type="button"
                 onClick={() => handleSelectUser(user)}
-                className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#EEF2FF]/60 transition-colors text-left group"
+                className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#F3F2FF]/60 transition-colors text-left group"
               >
                 <div className="w-9 h-9 rounded-full bg-[#4A3AFF] text-white flex items-center justify-center text-xs font-bold shadow-sm overflow-hidden shrink-0">
                   {user.avatar ? (
@@ -186,23 +186,23 @@ export default function UserTagPicker({ taggedUsers = [], onChange }) {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-bold text-stone-900 text-sm group-hover:text-[#4A3AFF] transition-colors truncate">
+                  <div className="font-bold text-ink-900 text-sm group-hover:text-[#4A3AFF] transition-colors truncate">
                     {user.name}
                   </div>
-                  <div className="text-xs text-stone-400 font-medium truncate flex items-center gap-2">
+                  <div className="text-xs text-ink-400 font-medium truncate flex items-center gap-2">
                     <span>{user.profession}</span>
                     {user.relation && user.relation !== user.profession && (
-                      <span className="px-2 py-0.5 rounded-md bg-stone-100 text-[10px] font-bold text-stone-500">
+                      <span className="px-2 py-0.5 rounded-md bg-ink-100 text-[10px] font-bold text-ink-500">
                         {user.relation}
                       </span>
                     )}
                   </div>
                 </div>
-                <UserPlus size={16} className="text-stone-400 group-hover:text-[#4A3AFF] transition-colors shrink-0" />
+                <UserPlus size={16} className="text-ink-400 group-hover:text-[#4A3AFF] transition-colors shrink-0" />
               </button>
             ))
           ) : (
-            <div className="p-4 text-center text-xs text-stone-400 font-medium">
+            <div className="p-4 text-center text-xs text-ink-400 font-medium">
               No matching connections found. You can type names in the standard Tags field.
             </div>
           )}

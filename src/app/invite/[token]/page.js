@@ -83,10 +83,10 @@ export default function InvitePage() {
   // Show loading while auth is initializing or invitation is being validated
   if (authLoading || validating) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-purple-50 dark:from-ink-900 dark:via-ink-800 dark:to-brand-900 flex items-center justify-center p-4">
         <div className="text-center">
           <Loader2 className="animate-spin text-[#4A3AFF] mx-auto mb-4" size={48} />
-          <p className="text-stone-600 dark:text-stone-400">Loading invitation...</p>
+          <p className="text-ink-600 dark:text-ink-400">Loading invitation...</p>
         </div>
       </div>
     );
@@ -94,18 +94,18 @@ export default function InvitePage() {
 
   if (error || !invitation) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-8 text-center">
+      <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-purple-50 dark:from-ink-900 dark:via-ink-800 dark:to-brand-900 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white dark:bg-ink-800 rounded-3xl shadow-2xl p-8 text-center">
           <div className="w-20 h-20 rounded-full bg-red-100 dark:bg-red-950/30 text-red-500 flex items-center justify-center mx-auto mb-6">
             <XCircle size={40} />
           </div>
-          <h1 className="text-2xl font-bold text-stone-900 dark:text-white mb-3">Invalid or Expired Invitation</h1>
-          <p className="text-stone-600 dark:text-stone-400 mb-6">
+          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-3">Invalid or Expired Invitation</h1>
+          <p className="text-ink-600 dark:text-ink-400 mb-6">
             {error || "This invitation link is invalid or has expired."}
           </p>
           <a
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#4A3AFF] text-white font-semibold rounded-2xl hover:bg-[#3b2dd1] transition"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#4A3AFF] text-white font-semibold rounded-2xl hover:bg-[#3A2AE6] transition"
           >
             Go to Home
             <ArrowRight size={18} />
@@ -117,23 +117,23 @@ export default function InvitePage() {
 
   if (accepted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-purple-50 dark:from-ink-900 dark:via-ink-800 dark:to-brand-900 flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-8 text-center"
+          className="max-w-md w-full bg-white dark:bg-ink-800 rounded-3xl shadow-2xl p-8 text-center"
         >
           <div className="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/30 text-emerald-500 flex items-center justify-center mx-auto mb-6">
             <CheckCircle size={40} />
           </div>
-          <h1 className="text-2xl font-bold text-stone-900 dark:text-white mb-3">Invitation Accepted!</h1>
-          <p className="text-stone-600 dark:text-stone-400 mb-6">
+          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-3">Invitation Accepted!</h1>
+          <p className="text-ink-600 dark:text-ink-400 mb-6">
             You've accepted the invitation to join <span className="font-bold text-[#4A3AFF]">{invitation.familyCircleName}</span>.
             The family admin will review your request and add you to the circle.
           </p>
           <a
             href="/family"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#4A3AFF] text-white font-semibold rounded-2xl hover:bg-[#3b2dd1] transition"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#4A3AFF] text-white font-semibold rounded-2xl hover:bg-[#3A2AE6] transition"
           >
             Go to Family Circle
             <ArrowRight size={18} />
@@ -144,48 +144,48 @@ export default function InvitePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-purple-50 dark:from-ink-900 dark:via-ink-800 dark:to-brand-900 flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-8"
+        className="max-w-md w-full bg-white dark:bg-ink-800 rounded-3xl shadow-2xl p-8"
       >
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/50 text-[#4A3AFF] flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-full bg-[#F3F2FF] dark:bg-brand-900/50 text-[#4A3AFF] flex items-center justify-center mx-auto mb-4">
             <UserPlus size={32} />
           </div>
-          <h1 className="text-2xl font-bold text-stone-900 dark:text-white mb-2">
+          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-2">
             Family Circle Invitation
           </h1>
-          <p className="text-stone-600 dark:text-stone-400 text-sm">
+          <p className="text-ink-600 dark:text-ink-400 text-sm">
             You've been invited to join a family circle
           </p>
         </div>
 
         {/* Invitation Details */}
-        <div className="bg-gradient-to-r from-[#EEF2FF] to-[#F4F5FF] dark:from-indigo-950/30 dark:to-slate-800/50 rounded-2xl p-6 mb-6">
+        <div className="bg-gradient-to-r from-[#F3F2FF] to-[#F5F6FA] dark:from-brand-900/30 dark:to-ink-800/50 rounded-2xl p-6 mb-6">
           <div className="flex items-center gap-4 mb-4">
             {invitation.senderAvatar && (
               <img
                 src={invitation.senderAvatar}
                 alt={invitation.senderName}
-                className="w-12 h-12 rounded-full object-cover border-2 border-white dark:border-slate-700"
+                className="w-12 h-12 rounded-full object-cover border-2 border-white dark:border-ink-700"
               />
             )}
             <div>
-              <p className="text-xs text-stone-500 dark:text-stone-400 uppercase tracking-wider font-semibold">
+              <p className="text-xs text-ink-500 dark:text-ink-400 uppercase tracking-wider font-semibold">
                 Invited by
               </p>
-              <p className="font-bold text-stone-900 dark:text-white">{invitation.senderName}</p>
+              <p className="font-bold text-ink-900 dark:text-white">{invitation.senderName}</p>
             </div>
           </div>
-          <div className="border-t border-indigo-200 dark:border-indigo-800 pt-4">
-            <p className="text-xs text-stone-500 dark:text-stone-400 uppercase tracking-wider font-semibold mb-1">
+          <div className="border-t border-brand-200 dark:border-brand-800 pt-4">
+            <p className="text-xs text-ink-500 dark:text-ink-400 uppercase tracking-wider font-semibold mb-1">
               Family Circle
             </p>
             <p className="font-bold text-[#4A3AFF] text-lg">{invitation.familyCircleName}</p>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+            <p className="text-xs text-ink-500 dark:text-ink-400 mt-1">
               Relationship: {invitation.relationship}
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function InvitePage() {
           <button
             onClick={handleAcceptInvitation}
             disabled={accepting}
-            className="w-full py-4 bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white font-bold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {accepting ? (
               <>
@@ -234,7 +234,7 @@ export default function InvitePage() {
           {!isAuthenticated && (
             <a
               href={`/auth?mode=signup&redirect=${encodeURIComponent(`/invite/${token}`)}`}
-              className="block w-full py-4 bg-stone-100 dark:bg-slate-700 hover:bg-stone-200 dark:hover:bg-slate-600 text-stone-900 dark:text-white font-bold rounded-2xl transition-all text-center"
+              className="block w-full py-4 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 text-ink-900 dark:text-white font-bold rounded-2xl transition-all text-center"
             >
               Create Account to Accept
             </a>
@@ -242,7 +242,7 @@ export default function InvitePage() {
 
           <a
             href="/"
-            className="block w-full py-3 text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300 font-medium text-center text-sm transition"
+            className="block w-full py-3 text-ink-500 dark:text-ink-400 hover:text-ink-700 dark:hover:text-ink-300 font-medium text-center text-sm transition"
           >
             Decline and go to home
           </a>

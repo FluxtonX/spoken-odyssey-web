@@ -327,7 +327,7 @@ export default function PersonDetailPage() {
           <DashboardHeader />
           <div className="flex flex-col items-center justify-center py-32">
             <Loader2 size={40} className="animate-spin text-[#4A3AFF] mb-4" />
-            <p className="text-stone-500 font-bold uppercase tracking-wide text-[13px]">Loading Profile...</p>
+            <p className="text-ink-500 font-bold uppercase tracking-wide text-[13px]">Loading Profile...</p>
           </div>
         </div>
       </WavesBackground>
@@ -351,7 +351,7 @@ export default function PersonDetailPage() {
           <div className="mb-4">
             <button
               onClick={() => router.back()}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/70 backdrop-blur-md border border-white/80 rounded-full text-[14px] font-bold text-stone-700 hover:text-stone-900 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white/70 backdrop-blur-md border border-white/80 rounded-full text-[14px] font-bold text-ink-700 hover:text-ink-900 transition-all shadow-sm"
             >
               <ArrowLeft size={16} />
               Back to Discover
@@ -393,25 +393,25 @@ export default function PersonDetailPage() {
                 {/* Top Row: Name/Role + Follow Button */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h1 className="text-[26px] md:text-[34px] font-bold text-stone-900 tracking-tight leading-tight mb-1 flex items-center gap-3 flex-wrap">
+                    <h1 className="text-[26px] md:text-[34px] font-bold text-ink-900 tracking-tight leading-tight mb-1 flex items-center gap-3 flex-wrap">
                       <span>{person.name}</span>
                       {person.isFollowerOfMe && !isFollowing ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#e0e7ff] text-[#4338ca] border border-[#c7d2fe] rounded-full text-[12px] font-bold shadow-xs">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#e0e7ff] text-[#3A2AE6] border border-[#DADDE9] rounded-full text-[12px] font-bold shadow-xs">
                           👋 Follows you
                         </span>
                       ) : person.isMutual ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#EEF2FF] text-[#4A3AFF] border border-[#C7D2FE]/60 rounded-full text-[12px] font-bold shadow-xs">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#F3F2FF] text-[#4A3AFF] border border-[#DADDE9]/60 rounded-full text-[12px] font-bold shadow-xs">
                           ✨ Mutual Connection
                         </span>
                       ) : null}
                     </h1>
-                    <p className="text-[15px] font-medium text-stone-500">
+                    <p className="text-[15px] font-medium text-ink-500">
                       {person.location && person.profession 
                         ? `${person.location} · ${person.profession}` 
                         : person.location || person.profession || person.role}
                     </p>
                     {person.birthDate && (
-                      <p className="text-[13px] font-semibold text-stone-500 mt-1 flex items-center gap-1.5">
+                      <p className="text-[13px] font-semibold text-ink-500 mt-1 flex items-center gap-1.5">
                         <span>🎂 Born {new Date(person.birthDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>
                       </p>
                     )}
@@ -423,7 +423,7 @@ export default function PersonDetailPage() {
                     disabled={isFollowLoading}
                     className={`px-6 py-2.5 rounded-full text-[14px] font-bold transition-all flex items-center justify-center gap-2 shadow-sm self-start sm:self-auto ${
                       isFollowing
-                        ? "bg-stone-200 text-stone-800 hover:bg-stone-300 border border-stone-300"
+                        ? "bg-ink-200 text-ink-800 hover:bg-ink-300 border border-ink-300"
                         : person?.isFollowerOfMe
                           ? "bg-gradient-to-r from-[#4A3AFF] to-[#6366F1] text-white hover:shadow-md cursor-pointer"
                           : "bg-[#4A3AFF] text-white hover:bg-[#3b2bee] shadow-md cursor-pointer"
@@ -451,18 +451,18 @@ export default function PersonDetailPage() {
                 </div>
 
                 {/* Divider Line */}
-                <div className="w-full h-[1px] bg-stone-200/80 my-5" />
+                <div className="w-full h-[1px] bg-ink-200/80 my-5" />
 
                 {/* Stats Line */}
-                <div className="flex flex-wrap items-center gap-6 text-[15px] text-stone-500 font-medium">
+                <div className="flex flex-wrap items-center gap-6 text-[15px] text-ink-500 font-medium">
                   <div>
-                    <strong className="text-stone-900 font-bold">{followersCount.toLocaleString()}</strong> followers
+                    <strong className="text-ink-900 font-bold">{followersCount.toLocaleString()}</strong> followers
                   </div>
                   <div>
-                    <strong className="text-stone-900 font-bold">{stories.length}</strong> stories
+                    <strong className="text-ink-900 font-bold">{stories.length}</strong> stories
                   </div>
                   <div>
-                    <strong className="text-stone-900 font-bold">{milestones.length}</strong> milestones
+                    <strong className="text-ink-900 font-bold">{milestones.length}</strong> milestones
                   </div>
                 </div>
 
@@ -480,7 +480,7 @@ export default function PersonDetailPage() {
                 className={`flex-1 py-3 px-6 rounded-full text-[15px] font-bold transition-all text-center ${
                   activeTab === "stories"
                     ? "bg-[#4A3AFF] text-white shadow-md"
-                    : "bg-transparent text-stone-600 hover:text-stone-900 font-semibold"
+                    : "bg-transparent text-ink-600 hover:text-ink-900 font-semibold"
                 }`}
               >
                 Stories
@@ -490,7 +490,7 @@ export default function PersonDetailPage() {
                 className={`flex-1 py-3 px-6 rounded-full text-[15px] font-bold transition-all text-center ${
                   activeTab === "milestones"
                     ? "bg-[#4A3AFF] text-white shadow-md"
-                    : "bg-transparent text-stone-600 hover:text-stone-900 font-semibold"
+                    : "bg-transparent text-ink-600 hover:text-ink-900 font-semibold"
                 }`}
               >
                 Milestones
@@ -500,7 +500,7 @@ export default function PersonDetailPage() {
                 className={`flex-1 py-3 px-6 rounded-full text-[15px] font-bold transition-all text-center ${
                   activeTab === "albums"
                     ? "bg-[#4A3AFF] text-white shadow-md"
-                    : "bg-transparent text-stone-600 hover:text-stone-900 font-semibold"
+                    : "bg-transparent text-ink-600 hover:text-ink-900 font-semibold"
                 }`}
               >
                 Albums
@@ -514,9 +514,9 @@ export default function PersonDetailPage() {
           {activeTab === "stories" && (
             stories.length === 0 ? (
               <div className="w-full flex flex-col items-center justify-center py-20 bg-white/70 backdrop-blur-md rounded-[24px] border border-white/80">
-                <Inbox size={44} className="text-stone-300 mb-3" />
-                <h3 className="text-[17px] font-bold text-stone-800 mb-1">No Public Stories Yet</h3>
-                <p className="text-stone-500 text-[14px] font-medium text-center max-w-sm">
+                <Inbox size={44} className="text-ink-300 mb-3" />
+                <h3 className="text-[17px] font-bold text-ink-800 mb-1">No Public Stories Yet</h3>
+                <p className="text-ink-500 text-[14px] font-medium text-center max-w-sm">
                   This user has not published any public stories yet.
                 </p>
               </div>
@@ -548,7 +548,7 @@ export default function PersonDetailPage() {
                     >
                       {/* Media Header depending on type */}
                       {isVideo && (
-                        <div className="w-full h-[180px] overflow-hidden shrink-0 relative border-b border-[#C7D2FE]/50 bg-stone-900" onClick={(e) => e.stopPropagation()}>
+                        <div className="w-full h-[180px] overflow-hidden shrink-0 relative border-b border-[#DADDE9]/50 bg-ink-900" onClick={(e) => e.stopPropagation()}>
                           {mediaSources.items.length > 0 ? (
                             <CardMediaSlider mediaItems={mediaSources.items} title={story.title} />
                           ) : (
@@ -569,7 +569,7 @@ export default function PersonDetailPage() {
                       )}
 
                       {isPhoto && (
-                        <div className="w-full h-[190px] relative overflow-hidden bg-stone-200 border-b border-[#C7D2FE]/40" onClick={(e) => e.stopPropagation()}>
+                        <div className="w-full h-[190px] relative overflow-hidden bg-ink-200 border-b border-[#DADDE9]/40" onClick={(e) => e.stopPropagation()}>
                           {mediaSources.items.length > 0 ? (
                             <CardMediaSlider mediaItems={mediaSources.items} title={story.title} />
                           ) : (
@@ -591,13 +591,13 @@ export default function PersonDetailPage() {
                             <img
                               src={story.ownerAvatarUrl || story.authorAvatar || person.avatar}
                               alt={story.ownerDisplayName || story.authorName || person.name}
-                              className="w-8 h-8 rounded-full object-cover border border-stone-200"
+                              className="w-8 h-8 rounded-full object-cover border border-ink-200"
                             />
                             <div>
-                              <h4 className="text-[13px] font-bold text-stone-800 leading-tight">
+                              <h4 className="text-[13px] font-bold text-ink-800 leading-tight">
                                 {story.ownerDisplayName || story.authorName || person.name}
                               </h4>
-                              <p className="text-[11px] font-bold text-stone-500 tracking-wide uppercase">
+                              <p className="text-[11px] font-bold text-ink-500 tracking-wide uppercase">
                                 {dateBadgeText}
                               </p>
                             </div>
@@ -607,12 +607,12 @@ export default function PersonDetailPage() {
                           <button
                             onClick={(e) => handleLikeToggle(e, story)}
                             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold transition-all ${
-                              isLiked ? "bg-rose-50 text-rose-600 border border-rose-200" : "bg-stone-100 text-stone-500 hover:bg-rose-50 hover:text-rose-500"
+                              isLiked ? "bg-rose-50 text-rose-600 border border-rose-200" : "bg-ink-100 text-ink-500 hover:bg-rose-50 hover:text-rose-500"
                             }`}
                           >
                             <Heart
                               size={15}
-                              className={isLiked ? "fill-rose-500 text-rose-500" : "text-stone-400"}
+                              className={isLiked ? "fill-rose-500 text-rose-500" : "text-ink-400"}
                             />
                             <span>{likeCount}</span>
                           </button>
@@ -620,7 +620,7 @@ export default function PersonDetailPage() {
 
                         {/* Tagged by badge if story was created by another user */}
                         {story.ownerId && person?.id && story.ownerId !== person.id && (
-                          <div className="mb-2.5 self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4A3AFF] text-[11px] font-bold border border-[#C7D2FE]/60">
+                          <div className="mb-2.5 self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3F2FF] text-[#4A3AFF] text-[11px] font-bold border border-[#DADDE9]/60">
                             <UserCheck size={11} strokeWidth={2.5} />
                             <span>Tagged by @{story.ownerDisplayName || "Family Member"}</span>
                           </div>
@@ -628,7 +628,7 @@ export default function PersonDetailPage() {
 
                         {/* Title */}
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="text-[17px] font-bold text-stone-900 leading-snug group-hover:text-[#4A3AFF] transition-colors">
+                          <h3 className="text-[17px] font-bold text-ink-900 leading-snug group-hover:text-[#4A3AFF] transition-colors">
                             {story.title}
                           </h3>
                           <TaggedMembersBadge memory={story} />
@@ -643,8 +643,8 @@ export default function PersonDetailPage() {
 
                         {/* Written Memory Box */}
                         {isWritten && (
-                          <div className="p-4 bg-[#F4F6FF] rounded-xl border border-[#D1D9FF]/60 mb-4">
-                            <p className="text-[14px] text-stone-700 font-medium italic line-clamp-3 leading-relaxed">
+                          <div className="p-4 bg-[#F5F6FA] rounded-xl border border-[#DADDE9]/60 mb-4">
+                            <p className="text-[14px] text-ink-700 font-medium italic line-clamp-3 leading-relaxed">
                               "{story.description}"
                             </p>
                           </div>
@@ -652,13 +652,13 @@ export default function PersonDetailPage() {
 
                         {/* Description Snippet for non-written */}
                         {!isWritten && (
-                          <p className="text-[14px] text-stone-600 line-clamp-2 mb-4 font-medium leading-relaxed flex-grow">
+                          <p className="text-[14px] text-ink-600 line-clamp-2 mb-4 font-medium leading-relaxed flex-grow">
                             {story.description}
                           </p>
                         )}
 
                         {/* Card Footer: Hashtags */}
-                        <div className="flex items-center justify-between pt-3 border-t border-[#C7D2FE]/40 mt-auto">
+                        <div className="flex items-center justify-between pt-3 border-t border-[#DADDE9]/40 mt-auto">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {displayTags.map((tag) => (
                               <span
@@ -685,9 +685,9 @@ export default function PersonDetailPage() {
           {activeTab === "milestones" && (
             milestones.length === 0 ? (
               <div className="w-full flex flex-col items-center justify-center py-20 bg-white/70 backdrop-blur-md rounded-[24px] border border-white/80">
-                <Award size={44} className="text-stone-300 mb-3" />
-                <h3 className="text-[17px] font-bold text-stone-800 mb-1">No Milestones Recorded</h3>
-                <p className="text-stone-500 text-[14px] font-medium text-center max-w-sm">
+                <Award size={44} className="text-ink-300 mb-3" />
+                <h3 className="text-[17px] font-bold text-ink-800 mb-1">No Milestones Recorded</h3>
+                <p className="text-ink-500 text-[14px] font-medium text-center max-w-sm">
                   There are no documented milestones for this profile yet.
                 </p>
               </div>
@@ -719,18 +719,18 @@ export default function PersonDetailPage() {
                         <span className="bg-[#4A3AFF]/10 text-[#4A3AFF] font-bold text-[12px] uppercase tracking-wider px-3 py-1 rounded-md">
                           {ms.category || "HONOR"}
                         </span>
-                        <span className="text-stone-400 font-bold text-[15px]">
+                        <span className="text-ink-400 font-bold text-[15px]">
                           {ms.year}
                         </span>
                       </div>
 
                       {/* Milestone Title */}
-                      <h3 className="text-[20px] font-bold text-stone-900 mb-2 leading-snug">
+                      <h3 className="text-[20px] font-bold text-ink-900 mb-2 leading-snug">
                         {ms.title}
                       </h3>
 
                       {/* Description Paragraph */}
-                      <p className="text-[15px] text-stone-600 font-medium leading-relaxed">
+                      <p className="text-[15px] text-ink-600 font-medium leading-relaxed">
                         {ms.description}
                       </p>
 
@@ -749,9 +749,9 @@ export default function PersonDetailPage() {
           {activeTab === "albums" && (
             albums.length === 0 ? (
               <div className="w-full flex flex-col items-center justify-center py-20 bg-white/70 backdrop-blur-md rounded-[24px] border border-white/80">
-                <Folder size={44} className="text-stone-300 mb-3" />
-                <h3 className="text-[17px] font-bold text-stone-800 mb-1">No Albums Found</h3>
-                <p className="text-stone-500 text-[14px] font-medium text-center max-w-sm">
+                <Folder size={44} className="text-ink-300 mb-3" />
+                <h3 className="text-[17px] font-bold text-ink-800 mb-1">No Albums Found</h3>
+                <p className="text-ink-500 text-[14px] font-medium text-center max-w-sm">
                   This user has not created any public albums yet.
                 </p>
               </div>
@@ -763,7 +763,7 @@ export default function PersonDetailPage() {
                     key={album.id}
                     className="bg-white/80 backdrop-blur-md border border-white/90 rounded-[22px] overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col"
                   >
-                    <div className="w-full h-[180px] relative overflow-hidden bg-stone-200">
+                    <div className="w-full h-[180px] relative overflow-hidden bg-ink-200">
                       <img
                         src={album.coverImage || "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=800&auto=format&fit=crop"}
                         alt={album.title}
@@ -776,15 +776,15 @@ export default function PersonDetailPage() {
                         <span className="bg-[#4A3AFF]/10 text-[#4A3AFF] font-bold text-[12px] px-3 py-1 rounded-full">
                           {album.entries || 0} entries
                         </span>
-                        <span className="text-[12px] font-semibold text-stone-400">
+                        <span className="text-[12px] font-semibold text-ink-400">
                           {album.privacy || "Public"}
                         </span>
                       </div>
 
-                      <h3 className="text-[18px] font-bold text-stone-900 mb-1 leading-snug group-hover:text-[#4A3AFF] transition-colors">
+                      <h3 className="text-[18px] font-bold text-ink-900 mb-1 leading-snug group-hover:text-[#4A3AFF] transition-colors">
                         {album.title}
                       </h3>
-                      <p className="text-[13px] text-stone-500 font-medium">
+                      <p className="text-[13px] text-ink-500 font-medium">
                         {album.subtitle || "Family Memory Archive"}
                       </p>
                     </div>

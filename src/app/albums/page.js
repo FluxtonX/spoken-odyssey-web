@@ -30,7 +30,7 @@ function AlbumCard({ album }) {
       <div className="relative w-full overflow-hidden figma-card flex flex-col h-full cursor-pointer">
         
         {/* Image Top Half */}
-        <div className="relative w-full aspect-[4/2.4] sm:aspect-[4/2.2] overflow-hidden bg-stone-200 dark:bg-slate-700 shrink-0">
+        <div className="relative w-full aspect-[4/2.4] sm:aspect-[4/2.2] overflow-hidden bg-ink-200 dark:bg-ink-700 shrink-0">
           <img 
             src={hasError ? COVER_PRESETS[0].url : imgSrc} 
             alt="" 
@@ -57,27 +57,27 @@ function AlbumCard({ album }) {
         </div>
         
         {/* Card Body */}
-        <div className="p-4 sm:p-5 flex flex-col flex-grow justify-between bg-[#E8E9FF]/90 dark:bg-slate-800/90">
-          <p className="text-stone-700 dark:text-stone-300 text-[13px] sm:text-[14px] leading-relaxed font-medium line-clamp-2 pr-1 mb-4">
+        <div className="p-4 sm:p-5 flex flex-col flex-grow justify-between bg-[#E8E9FF]/90 dark:bg-ink-800/90">
+          <p className="text-ink-700 dark:text-ink-300 text-[13px] sm:text-[14px] leading-relaxed font-medium line-clamp-2 pr-1 mb-4">
             {album.subtitle || "No description provided."}
           </p>
           
           {/* Contributor Facepile Stack */}
           {contributors.length > 0 && (
-            <div className="flex items-center gap-2 mb-3 pt-2 border-t border-indigo-100/60 dark:border-slate-700/60">
+            <div className="flex items-center gap-2 mb-3 pt-2 border-t border-brand-100/60 dark:border-ink-700/60">
               <div className="flex -space-x-2 overflow-hidden">
                 {contributors.slice(0, 4).map((c, idx) => {
                   const initial = c.name ? c.name[0].toUpperCase() : "M";
                   return c.avatar ? (
-                    <img key={idx} src={c.avatar} alt={c.name} className="inline-block h-6 w-6 rounded-full border-2 border-white dark:border-slate-800 object-cover shadow-xs" />
+                    <img key={idx} src={c.avatar} alt={c.name} className="inline-block h-6 w-6 rounded-full border-2 border-white dark:border-ink-800 object-cover shadow-xs" />
                   ) : (
-                    <div key={idx} className="inline-flex h-6 w-6 rounded-full border-2 border-white dark:border-slate-800 bg-[#4A3AFF] text-white font-bold text-[10px] items-center justify-center shadow-xs">
+                    <div key={idx} className="inline-flex h-6 w-6 rounded-full border-2 border-white dark:border-ink-800 bg-[#4A3AFF] text-white font-bold text-[10px] items-center justify-center shadow-xs">
                       {initial}
                     </div>
                   );
                 })}
               </div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-ink-500 dark:text-ink-400">
                 {contributors.length} {contributors.length === 1 ? "contributor" : "contributors"}
               </span>
             </div>
@@ -92,7 +92,7 @@ function AlbumCard({ album }) {
                 </span>
               ))}
             </div>
-            <span className="text-[12px] sm:text-[13px] font-medium text-stone-600 dark:text-stone-400 whitespace-nowrap">
+            <span className="text-[12px] sm:text-[13px] font-medium text-ink-600 dark:text-ink-400 whitespace-nowrap">
               {album.memoryCount || 0} memories
             </span>
           </div>
@@ -318,14 +318,14 @@ export default function AlbumsGallery() {
         {/* Header Section */}
         <motion.div variants={fadeInUp} className="flex justify-between items-center mb-8 pt-8">
           <div>
-            <h1 className="text-[36px] font-bold text-stone-900 tracking-tight mb-1">Albums</h1>
-            <p className="text-stone-500 font-medium text-[15px]">
+            <h1 className="text-[36px] font-bold text-ink-900 tracking-tight mb-1">Albums</h1>
+            <p className="text-ink-500 font-medium text-[15px]">
               {albumsList.length} albums · {albumsList.reduce((acc, a) => acc + (a.memoryCount || 0), 0)} memories
             </p>
           </div>
           <button 
             onClick={() => setIsCreateModalOpen(true)}
-            className="bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white px-5 py-2.5 rounded-[12px] font-bold transition-all shadow-md flex items-center justify-center gap-2"
+            className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-5 py-2.5 rounded-[12px] font-bold transition-all shadow-md flex items-center justify-center gap-2"
           >
             <Plus size={18} strokeWidth={2.5} />
             <span className="text-[14px]">New Album</span>
@@ -335,18 +335,18 @@ export default function AlbumsGallery() {
         {/* Filter Tags Row */}
         <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-10 overflow-x-auto pb-2 w-full mask-edges [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div className="relative min-w-[260px] shrink-0">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400" />
             <input 
               type="text" 
               placeholder="Search albums..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#C7D2FE] outline-none focus:border-[#4A3AFF] focus:ring-1 focus:ring-[#4A3AFF] transition-all text-[14px] font-semibold text-stone-700 placeholder-stone-400 shadow-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#DADDE9] outline-none focus:border-[#4A3AFF] focus:ring-1 focus:ring-[#4A3AFF] transition-all text-[14px] font-semibold text-ink-700 placeholder-ink-400 shadow-sm"
             />
           </div>
           
           {["childhood", "ireland", "nostalgia", "london", "career", "growth", "family", "parenthood"].map(tag => (
-            <button key={tag} className="px-4 py-1.5 rounded-full border border-[#C7D2FE] text-stone-700 text-[12px] sm:text-[13px] font-bold bg-white hover:bg-[#EEF2FF] transition-colors whitespace-nowrap shadow-sm shrink-0 cursor-pointer">
+            <button key={tag} className="px-4 py-1.5 rounded-full border border-[#DADDE9] text-ink-700 text-[12px] sm:text-[13px] font-bold bg-white hover:bg-[#F3F2FF] transition-colors whitespace-nowrap shadow-sm shrink-0 cursor-pointer">
               {tag}
             </button>
           ))}
@@ -361,23 +361,23 @@ export default function AlbumsGallery() {
             onClick={() => setIsCreateModalOpen(true)}
             className="relative w-full figma-card flex flex-col items-center justify-center cursor-pointer group active:scale-95 text-left h-full min-h-[260px] p-6"
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-[#C7D2FE]/50 text-[#4A3AFF] flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#4A3AFF] group-hover:text-white transition-all duration-300 shadow-sm">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-[#DADDE9]/50 text-[#4A3AFF] flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#4A3AFF] group-hover:text-white transition-all duration-300 shadow-sm">
               <Plus size={24} />
             </div>
-            <h3 className="font-bold text-base sm:text-lg text-stone-850 dark:text-white">New Album</h3>
-            <p className="text-xs sm:text-sm text-stone-500 mt-0.5 font-medium">Organize new memories</p>
+            <h3 className="font-bold text-base sm:text-lg text-ink-800 dark:text-white">New Album</h3>
+            <p className="text-xs sm:text-sm text-ink-500 mt-0.5 font-medium">Organize new memories</p>
           </motion.div>
 
           {isLoading ? (
             <div className="col-span-1 md:col-span-2 xl:col-span-3 flex flex-col items-center justify-center py-20">
               <Loader2 size={36} className="animate-spin text-[var(--brand)] mb-3" />
-              <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">Loading your albums...</p>
+              <p className="text-xs font-bold text-ink-500 uppercase tracking-wider">Loading your albums...</p>
             </div>
           ) : filteredAlbums.length === 0 ? (
-            <div className="col-span-1 md:col-span-2 xl:col-span-3 flex flex-col items-center justify-center py-20 border border-dashed border-[#C7D2FE] bg-white/40 rounded-[24px] px-4">
-              <FolderHeart size={64} className="text-[#C7D2FE] mb-4" strokeWidth={1.5} />
-              <h3 className="text-lg font-bold text-stone-800 mb-2">No albums yet</h3>
-              <p className="text-sm text-stone-500 max-w-sm text-center">Create your first album to start organizing your memories.</p>
+            <div className="col-span-1 md:col-span-2 xl:col-span-3 flex flex-col items-center justify-center py-20 border border-dashed border-[#DADDE9] bg-white/40 rounded-[24px] px-4">
+              <FolderHeart size={64} className="text-[#DADDE9] mb-4" strokeWidth={1.5} />
+              <h3 className="text-lg font-bold text-ink-800 mb-2">No albums yet</h3>
+              <p className="text-sm text-ink-500 max-w-sm text-center">Create your first album to start organizing your memories.</p>
             </div>
           ) : (
             paginatedAlbums.map((album) => (
@@ -397,7 +397,7 @@ export default function AlbumsGallery() {
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="px-4 py-2 rounded-lg border border-[#C7D2FE] text-stone-700 font-bold bg-white hover:bg-[#EEF2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+              className="px-4 py-2 rounded-lg border border-[#DADDE9] text-ink-700 font-bold bg-white hover:bg-[#F3F2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
             >
               Previous
             </button>
@@ -409,7 +409,7 @@ export default function AlbumsGallery() {
                 className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors ${
                   currentPage === page
                     ? 'bg-[#4A3AFF] text-white'
-                    : 'border border-[#C7D2FE] text-stone-700 bg-white hover:bg-[#EEF2FF]'
+                    : 'border border-[#DADDE9] text-ink-700 bg-white hover:bg-[#F3F2FF]'
                 }`}
               >
                 {page}
@@ -419,7 +419,7 @@ export default function AlbumsGallery() {
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-lg border border-[#C7D2FE] text-stone-700 font-bold bg-white hover:bg-[#EEF2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+              className="px-4 py-2 rounded-lg border border-[#DADDE9] text-ink-700 font-bold bg-white hover:bg-[#F3F2FF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
             >
               Next
             </button>
@@ -429,44 +429,44 @@ export default function AlbumsGallery() {
 
       {/* Album Creation Modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-          <div className="bg-white dark:bg-[#162033] border border-stone-200/80 dark:border-stone-850 rounded-[2.5rem] w-full max-w-lg p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
+          <div className="bg-white dark:bg-[#181C33] border border-ink-200/80 dark:border-ink-800 rounded-[2.5rem] w-full max-w-lg p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             {/* Close Button */}
             <button 
               onClick={() => setIsCreateModalOpen(false)}
-              className="absolute top-6 right-6 text-stone-400 hover:text-stone-700 dark:hover:text-white transition-colors cursor-pointer"
+              className="absolute top-6 right-6 text-ink-400 hover:text-ink-700 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X size={20} />
             </button>
 
-            <h2 className="text-2xl font-black text-stone-850 dark:text-white mb-6">Create New Album</h2>
+            <h2 className="text-2xl font-black text-ink-800 dark:text-white mb-6">Create New Album</h2>
 
             <form onSubmit={handleCreateAlbum} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-400 pl-1 mb-2">Album Title</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-400 pl-1 mb-2">Album Title</label>
                 <input 
                   type="text" 
                   required
                   placeholder="e.g., Summer Trip 2026"
                   value={newAlbumTitle}
                   onChange={(e) => setNewAlbumTitle(e.target.value)}
-                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 focus:border-[var(--brand)] outline-none font-semibold text-sm transition-all"
+                  className="w-full p-4 rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 focus:border-[var(--brand)] outline-none font-semibold text-sm transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-400 pl-1 mb-2">Description / Subtitle</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-400 pl-1 mb-2">Description / Subtitle</label>
                 <textarea 
                   placeholder="e.g., Capturing family stories and beach road trip voice notes."
                   value={newAlbumSubtitle}
                   onChange={(e) => setNewAlbumSubtitle(e.target.value)}
                   rows={2}
-                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 focus:border-[var(--brand)] outline-none font-semibold text-sm transition-all resize-none"
+                  className="w-full p-4 rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 focus:border-[var(--brand)] outline-none font-semibold text-sm transition-all resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-400 pl-1 mb-2">Privacy & Visibility</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-400 pl-1 mb-2">Privacy & Visibility</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { id: "Private", label: "Private", desc: "Only Me", icon: Lock },
@@ -483,7 +483,7 @@ export default function AlbumsGallery() {
                         className={`p-3 rounded-2xl border flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
                           isSelected 
                             ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)] font-bold shadow-sm" 
-                            : "border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-400"
+                            : "border-ink-200 dark:border-ink-700 hover:bg-ink-50 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400"
                         }`}
                       >
                         <Icon size={16} className="mb-1.5" />
@@ -496,28 +496,28 @@ export default function AlbumsGallery() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-400 pl-1 mb-2">Cover Image</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-400 pl-1 mb-2">Cover Image</label>
                 
                 {/* Mode Select */}
                 <div className="flex gap-4 mb-3 text-xs font-bold">
                   <button 
                     type="button"
                     onClick={() => setCoverMode("preset")}
-                    className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "preset" ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-stone-500"}`}
+                    className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "preset" ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-ink-500"}`}
                   >
                     Presets
                   </button>
                   <button 
                     type="button"
                     onClick={() => setCoverMode("upload")}
-                    className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "upload" ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-stone-500"}`}
+                    className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "upload" ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-ink-500"}`}
                   >
                     Upload
                   </button>
                   <button 
                     type="button"
                     onClick={() => setCoverMode("custom")}
-                    className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "custom" ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-stone-500"}`}
+                    className={`pb-1 border-b-2 transition-colors cursor-pointer ${coverMode === "custom" ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-ink-500"}`}
                   >
                     Custom URL
                   </button>
@@ -549,16 +549,16 @@ export default function AlbumsGallery() {
                   </div>
                 ) : coverMode === "upload" ? (
                   <div className="space-y-3">
-                    <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-stone-200 bg-slate-50 p-5 text-center transition hover:border-[var(--brand)] hover:bg-indigo-50/40 dark:border-stone-700 dark:bg-slate-800">
+                    <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink-200 bg-ink-50 p-5 text-center transition hover:border-[var(--brand)] hover:bg-brand-50/40 dark:border-ink-700 dark:bg-ink-800">
                       <Upload size={22} className="mb-2 text-[var(--brand)]" />
                       <span className="text-sm font-black text-[var(--ink)] dark:text-white">Upload cover image</span>
-                      <span className="mt-1 text-xs font-semibold text-stone-500">Choose from desktop, phone, or tablet</span>
+                      <span className="mt-1 text-xs font-semibold text-ink-500">Choose from desktop, phone, or tablet</span>
                       <input type="file" accept="image/*" onChange={handleCoverUpload} className="sr-only" />
                     </label>
                     {uploadedCoverName && (
-                      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-stone-700 dark:bg-slate-800">
+                      <div className="overflow-hidden rounded-2xl border border-ink-200 bg-white dark:border-ink-700 dark:bg-ink-800">
                         <img src={newAlbumCover} alt="Uploaded cover preview" className="h-32 w-full object-cover" />
-                        <p className="truncate px-3 py-2 text-xs font-bold text-stone-500">{uploadedCoverName}</p>
+                        <p className="truncate px-3 py-2 text-xs font-bold text-ink-500">{uploadedCoverName}</p>
                       </div>
                     )}
                   </div>
@@ -568,7 +568,7 @@ export default function AlbumsGallery() {
                     placeholder="https://example.com/image.jpg"
                     value={customCoverUrl}
                     onChange={(e) => setCustomCoverUrl(e.target.value)}
-                    className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-stone-200 dark:border-stone-700 focus:border-[var(--brand)] outline-none font-semibold text-sm transition-all"
+                    className="w-full p-4 rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 focus:border-[var(--brand)] outline-none font-semibold text-sm transition-all"
                   />
                 )}
               </div>
@@ -578,7 +578,7 @@ export default function AlbumsGallery() {
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="flex-1 py-4 border border-stone-200 dark:border-stone-700 rounded-2xl text-stone-700 dark:text-stone-300 font-extrabold text-sm hover:bg-stone-50 dark:hover:bg-stone-800 active:scale-95 transition-all cursor-pointer"
+                  className="flex-1 py-4 border border-ink-200 dark:border-ink-700 rounded-2xl text-ink-700 dark:text-ink-300 font-extrabold text-sm hover:bg-ink-50 dark:hover:bg-ink-800 active:scale-95 transition-all cursor-pointer"
                 >
                   Cancel
                 </button>

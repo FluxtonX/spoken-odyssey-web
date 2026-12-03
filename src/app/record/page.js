@@ -641,14 +641,14 @@ function RecordMemoryContent() {
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 py-4 px-4 sm:px-6 backdrop-blur-md">
           <button
             onClick={handleClose}
-            className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-stone-100 dark:hover:bg-stone-850 transition active:scale-95 cursor-pointer text-stone-600 dark:text-stone-300"
+            className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-ink-100 dark:hover:bg-ink-800 transition active:scale-95 cursor-pointer text-ink-600 dark:text-ink-300"
             aria-label="Close record screen"
           >
             <X size={24} />
           </button>
           <div className="text-center flex-1">
             <h1 className="text-xl font-black tracking-tight text-[var(--ink)] dark:text-white leading-none">New Memory</h1>
-            <p className="text-xs font-semibold text-stone-400 dark:text-stone-500 mt-1">Preserve this moment forever</p>
+            <p className="text-xs font-semibold text-ink-400 dark:text-ink-500 mt-1">Preserve this moment forever</p>
           </div>
           <div className="w-10 h-10" />
         </header>
@@ -712,29 +712,29 @@ function RecordMemoryContent() {
             
             {/* Title Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-wide text-stone-500">Title</label>
+              <label className="text-xs font-black uppercase tracking-wide text-ink-500">Title</label>
               <div className="glass-input p-4">
                 <input
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   type="text"
                   placeholder="The Day Everything Changed"
-                  className="w-full bg-transparent text-sm font-bold text-stone-850 dark:text-white outline-none placeholder:text-stone-400"
+                  className="w-full bg-transparent text-sm font-bold text-ink-800 dark:text-white outline-none placeholder:text-ink-400"
                 />
               </div>
             </div>
 
             {/* Description Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-wide text-stone-500">Description</label>
+              <label className="text-xs font-black uppercase tracking-wide text-ink-500">Description</label>
               <div className="glass-input p-4 relative">
                 <textarea
                   value={storyText}
                   onChange={(event) => setStoryText(event.target.value)}
                   placeholder="Describe the significant moment..."
-                  className="w-full min-h-[120px] bg-transparent text-sm font-semibold text-stone-750 dark:text-stone-300 outline-none resize-none placeholder:text-stone-400/80 leading-relaxed"
+                  className="w-full min-h-[120px] bg-transparent text-sm font-semibold text-ink-700 dark:text-ink-300 outline-none resize-none placeholder:text-ink-400/80 leading-relaxed"
                 />
-                <div className="border-t border-[#eff0ff] dark:border-stone-800 mt-2 pt-2 flex justify-between text-[10px] text-stone-400 dark:text-stone-500 font-bold">
+                <div className="border-t border-[#F3F2FF] dark:border-ink-800 mt-2 pt-2 flex justify-between text-[10px] text-ink-400 dark:text-ink-500 font-bold">
                   <span>{storyText.length} characters</span>
                   <span>{Math.ceil(storyText.split(/\s+/).filter(Boolean).length / 200)} min read</span>
                 </div>
@@ -743,50 +743,50 @@ function RecordMemoryContent() {
 
             {/* Date Field */}
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-wide text-stone-500">Date</label>
+              <label className="text-xs font-black uppercase tracking-wide text-ink-500">Date</label>
               <div className="flex items-center gap-3 glass-input p-4">
-                <span className="text-stone-400 shrink-0"><Calendar size={18} /></span>
+                <span className="text-ink-400 shrink-0"><Calendar size={18} /></span>
                 <input
                   value={date}
                   onChange={(event) => setDate(event.target.value)}
                   type="date"
-                  className="w-full bg-transparent text-sm font-bold text-stone-800 dark:text-white outline-none cursor-pointer"
+                  className="w-full bg-transparent text-sm font-bold text-ink-800 dark:text-white outline-none cursor-pointer"
                 />
               </div>
             </div>
 
             {/* Places for Then & Now comparisons */}
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-wide text-stone-500">Places</label>
+              <label className="text-xs font-black uppercase tracking-wide text-ink-500">Places</label>
               <div className="glass-input p-4">
                 <input
                   value={places}
                   onChange={(event) => setPlaces(event.target.value)}
                   type="text"
                   placeholder="Add places, separated by commas"
-                  className="w-full bg-transparent text-sm font-bold text-stone-850 dark:text-white outline-none placeholder:text-stone-400"
+                  className="w-full bg-transparent text-sm font-bold text-ink-800 dark:text-white outline-none placeholder:text-ink-400"
                   aria-label="Places connected to this memory"
                 />
               </div>
-              <p className="text-xs text-stone-400">Add places you remember from this moment.</p>
+              <p className="text-xs text-ink-400">Add places you remember from this moment.</p>
             </div>
 
             {/* Life Chapter Dropdown */}
             <div className="space-y-1.5 relative z-50" ref={chapterDropdownRef}>
-              <label className="text-xs font-black uppercase tracking-wide text-stone-500">Life Chapter</label>
+              <label className="text-xs font-black uppercase tracking-wide text-ink-500">Life Chapter</label>
               <button
                 type="button"
                 onClick={() => setIsChapterDropdownOpen(!isChapterDropdownOpen)}
-                className="w-full flex items-center justify-between p-4 glass-input hover:border-[var(--brand)] transition-all text-sm font-bold text-stone-750 dark:text-stone-300 cursor-pointer shadow-sm"
+                className="w-full flex items-center justify-between p-4 glass-input hover:border-[var(--brand)] transition-all text-sm font-bold text-ink-700 dark:text-ink-300 cursor-pointer shadow-sm"
               >
                 <div className="flex items-center gap-2.5">
-                  <BookOpen size={18} className="text-stone-400" />
+                  <BookOpen size={18} className="text-ink-400" />
                   <span>{lifeChapter || "Select Chapter..."}</span>
                 </div>
                 <ChevronDown size={18} className="opacity-50" />
               </button>
               {isChapterDropdownOpen && (
-                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#162033] border border-stone-200 dark:border-stone-850 p-2 shadow-2xl z-50 max-h-56 overflow-y-auto">
+                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#181C33] border border-ink-200 dark:border-ink-800 p-2 shadow-2xl z-50 max-h-56 overflow-y-auto">
                   {["Childhood", "Education & Youth", "Career Path", "Love & Family", "Adventures & Travel", "Reflections & Wisdom", "Milestones"].map((cat) => (
                     <button
                       key={cat}
@@ -798,7 +798,7 @@ function RecordMemoryContent() {
                       className={`w-full text-left px-4 py-3 text-sm font-bold rounded-xl transition cursor-pointer ${
                         lifeChapter === cat 
                           ? "bg-[var(--brand-soft)] text-[var(--brand)]" 
-                          : "text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-slate-800"
+                          : "text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800"
                       }`}
                     >
                       {cat}
@@ -816,7 +816,7 @@ function RecordMemoryContent() {
               <button
                 type="button"
                 onClick={() => setIsToneDropdownOpen(!isToneDropdownOpen)}
-                className="w-full flex items-center justify-between p-4 glass-panel hover:border-[var(--brand)] transition-all text-sm font-bold text-stone-700 dark:text-stone-300 cursor-pointer shadow-sm rounded-2xl"
+                className="w-full flex items-center justify-between p-4 glass-panel hover:border-[var(--brand)] transition-all text-sm font-bold text-ink-700 dark:text-ink-300 cursor-pointer shadow-sm rounded-2xl"
               >
                 <div className="flex items-center gap-2">
                   <span>{toneEmojis[mood] || "😊"}</span>
@@ -825,7 +825,7 @@ function RecordMemoryContent() {
                 <ChevronDown size={16} className="opacity-50" />
               </button>
               {isToneDropdownOpen && (
-                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#162033] border border-stone-250 dark:border-stone-850 p-2 shadow-2xl z-50">
+                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#181C33] border border-ink-200 dark:border-ink-800 p-2 shadow-2xl z-50">
                   {Object.keys(toneEmojis).map((t) => (
                     <button
                       key={t}
@@ -837,7 +837,7 @@ function RecordMemoryContent() {
                       className={`w-full text-left px-4 py-2.5 text-sm font-bold rounded-xl transition cursor-pointer flex items-center gap-2 ${
                         mood === t 
                           ? "bg-[var(--brand-soft)] text-[var(--brand)]" 
-                          : "text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-slate-800"
+                          : "text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800"
                       }`}
                     >
                       <span>{toneEmojis[t]}</span>
@@ -853,7 +853,7 @@ function RecordMemoryContent() {
               <button
                 type="button"
                 onClick={() => setIsAudienceDropdownOpen(!isAudienceDropdownOpen)}
-                className="w-full flex items-center justify-between p-4 glass-panel hover:border-[var(--brand)] transition-all text-sm font-bold text-stone-700 dark:text-stone-300 cursor-pointer shadow-sm rounded-2xl"
+                className="w-full flex items-center justify-between p-4 glass-panel hover:border-[var(--brand)] transition-all text-sm font-bold text-ink-700 dark:text-ink-300 cursor-pointer shadow-sm rounded-2xl"
               >
                 <div className="flex items-center gap-2">
                   {(() => {
@@ -861,7 +861,7 @@ function RecordMemoryContent() {
                     const Icon = opt?.icon || Lock;
                     return (
                       <>
-                        <Icon size={16} className="text-stone-400" />
+                        <Icon size={16} className="text-ink-400" />
                         <span>{opt?.label || "Private"}</span>
                       </>
                     );
@@ -870,7 +870,7 @@ function RecordMemoryContent() {
                 <ChevronDown size={16} className="opacity-50" />
               </button>
               {isAudienceDropdownOpen && (
-                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#162033] border border-stone-250 dark:border-stone-850 p-2 shadow-2xl z-50">
+                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#181C33] border border-ink-200 dark:border-ink-800 p-2 shadow-2xl z-50">
                   {audienceOptions.map((opt) => {
                     const Icon = opt.icon;
                     return (
@@ -884,10 +884,10 @@ function RecordMemoryContent() {
                         className={`w-full text-left px-4 py-3 rounded-xl transition cursor-pointer flex items-center gap-3 ${
                           selectedAudience === opt.id
                             ? "bg-[var(--brand-soft)] text-[var(--brand)] font-bold"
-                            : "text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-slate-800"
+                            : "text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800"
                         }`}
                       >
-                        <Icon size={16} className="text-stone-400" />
+                        <Icon size={16} className="text-ink-400" />
                         <div className="flex-1 text-left">
                           <span className="text-sm font-bold block leading-none">{opt.label}</span>
                           <span className="text-[10px] opacity-60 font-medium block mt-0.5">{opt.helper}</span>
@@ -905,10 +905,10 @@ function RecordMemoryContent() {
             <button
               type="button"
               onClick={() => setIsAlbumDropdownOpen(!isAlbumDropdownOpen)}
-              className="w-full flex items-center justify-between p-4 glass-panel hover:border-[var(--brand)] transition-all text-sm font-bold text-stone-750 dark:text-stone-300 cursor-pointer shadow-sm rounded-2xl"
+              className="w-full flex items-center justify-between p-4 glass-panel hover:border-[var(--brand)] transition-all text-sm font-bold text-ink-700 dark:text-ink-300 cursor-pointer shadow-sm rounded-2xl"
             >
               <div className="flex items-center gap-2.5">
-                <FolderHeart size={18} className="text-stone-400" />
+                <FolderHeart size={18} className="text-ink-400" />
                 <span>
                   {selectedAlbumId
                     ? albumsList.find((a) => a.id === selectedAlbumId)?.title || "Selected Album"
@@ -918,7 +918,7 @@ function RecordMemoryContent() {
               <ChevronDown size={18} className={`opacity-50 transition-transform ${isAlbumDropdownOpen ? "rotate-180" : ""}`} />
             </button>
             {isAlbumDropdownOpen && (
-              <div className="rounded-2xl border border-[#d6d4ff] bg-white/60 dark:bg-stone-900/60 mt-2 overflow-hidden shadow-xl divide-y divide-[#eff0ff] dark:divide-stone-800 text-left z-50">
+              <div className="rounded-2xl border border-[#d6d4ff] bg-white/60 dark:bg-ink-900/60 mt-2 overflow-hidden shadow-xl divide-y divide-[#F3F2FF] dark:divide-ink-800 text-left z-50">
                 {albumsList.map((alb) => (
                   <button
                     key={alb.id}
@@ -929,8 +929,8 @@ function RecordMemoryContent() {
                     }}
                     className={`w-full text-left px-5 py-3.5 text-sm font-bold transition cursor-pointer ${
                       selectedAlbumId === alb.id
-                        ? "bg-[#5e4eff]/10 text-[#5e4eff]"
-                        : "text-stone-750 dark:text-stone-300 hover:bg-[#eff0ff]/40"
+                        ? "bg-[#4A3AFF]/10 text-[#4A3AFF]"
+                        : "text-ink-700 dark:text-ink-300 hover:bg-[#F3F2FF]/40"
                     }`}
                   >
                     {alb.title}
@@ -943,7 +943,7 @@ function RecordMemoryContent() {
                     setIsAlbumDropdownOpen(false);
                   }}
                   className={`w-full text-left px-5 py-3.5 text-sm font-bold transition cursor-pointer ${
-                    selectedAlbumId === "abc" ? "bg-[#5e4eff]/10 text-[#5e4eff]" : "text-stone-750 dark:text-stone-300 hover:bg-[#eff0ff]/40"
+                    selectedAlbumId === "abc" ? "bg-[#4A3AFF]/10 text-[#4A3AFF]" : "text-ink-700 dark:text-ink-300 hover:bg-[#F3F2FF]/40"
                   }`}
                 >
                   Abc
@@ -955,7 +955,7 @@ function RecordMemoryContent() {
                     setIsAlbumDropdownOpen(false);
                   }}
                   className={`w-full text-left px-5 py-3.5 text-sm font-bold transition cursor-pointer ${
-                    selectedAlbumId === "xyz" ? "bg-[#5e4eff]/10 text-[#5e4eff]" : "text-stone-750 dark:text-stone-300 hover:bg-[#eff0ff]/40"
+                    selectedAlbumId === "xyz" ? "bg-[#4A3AFF]/10 text-[#4A3AFF]" : "text-ink-700 dark:text-ink-300 hover:bg-[#F3F2FF]/40"
                   }`}
                 >
                   Xyz
@@ -967,7 +967,7 @@ function RecordMemoryContent() {
                     setIsAlbumDropdownOpen(false);
                   }}
                   className={`w-full text-left px-5 py-3.5 text-sm font-bold transition cursor-pointer ${
-                    selectedAlbumId === "123" ? "bg-[#5e4eff]/10 text-[#5e4eff]" : "text-stone-750 dark:text-stone-300 hover:bg-[#eff0ff]/40"
+                    selectedAlbumId === "123" ? "bg-[#4A3AFF]/10 text-[#4A3AFF]" : "text-ink-700 dark:text-ink-300 hover:bg-[#F3F2FF]/40"
                   }`}
                 >
                   123
@@ -978,7 +978,7 @@ function RecordMemoryContent() {
                     setSelectedAlbumId("");
                     setIsAlbumDropdownOpen(false);
                   }}
-                  className="w-full text-left px-5 py-3.5 text-sm font-bold text-stone-500 hover:bg-[#eff0ff]/40 transition cursor-pointer"
+                  className="w-full text-left px-5 py-3.5 text-sm font-bold text-ink-500 hover:bg-[#F3F2FF]/40 transition cursor-pointer"
                 >
                   None
                 </button>
@@ -988,22 +988,22 @@ function RecordMemoryContent() {
 
           {/* Tags Field */}
           <div className="space-y-1.5 text-left">
-            <label className="text-xs font-black uppercase tracking-wide text-stone-500">Tags</label>
+            <label className="text-xs font-black uppercase tracking-wide text-ink-500">Tags</label>
             <div className="flex items-center gap-2.5 glass-input p-4">
-              <span className="text-stone-400"><Tag size={16} /></span>
+              <span className="text-ink-400"><Tag size={16} /></span>
               <input
                 value={tags}
                 onChange={(event) => setTags(event.target.value)}
                 type="text"
                 placeholder="Tags..."
-                className="w-full bg-transparent text-sm font-bold text-stone-850 dark:text-white outline-none placeholder:text-stone-400"
+                className="w-full bg-transparent text-sm font-bold text-ink-800 dark:text-white outline-none placeholder:text-ink-400"
               />
             </div>
           </div>
 
           {/* Tag People Field */}
           <div className="space-y-1.5 text-left">
-            <label className="text-xs font-black uppercase tracking-wide text-stone-500">Tag Family & Friends</label>
+            <label className="text-xs font-black uppercase tracking-wide text-ink-500">Tag Family & Friends</label>
             <UserTagPicker
               taggedUsers={taggedUsers}
               onChange={(updated) => setTaggedUsers(updated)}
@@ -1015,7 +1015,7 @@ function RecordMemoryContent() {
             <button
               onClick={saveMemory}
               disabled={isSaving}
-              className="flex-1 flex h-13 items-center justify-center gap-2 rounded-2xl bg-[#5e4eff] dark:bg-[#6366f1] text-white shadow-lg shadow-[#5e4eff]/25 hover:bg-[#4b3ae6] active:scale-[0.98] transition font-black cursor-pointer disabled:opacity-50"
+              className="flex-1 flex h-13 items-center justify-center gap-2 rounded-2xl bg-[#4A3AFF] dark:bg-[#6366f1] text-white shadow-lg shadow-[#4A3AFF]/25 hover:bg-[#4b3ae6] active:scale-[0.98] transition font-black cursor-pointer disabled:opacity-50"
             >
               {isSaving ? (
                 <>
@@ -1031,7 +1031,7 @@ function RecordMemoryContent() {
             </button>
             <button
               onClick={handleClose}
-              className="flex-1 flex h-13 items-center justify-center gap-2 rounded-2xl border border-stone-200/60 dark:border-stone-800/60 bg-white/40 dark:bg-stone-900/40 text-stone-600 dark:text-stone-300 hover:bg-stone-50 active:scale-[0.98] transition font-black cursor-pointer"
+              className="flex-1 flex h-13 items-center justify-center gap-2 rounded-2xl border border-ink-200/60 dark:border-ink-800/60 bg-white/40 dark:bg-ink-900/40 text-ink-600 dark:text-ink-300 hover:bg-ink-50 active:scale-[0.98] transition font-black cursor-pointer"
             >
               Archive
             </button>
@@ -1105,7 +1105,7 @@ function VoiceRecorder({
     <div className="flex min-h-[360px] flex-col items-center justify-center p-6 text-center">
       <div
         className={`relative mb-6 flex h-28 w-28 items-center justify-center rounded-full border ${
-          isRecording ? "border-[var(--brand)]/30 bg-[var(--brand)]/10 text-[var(--brand)]" : "border-[var(--border)] bg-[var(--background)] text-stone-500"
+          isRecording ? "border-[var(--brand)]/30 bg-[var(--brand)]/10 text-[var(--brand)]" : "border-[var(--border)] bg-[var(--background)] text-ink-500"
         }`}
       >
         {isRecording && (
@@ -1117,7 +1117,7 @@ function VoiceRecorder({
         <div className="scale-125">{resolveGlass3DIcon("voice")}</div>
       </div>
 
-      <p className={`mb-2 text-xs font-black uppercase tracking-wide ${isRecording ? "text-[var(--brand)]" : "text-stone-500"}`}>
+      <p className={`mb-2 text-xs font-black uppercase tracking-wide ${isRecording ? "text-[var(--brand)]" : "text-ink-500"}`}>
         {statusLabel}
       </p>
       <h2 className="mb-5 text-4xl font-black tabular-nums tracking-tight text-[var(--ink)] dark:text-white">{displayTime}</h2>
@@ -1126,7 +1126,7 @@ function VoiceRecorder({
         {waveformBars.map((height, index) => (
           <span
             key={`${height}-${index}`}
-            className={`w-2 origin-center rounded-full ${isRecording || audioUrl ? "bg-[var(--brand)]" : "bg-stone-300 dark:bg-stone-600"}`}
+            className={`w-2 origin-center rounded-full ${isRecording || audioUrl ? "bg-[var(--brand)]" : "bg-ink-300 dark:bg-ink-600"}`}
             style={{
               height: `${height}%`,
               animation: isRecording ? `voice-wave ${0.65 + (index % 5) * 0.12}s ease-in-out infinite` : "none",
@@ -1163,7 +1163,7 @@ function VoiceRecorder({
               <p className="truncate text-sm font-black text-[var(--ink)] dark:text-white">
                 {uploadedAudioFile ? uploadedAudioFile.name : "Recorded voice clip"}
               </p>
-              <p className="text-xs font-bold text-stone-550">
+              <p className="text-xs font-bold text-ink-600">
                 {audioSource === "uploaded" ? "Uploaded file · " : "Voice recording · "}
                 {isAudioPlaying 
                   ? `${formatDuration(Math.max(0, Math.ceil(capturedVoiceSeconds - currentTime)))} remaining`
@@ -1226,7 +1226,7 @@ function VoiceRecorder({
         )}
       </div>
 
-      <p className="mt-4 text-xs font-bold text-stone-500">
+      <p className="mt-4 text-xs font-bold text-ink-500">
         {isRecording
           ? "Tap stop when your memory is complete."
           : audioUrl
@@ -1266,7 +1266,7 @@ function TextComposer({ value, onChange, backgroundId, onOpenCustomizer, fontId,
       {hasBg && overlay}
 
       {!hasBg && (
-        <label className="mb-3 text-xs font-black uppercase tracking-wide text-stone-500 z-10">
+        <label className="mb-3 text-xs font-black uppercase tracking-wide text-ink-500 z-10">
           Your memory
         </label>
       )}
@@ -1275,7 +1275,7 @@ function TextComposer({ value, onChange, backgroundId, onOpenCustomizer, fontId,
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={hasBg ? "Write your memory here..." : "Write the scene, the people, and why this moment matters."}
-        className={`w-full min-h-72 resize-none bg-transparent outline-none placeholder:text-stone-400/80 dark:text-white z-10 transition-all ${fontClass} ${
+        className={`w-full min-h-72 resize-none bg-transparent outline-none placeholder:text-ink-400/80 dark:text-white z-10 transition-all ${fontClass} ${
           hasBg ? "flex items-center justify-center pt-24" : "flex-1"
         }`}
         style={hasBg ? textStyle : undefined}
@@ -1286,14 +1286,14 @@ function TextComposer({ value, onChange, backgroundId, onOpenCustomizer, fontId,
         <button
           type="button"
           onClick={onOpenCustomizer}
-          className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-black text-stone-700 hover:bg-[var(--surface-hover)] hover:border-[var(--brand)] transition active:scale-95"
+          className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-black text-ink-700 hover:bg-[var(--surface-hover)] hover:border-[var(--brand)] transition active:scale-95"
         >
           🎨 Customize Background
         </button>
         <button
           type="button"
           onClick={onOpenFontSelector}
-          className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-black text-stone-700 hover:bg-[var(--surface-hover)] hover:border-[var(--brand)] transition active:scale-95"
+          className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-black text-ink-700 hover:bg-[var(--surface-hover)] hover:border-[var(--brand)] transition active:scale-95"
         >
           🔤 Fonts
         </button>
@@ -1328,18 +1328,18 @@ function BackgroundCustomizerModal({ isOpen, onClose, selectedId, onSelect }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-ink-950/55 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-4">
       <div className="absolute inset-0" onClick={onClose} />
       
       <div className="relative z-10 flex max-h-[85vh] w-full flex-col rounded-t-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl transition-all duration-300 sm:max-w-2xl sm:rounded-2xl md:max-h-[75vh]">
         <header className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
           <div>
             <h3 className="text-lg font-black text-[var(--ink)] dark:text-white">Customize Background</h3>
-            <p className="text-xs font-semibold text-stone-500">Choose a theme that fits your memory</p>
+            <p className="text-xs font-semibold text-ink-500">Choose a theme that fits your memory</p>
           </div>
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--background)] text-stone-500 hover:bg-[var(--border)] transition active:scale-95"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--background)] text-ink-500 hover:bg-[var(--border)] transition active:scale-95"
             aria-label="Close customizer"
           >
             <X size={18} />
@@ -1356,13 +1356,13 @@ function BackgroundCustomizerModal({ isOpen, onClose, selectedId, onSelect }) {
               placeholder="Search backgrounds (e.g. happy, rain, gold, dark, sunset)..."
               className="w-full h-10 rounded-full border border-[var(--border)] bg-[var(--background)] pl-10 pr-10 text-xs font-bold outline-none focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] transition"
             />
-            <span className="absolute left-3.5 text-stone-400">
+            <span className="absolute left-3.5 text-ink-400">
               <Search size={14} />
             </span>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 h-6 w-6 flex items-center justify-center rounded-full hover:bg-[var(--border)] text-stone-400 hover:text-stone-700 transition"
+                className="absolute right-3 h-6 w-6 flex items-center justify-center rounded-full hover:bg-[var(--border)] text-ink-400 hover:text-ink-700 transition"
                 aria-label="Clear search"
               >
                 <X size={12} />
@@ -1383,7 +1383,7 @@ function BackgroundCustomizerModal({ isOpen, onClose, selectedId, onSelect }) {
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black whitespace-nowrap transition ${
                 activeTab === cat && !searchQuery
                   ? "bg-[var(--brand)] text-white shadow-sm"
-                  : "bg-[var(--surface)] text-stone-600 hover:bg-[var(--surface-hover)] border border-[var(--border)]"
+                  : "bg-[var(--surface)] text-ink-600 hover:bg-[var(--surface-hover)] border border-[var(--border)]"
               }`}
             >
               {cat}
@@ -1394,7 +1394,7 @@ function BackgroundCustomizerModal({ isOpen, onClose, selectedId, onSelect }) {
         <div className="flex-1 overflow-y-auto p-5">
           {filteredBackgrounds.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
-              <p className="text-sm font-bold text-stone-500">No backgrounds match your search.</p>
+              <p className="text-sm font-bold text-ink-500">No backgrounds match your search.</p>
               <button
                 onClick={() => setSearchQuery("")}
                 className="mt-2 text-xs font-black text-[var(--brand)] hover:underline"
@@ -1481,7 +1481,7 @@ function MediaComposer({ activeFormat, mediaDrafts, onFiles, onRemoveItem, onCle
                   </div>
                   <div className="p-2 border-t border-[var(--border)] bg-[var(--surface)] text-left">
                     <p className="truncate text-xs font-bold text-[var(--ink)] dark:text-white">{draft.name}</p>
-                    <p className="text-[10px] font-medium text-stone-500">{Math.max(1, Math.round(draft.size / 1024))} KB</p>
+                    <p className="text-[10px] font-medium text-ink-500">{Math.max(1, Math.round(draft.size / 1024))} KB</p>
                   </div>
                 </div>
               );
@@ -1495,7 +1495,7 @@ function MediaComposer({ activeFormat, mediaDrafts, onFiles, onRemoveItem, onCle
               <div className="w-10 h-10 rounded-full bg-[var(--brand)]/10 text-[var(--brand)] flex items-center justify-center mb-2">
                 <ImagePlus size={20} />
               </div>
-              <span className="text-xs font-bold text-stone-550">Add More</span>
+              <span className="text-xs font-bold text-ink-600">Add More</span>
             </button>
           </div>
 
@@ -1503,7 +1503,7 @@ function MediaComposer({ activeFormat, mediaDrafts, onFiles, onRemoveItem, onCle
             <button
               type="button"
               onClick={onClearAll}
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-stone-250 bg-white dark:bg-stone-850 px-3.5 text-xs font-black text-stone-600 dark:text-stone-300 hover:bg-stone-50 transition active:scale-95"
+              className="inline-flex h-9 items-center justify-center rounded-lg border border-ink-200 bg-white dark:bg-ink-800 px-3.5 text-xs font-black text-ink-600 dark:text-ink-300 hover:bg-ink-50 transition active:scale-95"
             >
               Clear All
             </button>
@@ -1524,7 +1524,7 @@ function MediaComposer({ activeFormat, mediaDrafts, onFiles, onRemoveItem, onCle
             <ImagePlus size={32} className="text-[var(--brand)]" />
           </div>
           <h3 className="text-lg font-black text-[var(--ink)] dark:text-white">Upload Photos / Videos</h3>
-          <p className="mt-1 text-xs font-bold text-stone-550">Tap to browse or drop files here (multiple supported)</p>
+          <p className="mt-1 text-xs font-bold text-ink-600">Tap to browse or drop files here (multiple supported)</p>
           <span className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--brand)] px-4 text-xs font-black text-white">
             <Upload size={15} />
             Choose Files
@@ -1578,7 +1578,7 @@ function AudienceCard({ option, selected, onClick }) {
       </div>
       <div className="min-w-0">
         <p className="truncate text-sm font-black">{option.label}</p>
-        <p className={`truncate text-xs font-bold ${selected ? "text-white/70" : "text-stone-500"}`}>{option.helper}</p>
+        <p className={`truncate text-xs font-bold ${selected ? "text-white/70" : "text-ink-500"}`}>{option.helper}</p>
       </div>
     </button>
   );
@@ -1591,7 +1591,7 @@ function SavedPreview({ memories }) {
     <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-lg font-black">Local Testing Records</h2>
-        <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-black text-stone-500">{memories.length}</span>
+        <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-black text-ink-500">{memories.length}</span>
       </div>
       <div className="space-y-3">
         {memories.slice(0, 4).map((memory) => (
@@ -1599,7 +1599,7 @@ function SavedPreview({ memories }) {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-black">{memory.title}</p>
-                <p className="mt-1 text-xs font-bold text-stone-500">
+                <p className="mt-1 text-xs font-bold text-ink-500">
                   {memory.type} · {memory.displayDate}
                 </p>
               </div>

@@ -13,7 +13,7 @@ function TierRow({ title, members, onSelectMember, currentUserId }) {
     <div className="relative w-full flex flex-col items-center my-6">
       {/* Tier Title Label */}
       <div className="mb-4 text-center">
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 shadow-xs">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-ink-100 dark:bg-ink-800/80 text-ink-600 dark:text-ink-300 border border-ink-200/80 dark:border-ink-700/60 shadow-xs">
           <Users size={13} className="text-[#4A3AFF]" />
           {title} ({members.length})
         </span>
@@ -37,8 +37,8 @@ function TierRow({ title, members, onSelectMember, currentUserId }) {
               onClick={() => !isSelf && onSelectMember(member)}
               className={`relative flex flex-col items-center p-4 transition-all cursor-pointer group min-w-[140px] max-w-[170px] ${
                 isSelf
-                  ? "bg-gradient-to-br from-[#4A3AFF] to-[#6C5DD3] text-white rounded-3xl shadow-lg shadow-indigo-500/25 scale-105"
-                  : "figma-card text-slate-900 dark:text-white"
+                  ? "bg-gradient-to-br from-[#4A3AFF] to-[#6C5DD3] text-white rounded-3xl shadow-lg shadow-brand-500/25 scale-105"
+                  : "figma-card text-ink-900 dark:text-white"
               }`}
             >
               {/* Avatar / Node Icon */}
@@ -56,7 +56,7 @@ function TierRow({ title, members, onSelectMember, currentUserId }) {
                     className={`w-16 h-16 rounded-full flex items-center justify-center font-bold text-lg shadow-sm ${
                       isSelf
                         ? "bg-white/20 text-white border-2 border-white"
-                        : "bg-gradient-to-br from-[#4A3AFF] to-[#6C5DD3] text-white border-2 border-white dark:border-slate-800"
+                        : "bg-gradient-to-br from-[#4A3AFF] to-[#6C5DD3] text-white border-2 border-white dark:border-ink-800"
                     }`}
                   >
                     {initials}
@@ -65,7 +65,7 @@ function TierRow({ title, members, onSelectMember, currentUserId }) {
 
                 {/* Hover-Only Glassmorphic Edit Badge */}
                 {!isSelf && (
-                  <div className="absolute inset-0 rounded-full bg-slate-950/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-200">
+                  <div className="absolute inset-0 rounded-full bg-ink-950/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-200">
                     <div className="w-8 h-8 rounded-full bg-white text-[#4A3AFF] flex items-center justify-center shadow-lg scale-90 group-hover:scale-100 transition-transform">
                       <Edit3 size={14} />
                     </div>
@@ -82,7 +82,7 @@ function TierRow({ title, members, onSelectMember, currentUserId }) {
                       ? "bg-white/20 text-white"
                       : isUnassigned
                       ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60"
-                      : "bg-indigo-50 text-[#4A3AFF] dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40"
+                      : "bg-brand-50 text-[#4A3AFF] dark:bg-brand-900/60 dark:text-brand-300 border border-brand-100 dark:border-brand-900/40"
                   }`}
                 >
                   {isUnassigned && !isSelf ? "+ Set Relation" : label}
@@ -143,30 +143,30 @@ export default function FamilyTreeCanvas({ circleId, userToken, currentUserId, m
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center">
           <div className="w-10 h-10 border-4 border-[#4A3AFF] border-t-transparent rounded-full animate-spin mb-3"></div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Loading Family Tree canvas...</p>
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400">Loading Family Tree canvas...</p>
         </div>
       ) : (
         <div className="flex flex-col items-center py-6">
           {/* Tier Rows */}
           <div className="w-full space-y-4">
             <TierRow title="Grandparents" members={grandparents} onSelectMember={handleOpenSetModal} currentUserId={currentUserId} />
-            {grandparents.length > 0 && parents.length > 0 && <div className="w-px h-8 bg-slate-300 dark:bg-slate-700 mx-auto" />}
+            {grandparents.length > 0 && parents.length > 0 && <div className="w-px h-8 bg-ink-300 dark:bg-ink-700 mx-auto" />}
 
             <TierRow title="Parents & Uncles / Aunts" members={parents} onSelectMember={handleOpenSetModal} currentUserId={currentUserId} />
-            {parents.length > 0 && myGen.length > 0 && <div className="w-px h-8 bg-slate-300 dark:bg-slate-700 mx-auto" />}
+            {parents.length > 0 && myGen.length > 0 && <div className="w-px h-8 bg-ink-300 dark:bg-ink-700 mx-auto" />}
 
             <TierRow title="Your Generation (You, Spouse, Siblings & Cousins)" members={myGen} onSelectMember={handleOpenSetModal} currentUserId={currentUserId} />
-            {myGen.length > 0 && children.length > 0 && <div className="w-px h-8 bg-slate-300 dark:bg-slate-700 mx-auto" />}
+            {myGen.length > 0 && children.length > 0 && <div className="w-px h-8 bg-ink-300 dark:bg-ink-700 mx-auto" />}
 
             <TierRow title="Children & Niblings" members={children} onSelectMember={handleOpenSetModal} currentUserId={currentUserId} />
-            {children.length > 0 && grandchildren.length > 0 && <div className="w-px h-8 bg-slate-300 dark:bg-slate-700 mx-auto" />}
+            {children.length > 0 && grandchildren.length > 0 && <div className="w-px h-8 bg-ink-300 dark:bg-ink-700 mx-auto" />}
 
             <TierRow title="Grandchildren" members={grandchildren} onSelectMember={handleOpenSetModal} currentUserId={currentUserId} />
 
             {/* Other Connected Members */}
             {otherMembers.length > 0 && (
               <>
-                <div className="w-full border-t border-dashed border-slate-200 dark:border-slate-800 my-8" />
+                <div className="w-full border-t border-dashed border-ink-200 dark:border-ink-800 my-8" />
                 <TierRow title="Other Connected Members" members={otherMembers} onSelectMember={handleOpenSetModal} currentUserId={currentUserId} />
               </>
             )}

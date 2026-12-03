@@ -49,12 +49,12 @@ export default function FamilySharedMemoriesPage() {
               <ArrowLeft size={18} />
             </Link>
             <div className="min-w-0">
-              <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--brand)]">
+              <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--brand)]">
                 <Users size={13} />
                 Family Circle
               </p>
               <h1 className="text-3xl font-black tracking-tight text-[var(--ink)] sm:text-4xl">Shared Memories</h1>
-              <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-stone-500">
+              <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-ink-500">
                 Photos, videos, text notes, and voice memories shared with your family circle.
               </p>
             </div>
@@ -67,7 +67,7 @@ export default function FamilySharedMemoriesPage() {
                 <div key={type} className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-center">
                   <Icon className="mx-auto mb-1 text-[var(--brand)]" size={16} />
                   <p className="text-lg font-black leading-none text-[var(--ink)]">{count}</p>
-                  <p className="mt-1 text-[9px] font-black uppercase tracking-wide text-stone-400">{type}</p>
+                  <p className="mt-1 text-[9px] font-black uppercase tracking-wide text-ink-400">{type}</p>
                 </div>
               );
             })}
@@ -76,7 +76,7 @@ export default function FamilySharedMemoriesPage() {
 
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
-            <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+            <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -94,7 +94,7 @@ export default function FamilySharedMemoriesPage() {
                 className={`h-12 shrink-0 rounded-xl border px-4 text-xs font-black transition ${
                   activeType === filter
                     ? "border-[var(--brand)] bg-[var(--brand)] text-white"
-                    : "border-[var(--border)] bg-[var(--background)] text-stone-600 hover:border-[var(--brand)]"
+                    : "border-[var(--border)] bg-[var(--background)] text-ink-600 hover:border-[var(--brand)]"
                 }`}
               >
                 {filter}
@@ -115,7 +115,7 @@ export default function FamilySharedMemoriesPage() {
             <div className="w-full pt-4 flex justify-center">
               <button
                 onClick={() => setVisibleCount((prev) => prev + 12)}
-                className="px-6 py-2.5 rounded-full bg-[#EEF2FF] text-[#4A3AFF] font-bold text-sm border border-[#C7D2FE] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-xs"
+                className="px-6 py-2.5 rounded-full bg-[#F3F2FF] text-[#4A3AFF] font-bold text-sm border border-[#DADDE9] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-xs"
               >
                 Load More Family Memories ({visibleMemories.length - visibleCount} remaining)
               </button>
@@ -125,7 +125,7 @@ export default function FamilySharedMemoriesPage() {
       ) : (
         <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-8 text-center">
           <p className="text-lg font-black text-[var(--ink)]">No shared memories found</p>
-          <p className="mt-2 text-sm font-semibold text-stone-500">Try another search term or media type.</p>
+          <p className="mt-2 text-sm font-semibold text-ink-500">Try another search term or media type.</p>
         </div>
       )}
     </div>

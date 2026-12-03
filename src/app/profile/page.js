@@ -317,7 +317,7 @@ export default function ProfilePage() {
       );
     } else if (typeStr === "photo" || typeStr === "video" || mem.mediaUrl || mem.image || (mem.mediaList && mem.mediaList.length > 0)) {
       return (
-        <span className="text-[12px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md flex items-center gap-1.5 border border-indigo-200/60">
+        <span className="text-[12px] font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-md flex items-center gap-1.5 border border-brand-200/60">
           <ImageIcon size={12} />
           {typeStr === "video" ? "Video" : "Photo"}
         </span>
@@ -402,7 +402,7 @@ export default function ProfilePage() {
         <div className="w-full mt-2 md:mt-6 px-4 md:px-8 max-w-6xl mx-auto flex flex-col">
           
           {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-stone-400 mb-4">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-400 mb-4">
             <span>Dashboard</span>
             <ChevronRight size={14} />
             <span className="text-[#4A3AFF] font-bold">Profile</span>
@@ -428,7 +428,7 @@ export default function ProfilePage() {
               FIGMA PROFILE HEADER CARD
               ==================================================== */}
           <motion.div variants={fadeInUp} className="w-full mb-8">
-            <div className="figma-card w-full rounded-[28px] overflow-hidden bg-white/70 backdrop-blur-md border border-[#C7D2FE]/70 shadow-sm flex flex-col relative">
+            <div className="figma-card w-full rounded-[28px] overflow-hidden bg-white/70 backdrop-blur-md border border-[#DADDE9]/70 shadow-sm flex flex-col relative">
               
               {/* Top Cover Banner */}
               <div 
@@ -476,7 +476,7 @@ export default function ProfilePage() {
                   <div className="-mt-14 md:-mt-16 mb-4 shrink-0 relative z-10 self-start">
                     <div 
                       onClick={() => setViewingImage({ title: `${displayName}'s Profile Picture`, url: avatarURL })}
-                      className="w-24 h-24 md:w-28 md:h-28 rounded-full relative cursor-pointer group overflow-hidden border-4 border-white shadow-xl bg-stone-100 transition-all duration-300 hover:shadow-2xl active:scale-95"
+                      className="w-24 h-24 md:w-28 md:h-28 rounded-full relative cursor-pointer group overflow-hidden border-4 border-white shadow-xl bg-ink-100 transition-all duration-300 hover:shadow-2xl active:scale-95"
                       title="Click to view full profile picture"
                     >
                       <img
@@ -491,20 +491,20 @@ export default function ProfilePage() {
                   </div>
 
                   {/* Name Header */}
-                  <h1 className="text-[26px] md:text-[34px] font-extrabold text-stone-900 tracking-tight leading-tight mb-1">
+                  <h1 className="text-[26px] md:text-[34px] font-extrabold text-ink-900 tracking-tight leading-tight mb-1">
                     {displayName}
                   </h1>
 
                   {/* Location & Profession */}
-                  <div className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-stone-500 mb-1">
+                  <div className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-ink-500 mb-1">
                     {location && (
                       <div className="flex items-center gap-1">
-                        <MapPin size={14} className="text-stone-400" />
+                        <MapPin size={14} className="text-ink-400" />
                         <span>{location}</span>
                       </div>
                     )}
                     {profession && (
-                      <span className="text-stone-400">• {profession}</span>
+                      <span className="text-ink-400">• {profession}</span>
                     )}
                     <div className="flex items-center gap-1 text-[#4A3AFF] font-semibold ml-2">
                       <Globe size={14} />
@@ -514,42 +514,42 @@ export default function ProfilePage() {
 
                   {/* Birthday Line (Directly Below Location) */}
                   {formattedBirthDate && (
-                    <div className="text-[13px] font-semibold text-stone-500 mb-3 flex items-center gap-1.5">
+                    <div className="text-[13px] font-semibold text-ink-500 mb-3 flex items-center gap-1.5">
                       <span>🎂 Born {formattedBirthDate}</span>
                     </div>
                   )}
 
                   {/* Bio */}
-                  <p className="text-[14px] md:text-[15px] font-medium text-stone-600 max-w-2xl leading-relaxed">
+                  <p className="text-[14px] md:text-[15px] font-medium text-ink-600 max-w-2xl leading-relaxed">
                     {bio}
                   </p>
                 </div>
 
                 {/* Right Side: Real Counter Stats */}
-                <div className="flex items-center gap-8 md:gap-10 shrink-0 self-start md:self-auto pt-2 md:pt-0 border-t md:border-t-0 border-stone-200/60 w-full md:w-auto">
+                <div className="flex items-center gap-8 md:gap-10 shrink-0 self-start md:self-auto pt-2 md:pt-0 border-t md:border-t-0 border-ink-200/60 w-full md:w-auto">
                   <div className="flex flex-col items-center">
-                    <span className="text-[24px] md:text-[28px] font-extrabold text-stone-900 leading-none">
+                    <span className="text-[24px] md:text-[28px] font-extrabold text-ink-900 leading-none">
                       {safeMemories.length}
                     </span>
-                    <span className="text-[12px] font-bold text-stone-400 uppercase tracking-wider mt-1">
+                    <span className="text-[12px] font-bold text-ink-400 uppercase tracking-wider mt-1">
                       Memories
                     </span>
                   </div>
 
                   <div className="flex flex-col items-center">
-                    <span className="text-[24px] md:text-[28px] font-extrabold text-stone-900 leading-none">
+                    <span className="text-[24px] md:text-[28px] font-extrabold text-ink-900 leading-none">
                       {albums.length}
                     </span>
-                    <span className="text-[12px] font-bold text-stone-400 uppercase tracking-wider mt-1">
+                    <span className="text-[12px] font-bold text-ink-400 uppercase tracking-wider mt-1">
                       Albums
                     </span>
                   </div>
 
                   <div className="flex flex-col items-center">
-                    <span className="text-[24px] md:text-[28px] font-extrabold text-stone-900 leading-none">
+                    <span className="text-[24px] md:text-[28px] font-extrabold text-ink-900 leading-none">
                       {followersCount.toLocaleString()}
                     </span>
-                    <span className="text-[12px] font-bold text-stone-400 uppercase tracking-wider mt-1">
+                    <span className="text-[12px] font-bold text-ink-400 uppercase tracking-wider mt-1">
                       Followers
                     </span>
                   </div>
@@ -569,7 +569,7 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab("memories")}
                 className={`flex-1 py-3 px-6 rounded-full transition-all text-center cursor-pointer ${
                   activeTab === "memories"
-                    ? "bg-white text-stone-900 shadow-md font-bold"
+                    ? "bg-white text-ink-900 shadow-md font-bold"
                     : "text-white/90 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -580,7 +580,7 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab("albums")}
                 className={`flex-1 py-3 px-6 rounded-full transition-all text-center cursor-pointer ${
                   activeTab === "albums"
-                    ? "bg-white text-stone-900 shadow-md font-bold"
+                    ? "bg-white text-ink-900 shadow-md font-bold"
                     : "text-white/90 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -591,7 +591,7 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab("milestones")}
                 className={`flex-1 py-3 px-6 rounded-full transition-all text-center cursor-pointer ${
                   activeTab === "milestones"
-                    ? "bg-white text-stone-900 shadow-md font-bold"
+                    ? "bg-white text-ink-900 shadow-md font-bold"
                     : "text-white/90 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -602,7 +602,7 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab("tagged")}
                 className={`flex-1 py-3 px-6 rounded-full transition-all text-center cursor-pointer ${
                   activeTab === "tagged"
-                    ? "bg-white text-stone-900 shadow-md font-bold"
+                    ? "bg-white text-ink-900 shadow-md font-bold"
                     : "text-white/90 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -613,7 +613,7 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab("timeline")}
                 className={`flex-1 py-3 px-6 rounded-full transition-all text-center cursor-pointer ${
                   activeTab === "timeline"
-                    ? "bg-white text-stone-900 shadow-md font-bold"
+                    ? "bg-white text-ink-900 shadow-md font-bold"
                     : "text-white/90 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -630,15 +630,15 @@ export default function ProfilePage() {
           {activeTab === "memories" && (
             <motion.div variants={fadeInUp} className="w-full">
               {isLoading ? (
-                <div className="w-full py-16 flex flex-col items-center justify-center text-stone-400">
+                <div className="w-full py-16 flex flex-col items-center justify-center text-ink-400">
                   <Loader2 size={32} className="animate-spin text-[#4A3AFF] mb-3" />
                   <span className="text-[14px] font-semibold">Loading your memory archive...</span>
                 </div>
               ) : safeMemories.length === 0 ? (
-                <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-stone-200/70 p-8">
-                  <BookOpen size={36} className="mx-auto text-stone-300 mb-3" />
-                  <h3 className="text-[18px] font-bold text-stone-800 mb-1">No memories created yet</h3>
-                  <p className="text-[14px] text-stone-500 mb-4">Start preserving your life stories and audio memories.</p>
+                <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-ink-200/70 p-8">
+                  <BookOpen size={36} className="mx-auto text-ink-300 mb-3" />
+                  <h3 className="text-[18px] font-bold text-ink-800 mb-1">No memories created yet</h3>
+                  <p className="text-[14px] text-ink-500 mb-4">Start preserving your life stories and audio memories.</p>
                   <button 
                     onClick={() => router.push("/record")}
                     className="bg-[#4A3AFF] text-white font-bold px-6 py-2.5 rounded-xl shadow-md text-[14px]"
@@ -667,11 +667,11 @@ export default function ProfilePage() {
                           variants={fadeInUp}
                           key={targetId}
                           onClick={() => window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { ...story, date: formatDateSafely(story.createdAt || story.date) } }))}
-                          className="figma-card flex flex-col overflow-hidden rounded-[24px] bg-white/70 backdrop-blur-md border border-[#C7D2FE]/70 hover:shadow-lg transition-all duration-300 cursor-pointer group"
+                          className="figma-card flex flex-col overflow-hidden rounded-[24px] bg-white/70 backdrop-blur-md border border-[#DADDE9]/70 hover:shadow-lg transition-all duration-300 cursor-pointer group"
                         >
                           {/* Media Cover (ONLY for Photos/Videos - NEVER for Voice) */}
                           {!isVoice && mediaSources.length > 0 && (
-                            <div className="w-full relative overflow-hidden bg-stone-100">
+                            <div className="w-full relative overflow-hidden bg-ink-100">
                               <CardMediaSlider mediaItems={mediaSources} />
                             </div>
                           )}
@@ -682,7 +682,7 @@ export default function ProfilePage() {
                             {/* Top Row: Type Badge + Date */}
                             <div className="flex items-center justify-between gap-2 mb-3">
                               {getMemoryTypeBadge(story)}
-                              <span className="text-[12px] font-semibold text-stone-400 flex items-center gap-1">
+                              <span className="text-[12px] font-semibold text-ink-400 flex items-center gap-1">
                                 {story.privacy?.toLowerCase() === "private" && <Lock size={11} />}
                                 {formatDateSafely(story.createdAt || story.date)}
                               </span>
@@ -690,7 +690,7 @@ export default function ProfilePage() {
 
                             {/* Tagged By Badge if story created by someone else */}
                             {story.ownerId && (userProfile?.id || profile?.id || firebaseUser?.uid) && story.ownerId !== (userProfile?.id || profile?.id || firebaseUser?.uid) && (
-                              <div className="mb-2 self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FF] text-[#4A3AFF] text-[12px] font-bold border border-[#C7D2FE]/60">
+                              <div className="mb-2 self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3F2FF] text-[#4A3AFF] text-[12px] font-bold border border-[#DADDE9]/60">
                                 <UserCheck size={12} strokeWidth={2.5} />
                                 <span>Tagged by @{story.ownerDisplayName || "Family Member"}</span>
                               </div>
@@ -698,14 +698,14 @@ export default function ProfilePage() {
 
                             {/* Title & Tagged Badge Row */}
                             <div className="flex items-start justify-between gap-2 mb-2">
-                              <h3 className="text-[18px] font-bold text-stone-900 tracking-tight leading-snug group-hover:text-[#4A3AFF] transition-colors line-clamp-2">
+                              <h3 className="text-[18px] font-bold text-ink-900 tracking-tight leading-snug group-hover:text-[#4A3AFF] transition-colors line-clamp-2">
                                 {story.title || "Untitled Memory"}
                               </h3>
                               <TaggedMembersBadge memory={story} />
                             </div>
 
                             {/* Description */}
-                            <p className="text-[14px] font-medium text-stone-600 leading-relaxed mb-4 line-clamp-3">
+                            <p className="text-[14px] font-medium text-ink-600 leading-relaxed mb-4 line-clamp-3">
                               {story.description || story.content || "No description written."}
                             </p>
 
@@ -717,11 +717,11 @@ export default function ProfilePage() {
                             )}
 
                             {/* Soft Blue Hashtag Pills (Matching Figma Screen) */}
-                            <div className="mt-auto pt-3 border-t border-[#C7D2FE]/50 flex flex-wrap gap-2">
+                            <div className="mt-auto pt-3 border-t border-[#DADDE9]/50 flex flex-wrap gap-2">
                               {tagsList.slice(0, 3).map((tag, idx) => (
                                 <span
                                   key={idx}
-                                  className="bg-[#EEF2FF] text-[#4A3AFF] font-bold text-[12px] px-3 py-1 rounded-lg border border-[#C7D2FE]/60"
+                                  className="bg-[#F3F2FF] text-[#4A3AFF] font-bold text-[12px] px-3 py-1 rounded-lg border border-[#DADDE9]/60"
                                 >
                                   #{String(tag).replace(/^#/, "")}
                                 </span>
@@ -737,7 +737,7 @@ export default function ProfilePage() {
                     <div className="w-full pt-4 flex justify-center">
                       <button
                         onClick={() => setVisibleCount((prev) => prev + 12)}
-                        className="px-6 py-2.5 rounded-full bg-[#EEF2FF] text-[#4A3AFF] font-bold text-sm border border-[#C7D2FE] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-xs"
+                        className="px-6 py-2.5 rounded-full bg-[#F3F2FF] text-[#4A3AFF] font-bold text-sm border border-[#DADDE9] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-xs"
                       >
                         Load More Memories ({safeMemories.length - visibleCount} remaining)
                       </button>
@@ -752,10 +752,10 @@ export default function ProfilePage() {
           {activeTab === "albums" && (
             <motion.div variants={fadeInUp} className="w-full">
               {albums.length === 0 ? (
-                <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-stone-200/70 p-8">
-                  <Album size={36} className="mx-auto text-stone-300 mb-3" />
-                  <h3 className="text-[18px] font-bold text-stone-800 mb-1">No albums created yet</h3>
-                  <p className="text-[14px] text-stone-500 mb-4">Group your memories into photo & voice albums.</p>
+                <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-ink-200/70 p-8">
+                  <Album size={36} className="mx-auto text-ink-300 mb-3" />
+                  <h3 className="text-[18px] font-bold text-ink-800 mb-1">No albums created yet</h3>
+                  <p className="text-[14px] text-ink-500 mb-4">Group your memories into photo & voice albums.</p>
                   <button 
                     onClick={() => router.push("/albums")}
                     className="bg-[#4A3AFF] text-white font-bold px-6 py-2.5 rounded-xl shadow-md text-[14px]"
@@ -828,10 +828,10 @@ export default function ProfilePage() {
                       <div 
                         key={alb.id}
                         onClick={() => router.push(`/albums/${alb.id}?from=profile`)}
-                        className="figma-card overflow-hidden rounded-[24px] bg-white/70 backdrop-blur-md border border-[#C7D2FE]/70 cursor-pointer hover:shadow-lg transition-all flex flex-col group"
+                        className="figma-card overflow-hidden rounded-[24px] bg-white/70 backdrop-blur-md border border-[#DADDE9]/70 cursor-pointer hover:shadow-lg transition-all flex flex-col group"
                       >
                         {/* Top Media Cover */}
-                        <div className="w-full h-44 md:h-48 overflow-hidden bg-stone-200 relative">
+                        <div className="w-full h-44 md:h-48 overflow-hidden bg-ink-200 relative">
                           <img 
                             src={normalizeMediaUrl(alb.coverImageUrl || alb.coverImage || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=600")} 
                             alt={alb.title} 
@@ -840,12 +840,12 @@ export default function ProfilePage() {
                         </div>
 
                         {/* Soft Purple Bottom Text Container */}
-                        <div className="p-5 bg-[#EEF2FF] border-t border-[#C7D2FE]/60 flex items-center justify-between">
+                        <div className="p-5 bg-[#F3F2FF] border-t border-[#DADDE9]/60 flex items-center justify-between">
                           <div>
-                            <h3 className="font-bold text-[18px] text-stone-900 mb-0.5 group-hover:text-[#4A3AFF] transition-colors">{alb.title}</h3>
-                            <p className="text-[13px] font-medium text-stone-500">{albumMemoriesCount} memories</p>
+                            <h3 className="font-bold text-[18px] text-ink-900 mb-0.5 group-hover:text-[#4A3AFF] transition-colors">{alb.title}</h3>
+                            <p className="text-[13px] font-medium text-ink-500">{albumMemoriesCount} memories</p>
                           </div>
-                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white/90 rounded-full border border-[#C7D2FE]/70 text-[#4A3AFF] font-extrabold text-xs shadow-xs">
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white/90 rounded-full border border-[#DADDE9]/70 text-[#4A3AFF] font-extrabold text-xs shadow-xs">
                             <FolderHeart size={15} className="text-[#4A3AFF] fill-[#4A3AFF]/20" />
                             <span>{albumMemoriesCount}</span>
                           </div>
@@ -875,10 +875,10 @@ export default function ProfilePage() {
 
                 if (taggedMems.length === 0) {
                   return (
-                    <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-stone-200/70 p-8">
-                      <UserCheck size={36} className="mx-auto text-stone-300 mb-3" />
-                      <h3 className="text-[18px] font-bold text-stone-800 mb-1">No tagged memories yet</h3>
-                      <p className="text-[14px] text-stone-500 mb-4">Memories that family members tag you in will appear here.</p>
+                    <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-ink-200/70 p-8">
+                      <UserCheck size={36} className="mx-auto text-ink-300 mb-3" />
+                      <h3 className="text-[18px] font-bold text-ink-800 mb-1">No tagged memories yet</h3>
+                      <p className="text-[14px] text-ink-500 mb-4">Memories that family members tag you in will appear here.</p>
                     </div>
                   );
                 }
@@ -889,20 +889,20 @@ export default function ProfilePage() {
                       <div
                         key={story.id}
                         onClick={() => window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { ...story, date: formatDateSafely(story.createdAt || story.date) } }))}
-                        className="figma-card flex flex-col overflow-hidden rounded-[24px] bg-white/70 backdrop-blur-md border border-[#C7D2FE]/70 hover:shadow-lg transition-all cursor-pointer p-6"
+                        className="figma-card flex flex-col overflow-hidden rounded-[24px] bg-white/70 backdrop-blur-md border border-[#DADDE9]/70 hover:shadow-lg transition-all cursor-pointer p-6"
                       >
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span className="text-xs font-bold text-[#4A3AFF] uppercase tracking-wider">{story.type || "Memory"}</span>
-                          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4A3AFF] border border-[#C7D2FE]/60">
+                          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F3F2FF] text-[#4A3AFF] border border-[#DADDE9]/60">
                             🏷️ Tagged by @{story.ownerDisplayName || "Family Member"}
                           </span>
                         </div>
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="font-bold text-lg text-stone-900 group-hover:text-[#4A3AFF] transition-colors leading-snug">{story.title}</h3>
+                          <h3 className="font-bold text-lg text-ink-900 group-hover:text-[#4A3AFF] transition-colors leading-snug">{story.title}</h3>
                           <TaggedMembersBadge memory={story} />
                         </div>
-                        <p className="text-sm text-stone-600 line-clamp-3 mb-4">{story.description}</p>
-                        <div className="mt-auto flex items-center justify-between text-xs text-stone-400 font-medium pt-3 border-t border-stone-100">
+                        <p className="text-sm text-ink-600 line-clamp-3 mb-4">{story.description}</p>
+                        <div className="mt-auto flex items-center justify-between text-xs text-ink-400 font-medium pt-3 border-t border-ink-100">
                           <span>By @{story.ownerDisplayName || "Family Connection"}</span>
                           <span>{formatDateSafely(story.createdAt || story.date)}</span>
                         </div>
@@ -919,8 +919,8 @@ export default function ProfilePage() {
             <motion.div variants={fadeInUp} className="w-full flex flex-col gap-4">
               {/* Default Birth Milestone if BirthDate Exists */}
               {rawBirthDate && (
-                <div className="figma-card w-full rounded-2xl bg-white/70 backdrop-blur-md border border-[#C7D2FE] p-5 md:p-6 shadow-sm flex items-center gap-6">
-                  <div className="bg-[#EEF2FF] text-[#4A3AFF] font-black text-[15px] md:text-[16px] px-4 py-2.5 rounded-xl border border-[#C7D2FE]/60 shrink-0">
+                <div className="figma-card w-full rounded-2xl bg-white/70 backdrop-blur-md border border-[#DADDE9] p-5 md:p-6 shadow-sm flex items-center gap-6">
+                  <div className="bg-[#F3F2FF] text-[#4A3AFF] font-black text-[15px] md:text-[16px] px-4 py-2.5 rounded-xl border border-[#DADDE9]/60 shrink-0">
                     {(() => {
                       const d = new Date(rawBirthDate);
                       if (!isNaN(d.getTime())) {
@@ -930,17 +930,17 @@ export default function ProfilePage() {
                     })()}
                   </div>
                   <div className="w-3 h-3 rounded-full bg-[#4A3AFF] shrink-0" />
-                  <span className="text-[16px] md:text-[18px] font-bold text-stone-900">
+                  <span className="text-[16px] md:text-[18px] font-bold text-ink-900">
                     Born in {location || "Cork, Ireland"}
                   </span>
                 </div>
               )}
 
               {milestonesMemories.length === 0 && !rawBirthDate ? (
-                <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-stone-200/70 p-8">
-                  <Award size={36} className="mx-auto text-stone-300 mb-3" />
-                  <h3 className="text-[18px] font-bold text-stone-800 mb-1">No life milestones recorded</h3>
-                  <p className="text-[14px] text-stone-500 mb-4">Tag important life events as milestones.</p>
+                <div className="w-full py-16 text-center bg-white/60 backdrop-blur-md rounded-[24px] border border-ink-200/70 p-8">
+                  <Award size={36} className="mx-auto text-ink-300 mb-3" />
+                  <h3 className="text-[18px] font-bold text-ink-800 mb-1">No life milestones recorded</h3>
+                  <p className="text-[14px] text-ink-500 mb-4">Tag important life events as milestones.</p>
                 </div>
               ) : (
                 milestonesMemories.slice(0, visibleCount).map((story) => {
@@ -949,9 +949,9 @@ export default function ProfilePage() {
                     <div 
                       key={mId}
                       onClick={() => window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { ...story, date: formatDateSafely(story.createdAt || story.date) } }))}
-                      className="figma-card w-full rounded-2xl bg-white/70 backdrop-blur-md border border-[#C7D2FE] p-5 md:p-6 shadow-sm hover:shadow-md transition-all flex items-center gap-6 cursor-pointer group"
+                      className="figma-card w-full rounded-2xl bg-white/70 backdrop-blur-md border border-[#DADDE9] p-5 md:p-6 shadow-sm hover:shadow-md transition-all flex items-center gap-6 cursor-pointer group"
                     >
-                      <div className="bg-[#EEF2FF] text-[#4A3AFF] font-black text-[15px] md:text-[16px] px-4 py-2.5 rounded-xl border border-[#C7D2FE]/60 shrink-0">
+                      <div className="bg-[#F3F2FF] text-[#4A3AFF] font-black text-[15px] md:text-[16px] px-4 py-2.5 rounded-xl border border-[#DADDE9]/60 shrink-0">
                         {(() => {
                           const raw = story.createdAt || story.date || story.occurredAt;
                           if (!raw && story.year) return `${story.month ? String(story.month).slice(0, 3) : "Aug"} ${story.year}`;
@@ -966,7 +966,7 @@ export default function ProfilePage() {
                         })()}
                       </div>
                       <div className="w-3 h-3 rounded-full bg-[#4A3AFF] shrink-0" />
-                      <span className="text-[16px] md:text-[18px] font-bold text-stone-900 group-hover:text-[#4A3AFF] transition-colors">
+                      <span className="text-[16px] md:text-[18px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors">
                         {story.title}
                       </span>
                     </div>
@@ -979,8 +979,8 @@ export default function ProfilePage() {
           {/* TAB 4: TIMELINE */}
           {activeTab === "timeline" && (
             <motion.div variants={fadeInUp} className="w-full">
-              <div className="w-full bg-white/70 backdrop-blur-md rounded-[24px] border border-[#C7D2FE]/70 p-6 md:p-8">
-                <h3 className="text-[18px] font-bold text-stone-900 mb-6">Life Story Timeline</h3>
+              <div className="w-full bg-white/70 backdrop-blur-md rounded-[24px] border border-[#DADDE9]/70 p-6 md:p-8">
+                <h3 className="text-[18px] font-bold text-ink-900 mb-6">Life Story Timeline</h3>
                 <div className="relative pl-6 border-l-2 border-[#4A3AFF]/30 space-y-6">
                   {safeMemories.slice(0, visibleCount).map((story, idx) => {
                     const tId = story.id || story._id || story.memoryId || "m1";
@@ -991,11 +991,11 @@ export default function ProfilePage() {
                         onClick={() => window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { ...story, date: formatDateSafely(story.createdAt || story.date) } }))}
                       >
                         <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-[#4A3AFF] border-2 border-white shadow-sm" />
-                        <span className="text-[12px] font-bold text-stone-400">
+                        <span className="text-[12px] font-bold text-ink-400">
                           {formatDateSafely(story.createdAt || story.date)}
                         </span>
-                        <h4 className="font-bold text-[16px] text-stone-900 group-hover:text-[#4A3AFF] transition-colors">{story.title || "Untitled Memory"}</h4>
-                        <p className="text-[13px] text-stone-600 line-clamp-2">{story.description}</p>
+                        <h4 className="font-bold text-[16px] text-ink-900 group-hover:text-[#4A3AFF] transition-colors">{story.title || "Untitled Memory"}</h4>
+                        <p className="text-[13px] text-ink-600 line-clamp-2">{story.description}</p>
                       </div>
                     );
                   })}
@@ -1008,19 +1008,19 @@ export default function ProfilePage() {
 
         {/* IN-PAGE EDIT PROFILE MODAL */}
         {isEditModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-ink-950/55 backdrop-blur-sm flex items-center justify-center p-4">
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-white rounded-[28px] max-w-xl w-full p-6 md:p-8 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-[28px] max-w-xl w-full p-6 md:p-8 shadow-2xl border border-ink-200 max-h-[90vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-stone-100">
-                <h3 className="text-[22px] font-extrabold text-stone-900">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-ink-100">
+                <h3 className="text-[22px] font-extrabold text-ink-900">
                   Edit Profile
                 </h3>
                 <button
                   onClick={() => setIsEditModalOpen(false)}
-                  className="w-8 h-8 rounded-full bg-stone-100 text-stone-500 flex items-center justify-center hover:bg-stone-200 transition-colors"
+                  className="w-8 h-8 rounded-full bg-ink-100 text-ink-500 flex items-center justify-center hover:bg-ink-200 transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -1030,10 +1030,10 @@ export default function ProfilePage() {
                 
                 {/* Cover Image Upload */}
                 <div>
-                  <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-2">
+                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-2">
                     Cover Banner Image
                   </label>
-                  <div className="relative h-28 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 group cursor-pointer" onClick={() => coverInputRef.current?.click()}>
+                  <div className="relative h-28 rounded-xl overflow-hidden bg-ink-100 border border-ink-200 group cursor-pointer" onClick={() => coverInputRef.current?.click()}>
                     <img src={coverPreview || coverURL} alt="Cover Preview" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center text-white font-bold text-xs gap-2">
                       <Camera size={16} />
@@ -1051,7 +1051,7 @@ export default function ProfilePage() {
 
                 {/* Avatar Image Upload */}
                 <div>
-                  <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-2">
+                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-2">
                     Profile Avatar
                   </label>
                   <div className="flex items-center gap-4">
@@ -1068,13 +1068,13 @@ export default function ProfilePage() {
                         className="hidden"
                       />
                     </div>
-                    <span className="text-[13px] text-stone-500 font-medium">Click avatar to select new photo</span>
+                    <span className="text-[13px] text-ink-500 font-medium">Click avatar to select new photo</span>
                   </div>
                 </div>
 
                 {/* Name */}
                 <div>
-                  <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -1082,60 +1082,60 @@ export default function ProfilePage() {
                     required
                     value={editForm.displayName}
                     onChange={(e) => setEditForm(prev => ({ ...prev, displayName: e.target.value }))}
-                    className="w-full px-4 py-3 bg-[#F8F9FF] border border-[#D1D9FF] rounded-xl font-medium text-stone-800 text-[14px]"
+                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px]"
                   />
                 </div>
 
                 {/* Grid: Location & Profession */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1.5">
+                    <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
                       Location
                     </label>
                     <input
                       type="text"
                       value={editForm.location}
                       onChange={(e) => setEditForm(prev => ({ ...prev, location: e.target.value }))}
-                      className="w-full px-4 py-3 bg-[#F8F9FF] border border-[#D1D9FF] rounded-xl font-medium text-stone-800 text-[14px]"
+                      className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1.5">
+                    <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
                       Profession / Occupation
                     </label>
                     <input
                       type="text"
                       value={editForm.profession}
                       onChange={(e) => setEditForm(prev => ({ ...prev, profession: e.target.value }))}
-                      className="w-full px-4 py-3 bg-[#F8F9FF] border border-[#D1D9FF] rounded-xl font-medium text-stone-800 text-[14px]"
+                      className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px]"
                     />
                   </div>
                 </div>
 
                 {/* Date of Birth */}
                 <div>
-                  <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
                     Date of Birth / Birthday
                   </label>
                   <input
                     type="date"
                     value={editForm.birthDate}
                     onChange={(e) => setEditForm(prev => ({ ...prev, birthDate: e.target.value }))}
-                    className="w-full px-4 py-3 bg-[#F8F9FF] border border-[#D1D9FF] rounded-xl font-medium text-stone-800 text-[14px]"
+                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px]"
                   />
                 </div>
 
                 {/* Bio */}
                 <div>
-                  <label className="block text-[12px] font-bold text-stone-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
                     Bio
                   </label>
                   <textarea
                     rows={3}
                     value={editForm.bio}
                     onChange={(e) => setEditForm(prev => ({ ...prev, bio: e.target.value }))}
-                    className="w-full px-4 py-3 bg-[#F8F9FF] border border-[#D1D9FF] rounded-xl font-medium text-stone-800 text-[14px]"
+                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px]"
                   />
                 </div>
 
@@ -1144,14 +1144,14 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => setIsEditModalOpen(false)}
-                    className="flex-1 py-3 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold rounded-xl text-[14px]"
+                    className="flex-1 py-3 bg-ink-100 hover:bg-ink-200 text-ink-700 font-bold rounded-xl text-[14px]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSavingProfile}
-                    className="flex-1 py-3 bg-[#4A3AFF] hover:bg-[#3b2ee0] text-white font-bold rounded-xl text-[14px] shadow-md flex items-center justify-center gap-2"
+                    className="flex-1 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-xl text-[14px] shadow-md flex items-center justify-center gap-2"
                   >
                     {isSavingProfile ? (
                       <>
@@ -1217,7 +1217,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Footer notice */}
-              <div className="text-stone-400 text-xs font-semibold select-none">
+              <div className="text-ink-400 text-xs font-semibold select-none">
                 Click outside or press Esc to close
               </div>
             </motion.div>

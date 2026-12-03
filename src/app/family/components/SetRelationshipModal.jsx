@@ -88,20 +88,20 @@ export default function SetRelationshipModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-[#C7D2FE]/70 dark:border-slate-800 rounded-[28px] shadow-2xl p-6 md:p-8 max-h-[85vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-lg bg-white dark:bg-ink-900 border border-[#DADDE9]/70 dark:border-ink-800 rounded-[28px] shadow-2xl p-6 md:p-8 max-h-[85vh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-stone-100 dark:border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-ink-100 dark:border-ink-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#EEF2FF] dark:bg-indigo-950 text-[#4A3AFF] dark:text-indigo-300 flex items-center justify-center font-bold shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#F3F2FF] dark:bg-brand-900 text-[#4A3AFF] dark:text-brand-300 flex items-center justify-center font-bold shrink-0">
               <Users size={20} />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-stone-900 dark:text-white leading-tight">
+              <h2 className="text-xl font-bold text-ink-900 dark:text-white leading-tight">
                 What is {targetName} to you?
               </h2>
-              <p className="text-xs font-medium text-stone-500 dark:text-stone-400 mt-0.5">
+              <p className="text-xs font-medium text-ink-500 dark:text-ink-400 mt-0.5">
                 Set relationship for your family tree view.
               </p>
             </div>
@@ -109,7 +109,7 @@ export default function SetRelationshipModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-stone-100 dark:bg-slate-800 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-ink-100 dark:bg-ink-800 text-ink-500 hover:text-ink-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
           >
             <X size={18} />
           </button>
@@ -126,7 +126,7 @@ export default function SetRelationshipModal({
           <div className="flex-1 overflow-y-auto py-4 space-y-4 pr-1 hide-scrollbar">
             {RELATIONSHIP_OPTIONS.map((cat) => (
               <div key={cat.category}>
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-2 px-1">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-400 dark:text-ink-500 mb-2 px-1">
                   {cat.category}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -139,12 +139,12 @@ export default function SetRelationshipModal({
                         onClick={() => setSelectedCode(item.code)}
                         className={`flex items-center justify-between p-3 rounded-2xl border text-left text-xs font-bold transition cursor-pointer ${
                           isSelected
-                            ? "bg-[#EEF2FF] dark:bg-indigo-950/80 border-[#4A3AFF] text-[#4A3AFF] dark:text-indigo-300 shadow-xs"
-                            : "bg-stone-50/80 dark:bg-slate-800/60 text-stone-700 dark:text-stone-300 border-stone-200/60 dark:border-slate-700/50 hover:border-[#4A3AFF]/40"
+                            ? "bg-[#F3F2FF] dark:bg-brand-900/80 border-[#4A3AFF] text-[#4A3AFF] dark:text-brand-300 shadow-xs"
+                            : "bg-ink-50/80 dark:bg-ink-800/60 text-ink-700 dark:text-ink-300 border-ink-200/60 dark:border-ink-700/50 hover:border-[#4A3AFF]/40"
                         }`}
                       >
                         <span>{item.label}</span>
-                        {isSelected && <Check size={16} className="text-[#4A3AFF] dark:text-indigo-300 shrink-0 ml-1" />}
+                        {isSelected && <Check size={16} className="text-[#4A3AFF] dark:text-brand-300 shrink-0 ml-1" />}
                       </button>
                     );
                   })}
@@ -154,18 +154,18 @@ export default function SetRelationshipModal({
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-stone-100 dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-ink-100 dark:border-ink-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 rounded-xl text-xs font-bold transition cursor-pointer"
+              className="px-5 py-2.5 bg-ink-100 dark:bg-ink-800 text-ink-700 dark:text-ink-200 hover:bg-ink-200 rounded-xl text-xs font-bold transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !selectedCode}
-              className="px-6 py-2.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white text-xs font-bold shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-xs font-bold shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

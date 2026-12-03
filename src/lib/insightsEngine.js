@@ -192,7 +192,7 @@ export function computeUserInsights(memories = []) {
   const peopleInArchive = Object.entries(peopleMap)
     .sort((a, b) => b[1].count - a[1].count)
     .map(([name, info], idx) => {
-      const bgs = ["bg-red-500", "bg-emerald-500", "bg-cyan-600", "bg-orange-500", "bg-purple-600", "bg-blue-600"];
+      const bgs = ["bg-red-500", "bg-emerald-500", "bg-cyan-600", "bg-orange-500", "bg-purple-600", "bg-brand-600"];
       return {
         name,
         avatar: info.avatar || "",
@@ -239,7 +239,7 @@ export function computeUserInsights(memories = []) {
             title: "Rediscovered Memory",
             desc: `A memory from ${new Date(forgottenMemory.date || forgottenMemory.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}: "${forgottenMemory.title}".`,
             icon: "RotateCcw",
-            iconColor: "text-blue-500",
+            iconColor: "text-brand-500",
           }
         : {
             title: "Consistency Peak",

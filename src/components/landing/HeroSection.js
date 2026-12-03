@@ -68,7 +68,7 @@ export default function HeroSection({
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                 <span className="text-[#1a0a2e]">How</span>{" "}
-                <span className="text-[#4f37ff]">Spoken Odyssey</span>{" "}
+                <span className="text-[#4A3AFF]">Spoken Odyssey</span>{" "}
                 <span className="text-[#1a0a2e]">works.</span>
               </h1>
               
@@ -82,8 +82,8 @@ export default function HeroSection({
                     transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                     className="flex items-start gap-3"
                   >
-                    <div className="mt-1 w-2 h-2 rounded-full bg-[#4f37ff] flex-shrink-0" />
-                    <p className="text-base md:text-lg text-gray-900 font-medium leading-relaxed">
+                    <div className="mt-1 w-2 h-2 rounded-full bg-[#4A3AFF] flex-shrink-0" />
+                    <p className="text-base md:text-lg text-ink-900 font-medium leading-relaxed">
                       {point}
                     </p>
                   </motion.div>
@@ -98,7 +98,7 @@ export default function HeroSection({
                   transition={{ duration: 0.6, delay: 0.5 }}
                   className="pt-4"
                 >
-                  <p className="text-gray-700 font-semibold mb-3 text-sm uppercase tracking-wider">
+                  <p className="text-ink-700 font-semibold mb-3 text-sm uppercase tracking-wider">
                     Real Stories
                   </p>
                   <div className="flex items-center gap-3">
@@ -119,7 +119,7 @@ export default function HeroSection({
                       </motion.div>
                     ))}
                     <div className="w-12 h-12 rounded-full border-2 border-white/50 bg-white/80 flex items-center justify-center shadow-md">
-                      <span className="text-gray-800 text-xs font-bold">+2k</span>
+                      <span className="text-ink-800 text-xs font-bold">+2k</span>
                     </div>
                   </div>
                 </motion.div>
@@ -133,23 +133,23 @@ export default function HeroSection({
               transition={{ duration: 0.6, delay: 0.8 }}
               className="pt-6"
             >
-              <div className="bg-white/95 backdrop-blur-sm border border-gray-200 rounded-2xl p-5 md:p-6 shadow-lg max-w-md">
+              <div className="bg-white/95 backdrop-blur-sm border border-ink-200 rounded-2xl p-5 md:p-6 shadow-lg max-w-md">
                 <div className="flex items-start gap-3 mb-3">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                    <Lock className="text-gray-700" size={18} />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-ink-100 flex items-center justify-center">
+                    <Lock className="text-ink-700" size={18} />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1">
+                    <h3 className="text-lg md:text-xl font-bold text-ink-900 mb-1">
                       {cardHeading}
                     </h3>
-                    <p className="text-xs md:text-sm text-gray-600 leading-relaxed">
+                    <p className="text-xs md:text-sm text-ink-600 leading-relaxed">
                       {cardDescription}
                     </p>
                   </div>
                 </div>
                 <Link
                   href={buttonLink}
-                  className="inline-flex items-center gap-2 bg-[#4f37ff] hover:bg-[#3521dc] text-white px-5 py-2.5 rounded-full font-bold text-sm transition-all hover:scale-105 shadow-lg"
+                  className="inline-flex items-center gap-2 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-5 py-2.5 rounded-full font-bold text-sm transition-all hover:scale-105 shadow-lg"
                 >
                   {buttonText}
                   <ArrowRight size={14} />

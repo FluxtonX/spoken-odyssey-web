@@ -101,21 +101,21 @@ export default function HowItWorksHeroSection({
             transition={{ duration: 0.7, ease }}
           >
             {/* Eyebrow */}
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold italic text-[#1d4ed8] tracking-wide">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold italic text-[#3A2AE6] tracking-wide">
               <span>It&apos;s your journey</span>
-              <span className="not-italic text-sm sm:text-base text-[#1d4ed8]">
+              <span className="not-italic text-sm sm:text-base text-[#3A2AE6]">
                 ♡
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-slate-950">
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-950">
               How it{" "}
-              <span className="text-[#1d4ed8]">works.</span>
+              <span className="font-display italic text-gradient">works.</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm leading-relaxed text-slate-700 font-medium pt-0.5">
+            <p className="text-xs sm:text-sm leading-relaxed text-ink-700 font-medium pt-0.5">
               Simple steps to capture what matters
               <br />
               and keep it forever.
@@ -165,12 +165,12 @@ export default function HowItWorksHeroSection({
                   >
                     {/* Circle Node */}
                     <div className="relative w-13 h-13 sm:w-15 sm:h-15 rounded-full bg-white shadow-[0_4px_16px_rgba(0,0,0,0.08)] border-2 border-white flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#1d4ed8] stroke-[2.2]" />
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#3A2AE6] stroke-[2.2]" />
                     </div>
 
                     {/* Step Labels - Pure Black (pavour black) with drop shadow */}
                     <div className="mt-1.5 sm:mt-2 flex flex-col items-center">
-                      <p className="text-[11px] sm:text-xs font-black text-[#1d4ed8]">
+                      <p className="text-[11px] sm:text-xs font-black text-[#3A2AE6]">
                         {item.step}
                       </p>
                       <h3 className="text-xs sm:text-sm font-black text-black mt-0.5 tracking-tight drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
@@ -208,10 +208,10 @@ export default function HowItWorksHeroSection({
                       delay: 0.08 * (idx + 1),
                       ease,
                     }}
-                    className="rounded-2xl bg-white border border-slate-100 shadow-[0_4px_18px_rgba(0,0,0,0.04)] overflow-visible flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 group"
+                    className="rounded-2xl bg-white border border-ink-100 shadow-[0_4px_18px_rgba(0,0,0,0.04)] overflow-visible flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 group"
                   >
                     {/* Card Image Container (overflow-hidden with rounded top) */}
-                    <div className="relative h-24 sm:h-26 md:h-28 w-full rounded-t-2xl overflow-hidden bg-slate-100">
+                    <div className="relative h-24 sm:h-26 md:h-28 w-full rounded-t-2xl overflow-hidden bg-ink-100">
                       <img
                         src={card.image}
                         alt={card.title}
@@ -221,17 +221,17 @@ export default function HowItWorksHeroSection({
 
                     {/* Single Clean Floating Icon Badge sitting directly on boundary */}
                     <div className="relative w-full px-3 sm:px-3.5 h-0">
-                      <div className="absolute -top-3.5 left-3 sm:left-3.5 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center shadow-md border-2 border-white transition-transform group-hover:scale-110">
+                      <div className="absolute -top-3.5 left-3 sm:left-3.5 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#3A2AE6] text-white flex items-center justify-center shadow-md border-2 border-white transition-transform group-hover:scale-110">
                         <CardIcon size={14} className="stroke-[2.2]" />
                       </div>
                     </div>
 
                     {/* Card Body */}
                     <div className="pt-4 sm:pt-4.5 pb-3 px-3 sm:px-3.5 flex flex-col justify-between flex-1 text-left">
-                      <h4 className="text-xs sm:text-[13px] font-bold text-slate-900 leading-snug">
+                      <h4 className="text-xs sm:text-[13px] font-bold text-ink-900 leading-snug">
                         {card.title}
                       </h4>
-                      <p className="text-[10px] sm:text-[10.5px] text-slate-500 font-normal leading-relaxed mt-0.5">
+                      <p className="text-[10px] sm:text-[10.5px] text-ink-500 font-normal leading-relaxed mt-0.5">
                         {card.description}
                       </p>
                     </div>
@@ -247,12 +247,12 @@ export default function HowItWorksHeroSection({
               transition={{ duration: 0.45, delay: 0.45, ease }}
               className="flex justify-center w-full mt-0.5 sm:mt-1"
             >
-              <div className="inline-flex items-center justify-between gap-3 sm:gap-5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm px-4 sm:px-5 py-1.5 sm:py-2 max-w-lg w-full">
+              <div className="inline-flex items-center justify-between gap-3 sm:gap-5 rounded-full bg-white/95 backdrop-blur-md border border-ink-200/90 shadow-sm px-4 sm:px-5 py-1.5 sm:py-2 max-w-lg w-full">
                 <div className="flex items-center gap-2">
                   <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-[#0062ff] flex items-center justify-center text-white shadow-xs flex-shrink-0">
                     <Lock size={12} className="stroke-[2.4]" />
                   </div>
-                  <p className="text-[10.5px] sm:text-xs font-bold text-slate-800 leading-tight">
+                  <p className="text-[10.5px] sm:text-xs font-bold text-ink-800 leading-tight">
                     Your story is private, secure and always yours.
                   </p>
                 </div>

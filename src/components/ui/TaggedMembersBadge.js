@@ -220,7 +220,7 @@ export default function TaggedMembersBadge({
         type="button"
         onClick={handleBadgeClick}
         aria-label={`${taggedUsers.length} tagged ${taggedUsers.length === 1 ? "member" : "members"}`}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E1B4B]/90 text-[#4A3AFF] dark:text-[#A5B4FC] border border-[#C7D2FE] dark:border-[#4338CA]/60 font-bold shrink-0 shadow-2xs hover:bg-[#E0E7FF] dark:hover:bg-[#312E81] hover:border-[#818CF8] transition-all duration-200 cursor-pointer select-none max-w-max ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3F2FF] dark:bg-[#1E1B4B]/90 text-[#4A3AFF] dark:text-[#A5B4FC] border border-[#DADDE9] dark:border-[#3A2AE6]/60 font-bold shrink-0 shadow-2xs hover:bg-[#E0E7FF] dark:hover:bg-[#312E81] hover:border-[#818CF8] transition-all duration-200 cursor-pointer select-none max-w-max ${className}`}
       >
         {/* Avatars Container */}
         <div className="flex items-center shrink-0">
@@ -228,7 +228,7 @@ export default function TaggedMembersBadge({
           <img
             src={getAvatarUrl(firstUser)}
             alt={firstUserName || "Tagged Member"}
-            className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white dark:ring-slate-900 shrink-0 z-10 shadow-2xs"
+            className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white dark:ring-ink-900 shrink-0 z-10 shadow-2xs"
           />
 
           {/* Avatar 2 (if multiple users) */}
@@ -236,7 +236,7 @@ export default function TaggedMembersBadge({
             <img
               src={getAvatarUrl(secondUser)}
               alt={secondUser.displayName || secondUser.name || "Tagged member"}
-              className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white dark:ring-slate-900 shrink-0 -ml-2.5 z-0 shadow-2xs"
+              className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white dark:ring-ink-900 shrink-0 -ml-2.5 z-0 shadow-2xs"
             />
           )}
         </div>
@@ -251,9 +251,9 @@ export default function TaggedMembersBadge({
       {showTooltip && popoverOpen && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="absolute right-0 top-full mt-2 z-50 min-w-[210px] max-w-[280px] bg-white dark:bg-[#1E2038] rounded-2xl shadow-xl border border-[#C7D2FE] dark:border-[#4338CA]/60 p-2.5 animate-scale-up text-left"
+          className="absolute right-0 top-full mt-2 z-50 min-w-[210px] max-w-[280px] bg-white dark:bg-[#1E2038] rounded-2xl shadow-xl border border-[#DADDE9] dark:border-[#3A2AE6]/60 p-2.5 animate-scale-up text-left"
         >
-          <div className="flex items-center gap-1.5 px-2 py-1 mb-1 border-b border-stone-100 dark:border-stone-800 text-[10px] font-extrabold uppercase tracking-wider text-stone-400 dark:text-stone-400">
+          <div className="flex items-center gap-1.5 px-2 py-1 mb-1 border-b border-ink-100 dark:border-ink-800 text-[10px] font-extrabold uppercase tracking-wider text-ink-400 dark:text-ink-400">
             <UserCheck size={12} className="text-[#4A3AFF]" />
             <span>Tagged People ({taggedUsers.length})</span>
           </div>
@@ -269,20 +269,20 @@ export default function TaggedMembersBadge({
                 <div
                   key={user.id || showName}
                   onClick={(e) => handleUserClick(e, user)}
-                  className="flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-[#EEF2FF] dark:hover:bg-[#2C2D54] transition-colors cursor-pointer group"
+                  className="flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-[#F3F2FF] dark:hover:bg-[#2C2D54] transition-colors cursor-pointer group"
                 >
-                  <img src={avatar} alt={showName} className="w-7 h-7 rounded-full object-cover shrink-0 shadow-2xs border border-white dark:border-slate-800" />
+                  <img src={avatar} alt={showName} className="w-7 h-7 rounded-full object-cover shrink-0 shadow-2xs border border-white dark:border-ink-800" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-stone-900 dark:text-white truncate group-hover:text-[#4A3AFF] transition-colors">
+                    <p className="text-xs font-bold text-ink-900 dark:text-white truncate group-hover:text-[#4A3AFF] transition-colors">
                       @{showName}
                     </p>
                     {relation && relation.toLowerCase() !== "family member" && (
-                      <p className="text-[10px] text-stone-400 dark:text-stone-400 truncate">
+                      <p className="text-[10px] text-ink-400 dark:text-ink-400 truncate">
                         {relation}
                       </p>
                     )}
                   </div>
-                  <ChevronRight size={13} className="text-stone-300 group-hover:text-[#4A3AFF] transition-colors shrink-0" />
+                  <ChevronRight size={13} className="text-ink-300 group-hover:text-[#4A3AFF] transition-colors shrink-0" />
                 </div>
               );
             })}

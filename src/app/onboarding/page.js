@@ -28,7 +28,7 @@ const onboardingSteps = [
     subtitle: "Share securely with your Family Circle",
     description: "Ensure your stories live on for generations in a private, ad-free space.",
     icon: "👨‍👩‍👧‍👦",
-    color: "from-blue-300 to-blue-500",
+    color: "from-brand-300 to-brand-500",
   },
 ];
 

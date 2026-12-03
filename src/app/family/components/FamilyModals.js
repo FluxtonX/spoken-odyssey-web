@@ -7,11 +7,11 @@ import { useState } from "react";
 function ModalWrapper({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animation-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/55 backdrop-blur-sm p-4 animation-fade-in">
       <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl flex flex-col max-h-[90vh]">
-        <div className="flex items-center justify-between p-5 border-b border-stone-100">
+        <div className="flex items-center justify-between p-5 border-b border-ink-100">
           <h2 className="text-xl font-black text-[var(--ink)]">{title}</h2>
-          <button onClick={onClose} className="p-2 text-stone-400 hover:text-stone-800 transition-colors rounded-full hover:bg-stone-100">
+          <button onClick={onClose} className="p-2 text-ink-400 hover:text-ink-800 transition-colors rounded-full hover:bg-ink-100">
             <X size={20} />
           </button>
         </div>
@@ -67,8 +67,8 @@ export function AddMemberModal({ isOpen, onClose, onSave }) {
               desc="Can view family-tagged memories and public posts only"
               selected={access === "family"}
               onClick={() => setAccess("family")}
-              iconColor="text-blue-500"
-              bg="bg-blue-50"
+              iconColor="text-brand-500"
+              bg="bg-brand-50"
             />
             <AccessOption
               id="public"
@@ -83,8 +83,8 @@ export function AddMemberModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div className="flex gap-3 pt-4">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-stone-600 hover:bg-stone-50 transition-colors">Cancel</button>
-          <button onClick={() => { onSave("Invitation sent successfully"); onClose(); }} className="flex-1 h-11 rounded-xl bg-stone-100 font-bold text-stone-600 hover:bg-stone-200 transition-colors">Send Invitation</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
+          <button onClick={() => { onSave("Invitation sent successfully"); onClose(); }} className="flex-1 h-11 rounded-xl bg-ink-100 font-bold text-ink-600 hover:bg-ink-200 transition-colors">Send Invitation</button>
         </div>
       </div>
     </ModalWrapper>
@@ -100,10 +100,10 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
       <div className="space-y-5">
         <div className="bg-[#1c1c1c] rounded-2xl p-5 text-white shadow-xl">
           <div className="flex items-center gap-2 mb-2">
-            <KeyRound size={18} className="text-stone-400" />
+            <KeyRound size={18} className="text-ink-400" />
             <h3 className="font-serif text-lg">Your Digital Legacy</h3>
           </div>
-          <p className="text-sm text-stone-300 leading-relaxed">
+          <p className="text-sm text-ink-300 leading-relaxed">
             Define exactly how your archive will be managed, who will have access, and what message you leave behind.
           </p>
         </div>
@@ -114,7 +114,7 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
             <option>Robert Mitchell</option>
             <option>Emily Mitchell</option>
           </select>
-          <p className="text-xs text-stone-500 mt-1">This person will manage access requests and your archive.</p>
+          <p className="text-xs text-ink-500 mt-1">This person will manage access requests and your archive.</p>
         </div>
 
         <div>
@@ -132,7 +132,7 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-stone-600 hover:bg-stone-50 transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
           <button onClick={() => { onSave("Legacy configuration saved"); onClose(); }} className="flex-1 h-11 rounded-xl bg-[var(--brand)] font-bold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
         </div>
       </div>
@@ -161,7 +161,7 @@ export function LegacyAccessModal({ isOpen, onClose, onSave }) {
             <option>Robert Mitchell</option>
             <option>Emily Mitchell</option>
           </select>
-          <p className="text-xs text-stone-500 mt-1">This person will manage access requests and your archive.</p>
+          <p className="text-xs text-ink-500 mt-1">This person will manage access requests and your archive.</p>
         </div>
 
         <div>
@@ -173,18 +173,18 @@ export function LegacyAccessModal({ isOpen, onClose, onSave }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between p-4 bg-stone-100 rounded-xl">
+        <div className="flex items-center justify-between p-4 bg-ink-100 rounded-xl">
           <div>
             <h4 className="font-bold text-sm text-[var(--ink)]">Inactivity Notifications</h4>
-            <p className="text-xs text-stone-500">Notify me if I haven't logged in for 30 days</p>
+            <p className="text-xs text-ink-500">Notify me if I haven't logged in for 30 days</p>
           </div>
-          <button onClick={() => setNotify(!notify)} className={`w-12 h-6 rounded-full transition-colors relative ${notify ? 'bg-[var(--brand)]' : 'bg-stone-300'}`}>
+          <button onClick={() => setNotify(!notify)} className={`w-12 h-6 rounded-full transition-colors relative ${notify ? 'bg-[var(--brand)]' : 'bg-ink-300'}`}>
             <span className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${notify ? 'left-7' : 'left-1'}`} />
           </button>
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-stone-600 hover:bg-stone-50 transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
           <button onClick={() => { onSave("Access settings updated"); onClose(); }} className="flex-1 h-11 rounded-xl bg-[var(--brand)] font-bold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
         </div>
       </div>
@@ -199,11 +199,11 @@ export function ManageMemberModal({ isOpen, onClose, member, onSave }) {
   return (
     <ModalWrapper isOpen={isOpen} onClose={onClose} title={`Manage Access — ${member?.name.split(" ")[0]}`}>
       <div className="space-y-5">
-        <div className="bg-stone-100 rounded-2xl p-4 flex items-center gap-4">
+        <div className="bg-ink-100 rounded-2xl p-4 flex items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white font-bold flex items-center justify-center text-lg">{member?.initials}</div>
           <div>
             <h3 className="font-black text-[var(--ink)]">{member?.name}</h3>
-            <p className="text-xs text-stone-500">{member?.relationship} · {member?.email}</p>
+            <p className="text-xs text-ink-500">{member?.relationship} · {member?.email}</p>
           </div>
         </div>
 
@@ -225,8 +225,8 @@ export function ManageMemberModal({ isOpen, onClose, member, onSave }) {
               desc="Can view family-tagged memories and public posts only"
               selected={access === "family"}
               onClick={() => setAccess("family")}
-              iconColor="text-blue-500"
-              bg="bg-blue-50"
+              iconColor="text-brand-500"
+              bg="bg-brand-50"
             />
             <AccessOption
               id="public"
@@ -247,7 +247,7 @@ export function ManageMemberModal({ isOpen, onClose, member, onSave }) {
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-stone-600 hover:bg-stone-50 transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
           <button onClick={() => { onSave("Member access updated"); onClose(); }} className="flex-1 h-11 rounded-xl bg-[var(--brand)] font-bold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
         </div>
       </div>
@@ -260,16 +260,16 @@ export function SharedMemoriesModal({ isOpen, onClose, member, memories }) {
   return (
     <ModalWrapper isOpen={isOpen} onClose={onClose} title={`Shared with ${member?.name}`}>
       <div className="space-y-4">
-        <p className="text-sm font-medium text-stone-500">{memories?.length || 0} memories shared with {member?.name}</p>
+        <p className="text-sm font-medium text-ink-500">{memories?.length || 0} memories shared with {member?.name}</p>
         <div className="space-y-3">
           {memories?.map(memory => (
-            <div key={memory.id} className="bg-stone-100 rounded-xl p-4 hover:bg-stone-200 transition-colors cursor-pointer group">
+            <div key={memory.id} className="bg-ink-100 rounded-xl p-4 hover:bg-ink-200 transition-colors cursor-pointer group">
               <div className="flex justify-between items-start mb-2">
                 <h4 className="font-serif font-bold text-[var(--ink)]">{memory.title}</h4>
-                <ChevronRightIcon className="text-stone-400 group-hover:text-stone-600 transition-colors" />
+                <ChevronRightIcon className="text-ink-400 group-hover:text-ink-600 transition-colors" />
               </div>
-              <p className="text-[10px] uppercase font-bold text-stone-400 mb-2">by {memory.authorName} &nbsp;·&nbsp; {memory.dateLabel}</p>
-              <p className="text-sm text-stone-600 leading-relaxed">{memory.snippet}</p>
+              <p className="text-[10px] uppercase font-bold text-ink-400 mb-2">by {memory.authorName} &nbsp;·&nbsp; {memory.dateLabel}</p>
+              <p className="text-sm text-ink-600 leading-relaxed">{memory.snippet}</p>
             </div>
           ))}
         </div>
@@ -285,13 +285,13 @@ function ChevronRightIcon({ className }) {
 
 function AccessOption({ id, title, desc, selected, onClick, iconColor, bg }) {
   return (
-    <div onClick={onClick} className={`flex items-start gap-3 p-4 rounded-2xl border transition-all cursor-pointer ${selected ? "border-[var(--brand)] bg-indigo-50/50 ring-1 ring-[var(--brand)]" : "border-[var(--border)] bg-white hover:border-stone-300"}`}>
+    <div onClick={onClick} className={`flex items-start gap-3 p-4 rounded-2xl border transition-all cursor-pointer ${selected ? "border-[var(--brand)] bg-brand-50/50 ring-1 ring-[var(--brand)]" : "border-[var(--border)] bg-white hover:border-ink-300"}`}>
       <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${bg} ${iconColor}`}>
         {id === "legacy" ? <KeyRound size={16} /> : id === "family" ? <UsersIcon /> : <GlobeIcon />}
       </div>
       <div className="flex-1 min-w-0">
         <h4 className="font-bold text-[var(--ink)] text-sm">{title}</h4>
-        <p className="text-xs text-stone-500 leading-relaxed mt-0.5">{desc}</p>
+        <p className="text-xs text-ink-500 leading-relaxed mt-0.5">{desc}</p>
       </div>
       {selected && <div className="shrink-0 text-[var(--brand)]"><CheckIcon /></div>}
     </div>
@@ -300,13 +300,13 @@ function AccessOption({ id, title, desc, selected, onClick, iconColor, bg }) {
 
 function RadioOption({ id, title, desc, selected, onClick }) {
   return (
-    <div onClick={onClick} className={`p-4 rounded-xl border transition-all cursor-pointer ${selected ? "border-[var(--brand)] bg-indigo-50/50 ring-1 ring-[var(--brand)]" : "border-[var(--border)] bg-white hover:border-stone-300"}`}>
+    <div onClick={onClick} className={`p-4 rounded-xl border transition-all cursor-pointer ${selected ? "border-[var(--brand)] bg-brand-50/50 ring-1 ring-[var(--brand)]" : "border-[var(--border)] bg-white hover:border-ink-300"}`}>
       <div className="flex items-center gap-3">
         {id === "all" ? <FileIcon /> : id === "family" ? <UsersIcon /> : <GlobeIcon />}
         <h4 className="font-bold text-[var(--ink)] text-sm">{title}</h4>
         {selected && <div className="ml-auto text-[var(--brand)]"><CheckIcon /></div>}
       </div>
-      {desc && <p className="text-xs text-stone-500 leading-relaxed mt-2">{desc}</p>}
+      {desc && <p className="text-xs text-ink-500 leading-relaxed mt-2">{desc}</p>}
     </div>
   );
 }

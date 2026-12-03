@@ -4,7 +4,7 @@ export const colors = {
     DEFAULT: "#4A3AFF",
     light: "#818CF8",
     soft: "#E0E7FF",
-    softer: "#EEF2FF",
+    softer: "#F3F2FF",
     background: "#F0F9FF",
     deep: "#1E1B4B",
     transparent10: "rgba(74, 58, 255, 0.1)",

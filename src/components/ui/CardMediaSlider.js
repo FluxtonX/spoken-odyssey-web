@@ -29,7 +29,7 @@ export default function CardMediaSlider({ mediaItems = [], title = "" }) {
 
   if (mediaItems.length === 1) {
     return (
-      <div className="bg-stone-900 relative overflow-hidden h-52 md:h-56 w-full rounded-2xl shrink-0 flex items-center justify-center">
+      <div className="bg-ink-900 relative overflow-hidden h-52 md:h-56 w-full rounded-2xl shrink-0 flex items-center justify-center">
         {isVideo ? (
           <div className="relative w-full h-full">
             <video src={currentMedia.url} className="w-full h-full object-cover opacity-85" />
@@ -51,7 +51,7 @@ export default function CardMediaSlider({ mediaItems = [], title = "" }) {
   }
 
   return (
-    <div className="bg-stone-900 relative overflow-hidden h-52 md:h-56 w-full rounded-2xl shrink-0 group/slider select-none">
+    <div className="bg-ink-900 relative overflow-hidden h-52 md:h-56 w-full rounded-2xl shrink-0 group/slider select-none">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentIndex}

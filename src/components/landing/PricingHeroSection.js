@@ -64,15 +64,15 @@ const PRICING_PLANS = [
     cta: "Get started for free",
     ctaHref: "/signup",
     ctaStyle:
-      "border border-gray-300 hover:border-emerald-600 text-gray-800 hover:text-emerald-700 bg-white hover:bg-emerald-50/40",
+      "border border-ink-300 hover:border-emerald-600 text-ink-800 hover:text-emerald-700 bg-white hover:bg-emerald-50/40",
   },
   {
     id: "journey",
     name: "Odyssey Journey",
     tagline: "Build, understand and explore your personal Odyssey",
     image: "/pricing-journey.png",
-    nameColor: "text-blue-600",
-    checkColor: "text-blue-600",
+    nameColor: "text-brand-600",
+    checkColor: "text-brand-600",
     popular: true,
     price: "CHF 9.99",
     period: "/ month",
@@ -90,7 +90,7 @@ const PRICING_PLANS = [
     cta: "Start your Journey",
     ctaHref: "/signup?plan=journey",
     ctaStyle:
-      "bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25",
+      "bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-500/25",
   },
   {
     id: "together",
@@ -148,7 +148,7 @@ export default function PricingHeroSection({
   backgroundImage = "/Pricing.png",
 }) {
   return (
-    <div className="relative overflow-hidden min-h-screen text-slate-900 selection:bg-blue-600/10">
+    <div className="relative overflow-hidden min-h-screen text-ink-900 selection:bg-brand-600/10">
       {/* ── Background Image - Clear and sharp without blurry wash ── */}
       <div className="absolute inset-0 z-0">
         <img
@@ -176,7 +176,7 @@ export default function PricingHeroSection({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease }}
-              className="italic font-semibold text-xs sm:text-sm text-blue-600 mb-2 flex items-center gap-1"
+              className="italic font-semibold text-xs sm:text-sm text-brand-600 mb-2 flex items-center gap-1"
             >
               It&rsquo;s your journey <span className="not-italic text-sm">♡</span>
             </motion.p>
@@ -189,7 +189,7 @@ export default function PricingHeroSection({
               className="text-3xl sm:text-4xl lg:text-[40px] font-black leading-[1.12] tracking-tight text-[#1a0a2e] mb-3"
             >
               Choose the Odyssey<br />
-              that fits <span className="text-blue-600">your life.</span>
+              that fits <span className="font-display italic text-gradient">your life.</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -197,7 +197,7 @@ export default function PricingHeroSection({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3, ease }}
-              className="text-xs sm:text-sm font-medium text-gray-700 leading-relaxed mb-6"
+              className="text-xs sm:text-sm font-medium text-ink-700 leading-relaxed mb-6"
             >
               Start capturing today and<br />build a legacy that lasts.
             </motion.p>
@@ -214,14 +214,14 @@ export default function PricingHeroSection({
                   key={idx}
                   className="flex items-center gap-3.5"
                 >
-                  <div className="w-10 h-10 rounded-2xl bg-white border border-gray-100/90 shadow-sm flex items-center justify-center text-blue-600 flex-shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-white border border-ink-100/90 shadow-sm flex items-center justify-center text-brand-600 flex-shrink-0">
                     <badge.icon size={18} strokeWidth={2} />
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-gray-900 leading-tight">
+                    <h4 className="text-xs sm:text-sm font-bold text-ink-900 leading-tight">
                       {badge.title}
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-gray-500 leading-tight mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-ink-500 leading-tight mt-0.5">
                       {badge.subtitle}
                     </p>
                   </div>
@@ -243,7 +243,7 @@ export default function PricingHeroSection({
                 {/* Most Popular Pill Badge */}
                 {plan.popular && (
                   <div className="absolute -top-3 left-0 right-0 flex justify-center z-20">
-                    <span className="bg-[#1d4ed8] text-white text-[10px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
+                    <span className="bg-[#3A2AE6] text-white text-[10px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
                       MOST POPULAR
                     </span>
                   </div>
@@ -253,13 +253,13 @@ export default function PricingHeroSection({
                 <div
                   className={`bg-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-center h-full transition-all duration-300 ${
                     plan.popular
-                      ? "border-2 border-blue-600 shadow-2xl relative z-10 pt-6"
-                      : "border border-gray-100 shadow-xl"
+                      ? "border-2 border-brand-600 shadow-2xl relative z-10 pt-6"
+                      : "border border-ink-100 shadow-xl"
                   }`}
                 >
                   <div>
                     {/* Circular Planet/Space Artwork Image */}
-                    <div className="w-24 h-24 mx-auto rounded-full overflow-hidden shadow-sm border-2 border-white mb-3 bg-slate-900">
+                    <div className="w-24 h-24 mx-auto rounded-full overflow-hidden shadow-sm border-2 border-white mb-3 bg-ink-900">
                       <img
                         src={plan.image}
                         alt={plan.name}
@@ -273,7 +273,7 @@ export default function PricingHeroSection({
                     </h3>
 
                     {/* Tagline */}
-                    <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5 mb-3 leading-tight min-h-[30px] flex items-center justify-center">
+                    <p className="text-[11px] sm:text-xs text-ink-500 mt-0.5 mb-3 leading-tight min-h-[30px] flex items-center justify-center">
                       {plan.tagline}
                     </p>
 
@@ -281,30 +281,30 @@ export default function PricingHeroSection({
                     <div className="mb-4">
                       {plan.period === "Forever" ? (
                         <div>
-                          <div className="text-3xl sm:text-[32px] font-black text-gray-900 leading-none">
+                          <div className="text-3xl sm:text-[32px] font-black text-ink-900 leading-none">
                             {plan.price}
                           </div>
-                          <div className="text-xs font-semibold text-gray-400 mt-1">
+                          <div className="text-xs font-semibold text-ink-400 mt-1">
                             {plan.period}
                           </div>
                         </div>
                       ) : (
                         <div>
                           <div className="flex items-baseline justify-center gap-1">
-                            <span className="text-2xl sm:text-[28px] font-black text-gray-900 leading-none">
+                            <span className="text-2xl sm:text-[28px] font-black text-ink-900 leading-none">
                               {plan.price}
                             </span>
-                            <span className="text-xs text-gray-500 font-medium">
+                            <span className="text-xs text-ink-500 font-medium">
                               {plan.period}
                             </span>
                           </div>
                           {plan.subPrice1 && (
-                            <div className="text-[10px] text-gray-500 font-medium mt-1">
+                            <div className="text-[10px] text-ink-500 font-medium mt-1">
                               {plan.subPrice1}
                             </div>
                           )}
                           {plan.subPrice2 && (
-                            <div className="text-[10px] text-gray-400">
+                            <div className="text-[10px] text-ink-400">
                               {plan.subPrice2}
                             </div>
                           )}
@@ -317,7 +317,7 @@ export default function PricingHeroSection({
                       {plan.features.map((feature, fIdx) => (
                         <li
                           key={fIdx}
-                          className="flex items-start gap-2 text-[11px] sm:text-xs text-gray-600 font-medium leading-tight"
+                          className="flex items-start gap-2 text-[11px] sm:text-xs text-ink-600 font-medium leading-tight"
                         >
                           <CheckCircle2
                             size={14}
@@ -353,17 +353,17 @@ export default function PricingHeroSection({
           transition={{ duration: 0.7, delay: 0.6, ease }}
           className="mt-10 sm:mt-12 w-full"
         >
-          <div className="bg-white/95 backdrop-blur-md rounded-2xl border border-gray-100/80 shadow-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center">
+          <div className="bg-white/95 backdrop-blur-md rounded-2xl border border-ink-100/80 shadow-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center">
             {BOTTOM_FEATURES.map((item, bIdx) => (
               <div key={bIdx} className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-blue-50/80 border border-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-brand-50/80 border border-brand-100 flex items-center justify-center text-brand-600 flex-shrink-0">
                   <item.icon size={20} strokeWidth={1.8} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-900 leading-tight">
+                  <h4 className="text-xs font-bold text-ink-900 leading-tight">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] text-gray-500 leading-tight mt-0.5">
+                  <p className="text-[11px] text-ink-500 leading-tight mt-0.5">
                     {item.description}
                   </p>
                 </div>

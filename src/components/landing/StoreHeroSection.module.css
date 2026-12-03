@@ -1,4 +1,4 @@
-.store { background: #fff; color: #08072e; font-family: 'Inter', Arial, sans-serif; --gradient: linear-gradient(105deg, #0052ff 12%, #143dff 50%, #8500fa 100%); padding-top: 0; }
+.store { background: #fff; color: #0B0E24; font-family: var(--font-sans); --gradient: linear-gradient(105deg, #0052ff 12%, #143dff 50%, #8500fa 100%); padding-top: 0; }
 .store h1,.store h2,.store h3,.store p,.store ul,.store figure { margin: 0; }
 .store h1,.store h2,.store h3 { font-family: inherit; }
 .store ul { list-style: none; padding: 0; }
@@ -21,7 +21,7 @@
 .eyebrow { font-size: clamp(10px,1.05vw,16px); letter-spacing: .2em; font-weight: 600; line-height: 1.5; }
 .heroCopy .eyebrow { font-size: 12px; letter-spacing: .22em; margin-bottom: .65vw; }
 .heroCopy h1 { font-size: clamp(36px, 4.1vw, 52px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
-.gradientText { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gradientText { font-family:var(--font-display); font-style:italic; font-weight:400; letter-spacing:-.01em; padding-right:.06em; background:var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .heroDescription { margin-top: 1.3vw !important; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.5; letter-spacing: -.035em; }
 .perspective { display: grid; grid-template-columns: 59.7% 1fr; gap: 3.3%; padding-top: 16px; }
 .perspectivePhoto { display: block; width: 100%; height: 100%; aspect-ratio: 611 / 363; object-fit: cover; border-radius: 0 9px 9px 0; }

@@ -409,8 +409,8 @@ export default function VideoPlayer({
               </button>
 
               {showSpeedMenu && (
-                <div className="absolute right-0 bottom-full mb-2 w-32 bg-stone-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl py-2 z-50 animate-fade-in">
-                  <div className="px-3 py-1 text-[11px] font-bold text-stone-400 uppercase tracking-wider border-b border-white/10 mb-1">
+                <div className="absolute right-0 bottom-full mb-2 w-32 bg-ink-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl py-2 z-50 animate-fade-in">
+                  <div className="px-3 py-1 text-[11px] font-bold text-ink-400 uppercase tracking-wider border-b border-white/10 mb-1">
                     Speed
                   </div>
                   {speedOptions.map((speed) => (

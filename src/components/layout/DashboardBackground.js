@@ -3,32 +3,15 @@
 import React from "react";
 
 /**
- * DashboardBackground - Renders a soft light-lavender base and a single large 
- * white organic blob flowing diagonally from the bottom-left to the upper-right 
- * using smooth Bézier curves and asymmetrical wave geometry.
+ * DashboardBackground — calm canvas for the signed-in app: a neutral base with a
+ * faint brand aurora along the top edge and a whisper of grain for depth.
  */
 export default function DashboardBackground() {
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none w-full h-full overflow-hidden bg-[#E7E8FF]">
-      <svg
-        className="absolute inset-0 w-full h-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M -100 1000 
-             L -100 500 
-             C 150 550, 300 520, 450 480 
-             C 700 420, 950 250, 1200 200 
-             C 1350 170, 1450 120, 1540 80 
-             L 1540 480 
-             C 1350 550, 1250 620, 1220 720 
-             C 1180 850, 1240 1000, 1000 1000 
-             Z"
-          fill="#FFFFFF"
-        />
-      </svg>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 h-full w-full overflow-hidden bg-canvas">
+      <div className="absolute -top-[30%] left-[10%] h-[60%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(74,58,255,0.10),transparent)] blur-2xl" />
+      <div className="absolute -top-[25%] right-[-10%] h-[50%] w-[45%] rounded-full bg-[radial-gradient(closest-side,rgba(47,107,255,0.08),transparent)] blur-2xl" />
+      <div className="absolute inset-0 opacity-[0.025] mix-blend-multiply bg-noise" />
     </div>
   );
 }

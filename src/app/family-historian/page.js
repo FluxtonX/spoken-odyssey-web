@@ -197,7 +197,7 @@ export default function AiFamilyHistorianPage() {
   };
 
   return (
-    <div className="h-screen max-h-screen overflow-hidden bg-[#F5F6FF] dark:bg-slate-950 flex flex-col font-sans">
+    <div className="h-screen max-h-screen overflow-hidden bg-[#F5F6FF] dark:bg-ink-950 flex flex-col font-sans">
       <div className="shrink-0">
         <DashboardHeader />
       </div>
@@ -211,7 +211,7 @@ export default function AiFamilyHistorianPage() {
               {/* Mobile Sidebar Toggle Button */}
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden p-2 rounded-xl bg-white dark:bg-slate-900 border border-[#C7D2FE]/70 text-[#4A3AFF] shadow-xs cursor-pointer"
+                className="lg:hidden p-2 rounded-xl bg-white dark:bg-ink-900 border border-[#DADDE9]/70 text-[#4A3AFF] shadow-xs cursor-pointer"
                 aria-label="Toggle Sidebar"
               >
                 <Menu className="w-5 h-5" />
@@ -219,13 +219,13 @@ export default function AiFamilyHistorianPage() {
 
               <Link
                 href="/family"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#4A3AFF] dark:text-indigo-400 hover:underline"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#4A3AFF] dark:text-brand-400 hover:underline"
               >
                 <ArrowLeft className="w-4 h-4" /> Back to Family Circle
               </Link>
             </div>
 
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/60 border border-[#C7D2FE]/70 text-[#4A3AFF] dark:text-indigo-300 text-xs font-extrabold shadow-2xs">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F2FF] dark:bg-brand-900/60 border border-[#DADDE9]/70 text-[#4A3AFF] dark:text-brand-300 text-xs font-extrabold shadow-2xs">
               <ShieldCheck className="w-4 h-4 text-[#4A3AFF]" />
               <span className="hidden sm:inline">Spoken Odyssey</span> Grounded AI RAG
             </div>
@@ -240,7 +240,7 @@ export default function AiFamilyHistorianPage() {
             <div className={`
               fixed lg:relative inset-y-0 left-0 z-40 lg:z-auto w-72 lg:w-auto 
               ${isDesktopSidebarOpen ? "lg:col-span-3 lg:flex" : "lg:hidden"}
-              bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-[24px] border border-[#C7D2FE]/70 dark:border-slate-800 
+              bg-white/95 dark:bg-ink-900/95 backdrop-blur-md rounded-[24px] border border-[#DADDE9]/70 dark:border-ink-800 
               shadow-xl lg:shadow-sm p-4 flex flex-col justify-between transition-all duration-300 ease-in-out
               ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
             `}>
@@ -248,15 +248,15 @@ export default function AiFamilyHistorianPage() {
               <div className="flex flex-col h-full overflow-hidden space-y-4">
                 
                 {/* Brand Logo & New Chat Button */}
-                <div className="space-y-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+                <div className="space-y-3 pb-3 border-b border-ink-200/80 dark:border-ink-800">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#4A3AFF] to-[#6366F1] flex items-center justify-center p-1.5 shadow-md shadow-[#4A3AFF]/20">
                         <img src="/odysseyIcon.png" alt="Spoken Odyssey Logo" className="w-full h-full object-contain brightness-0 invert" />
                       </div>
                       <div>
-                        <h2 className="text-sm font-extrabold text-stone-900 dark:text-white leading-tight">AI Historian</h2>
-                        <p className="text-[10px] font-bold text-stone-400">Spoken Odyssey Engine</p>
+                        <h2 className="text-sm font-extrabold text-ink-900 dark:text-white leading-tight">AI Historian</h2>
+                        <p className="text-[10px] font-bold text-ink-400">Spoken Odyssey Engine</p>
                       </div>
                     </div>
 
@@ -264,7 +264,7 @@ export default function AiFamilyHistorianPage() {
                       {/* Desktop Collapse Button */}
                       <button
                         onClick={() => setIsDesktopSidebarOpen(false)}
-                        className="hidden lg:flex p-1.5 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="hidden lg:flex p-1.5 rounded-lg text-ink-400 hover:text-ink-700 dark:hover:text-white hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors cursor-pointer"
                         title="Hide Sidebar"
                       >
                         <PanelLeftClose className="w-4 h-4" />
@@ -273,7 +273,7 @@ export default function AiFamilyHistorianPage() {
                       {/* Mobile Close Button */}
                       <button
                         onClick={() => setSidebarOpen(false)}
-                        className="lg:hidden p-1 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-white"
+                        className="lg:hidden p-1 rounded-lg text-ink-400 hover:text-ink-700 dark:hover:text-white"
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -283,7 +283,7 @@ export default function AiFamilyHistorianPage() {
                   {/* + New Chat Button (ChatGPT Style) */}
                   <button
                     onClick={createNewSession}
-                    className="w-full py-2.5 px-4 bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                    className="w-full py-2.5 px-4 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                   >
                     <Plus className="w-4 h-4" />
                     <span>New Conversation</span>
@@ -292,7 +292,7 @@ export default function AiFamilyHistorianPage() {
 
                 {/* Recent Chat History List (ChatGPT / Gemini Style) */}
                 <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
-                  <div className="text-[10px] font-extrabold tracking-wider uppercase text-slate-400 px-2 mb-1.5">
+                  <div className="text-[10px] font-extrabold tracking-wider uppercase text-ink-400 px-2 mb-1.5">
                     Recent Conversations
                   </div>
 
@@ -308,19 +308,19 @@ export default function AiFamilyHistorianPage() {
                         className={`
                           group flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all
                           ${isActive
-                            ? "bg-[#EEF2FF] text-[#4A3AFF] dark:bg-indigo-950/60 dark:text-indigo-300 font-extrabold border border-[#C7D2FE]/70"
-                            : "text-stone-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60"
+                            ? "bg-[#F3F2FF] text-[#4A3AFF] dark:bg-brand-900/60 dark:text-brand-300 font-extrabold border border-[#DADDE9]/70"
+                            : "text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800/60"
                           }
                         `}
                       >
                         <div className="flex items-center gap-2 truncate pr-2">
-                          <MessageSquare className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#4A3AFF]" : "text-stone-400"}`} />
+                          <MessageSquare className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#4A3AFF]" : "text-ink-400"}`} />
                           <span className="truncate">{s.title || "New Conversation"}</span>
                         </div>
 
                         <button
                           onClick={(e) => deleteSession(e, s.id)}
-                          className="opacity-0 group-hover:opacity-100 p-1 text-stone-400 hover:text-rose-600 transition-opacity"
+                          className="opacity-0 group-hover:opacity-100 p-1 text-ink-400 hover:text-rose-600 transition-opacity"
                           title="Delete Chat"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -331,8 +331,8 @@ export default function AiFamilyHistorianPage() {
                 </div>
 
                 {/* Suggested Questions Quick Launcher */}
-                <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
-                  <div className="text-[10px] font-extrabold tracking-wider uppercase text-slate-400 px-1">
+                <div className="pt-3 border-t border-ink-200/80 dark:border-ink-800 space-y-2">
+                  <div className="text-[10px] font-extrabold tracking-wider uppercase text-ink-400 px-1">
                     Suggested Prompts
                   </div>
                   {[
@@ -346,7 +346,7 @@ export default function AiFamilyHistorianPage() {
                         setQuery(prompt);
                         setSidebarOpen(false);
                       }}
-                      className="w-full text-left text-[11px] bg-slate-50 dark:bg-slate-800/60 hover:bg-[#EEF2FF] hover:text-[#4A3AFF] text-stone-600 dark:text-slate-300 p-2 rounded-lg border border-slate-200/60 dark:border-slate-700/60 transition-all font-medium truncate cursor-pointer"
+                      className="w-full text-left text-[11px] bg-ink-50 dark:bg-ink-800/60 hover:bg-[#F3F2FF] hover:text-[#4A3AFF] text-ink-600 dark:text-ink-300 p-2 rounded-lg border border-ink-200/60 dark:border-ink-700/60 transition-all font-medium truncate cursor-pointer"
                     >
                       "{prompt}"
                     </button>
@@ -356,7 +356,7 @@ export default function AiFamilyHistorianPage() {
               </div>
 
               {/* Privacy Footer Badge */}
-              <div className="mt-3 p-2.5 rounded-xl bg-[#EEF2FF]/60 dark:bg-indigo-950/40 border border-[#C7D2FE]/60 dark:border-indigo-900/40 text-[10px] text-[#4A3AFF] dark:text-indigo-300 font-semibold leading-tight">
+              <div className="mt-3 p-2.5 rounded-xl bg-[#F3F2FF]/60 dark:bg-brand-900/40 border border-[#DADDE9]/60 dark:border-brand-900/40 text-[10px] text-[#4A3AFF] dark:text-brand-300 font-semibold leading-tight">
                 🔒 Strictly authorized family memories
               </div>
             </div>
@@ -365,7 +365,7 @@ export default function AiFamilyHistorianPage() {
             {sidebarOpen && (
               <div
                 onClick={() => setSidebarOpen(false)}
-                className="fixed inset-0 bg-black/50 z-30 lg:hidden backdrop-blur-xs"
+                className="fixed inset-0 bg-ink-950/55 z-30 lg:hidden backdrop-blur-xs"
               />
             )}
 
@@ -374,17 +374,17 @@ export default function AiFamilyHistorianPage() {
                 ========================================================= */}
             <div className={`
               ${isDesktopSidebarOpen ? "lg:col-span-9" : "lg:col-span-12"}
-              bg-white/95 dark:bg-slate-900/95 rounded-[24px] border border-[#C7D2FE]/70 dark:border-slate-800 
+              bg-white/95 dark:bg-ink-900/95 rounded-[24px] border border-[#DADDE9]/70 dark:border-ink-800 
               shadow-sm flex flex-col overflow-hidden h-full min-h-0 transition-all duration-300
             `}>
               
               {/* Workspace Header */}
-              <div className="px-6 py-3.5 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between shrink-0">
+              <div className="px-6 py-3.5 border-b border-ink-200/80 dark:border-ink-800 bg-ink-50/50 dark:bg-ink-900/50 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
                   {/* Desktop Sidebar Toggle / Expand Button */}
                   <button
                     onClick={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
-                    className="hidden lg:flex p-2 rounded-xl bg-white dark:bg-slate-800 border border-[#C7D2FE]/60 text-stone-600 dark:text-stone-300 hover:text-[#4A3AFF] transition-colors cursor-pointer shadow-2xs"
+                    className="hidden lg:flex p-2 rounded-xl bg-white dark:bg-ink-800 border border-[#DADDE9]/60 text-ink-600 dark:text-ink-300 hover:text-[#4A3AFF] transition-colors cursor-pointer shadow-2xs"
                     title={isDesktopSidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
                   >
                     {isDesktopSidebarOpen ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeftOpen className="w-4 h-4 text-[#4A3AFF]" />}
@@ -394,10 +394,10 @@ export default function AiFamilyHistorianPage() {
                     <img src="/odysseyIcon.png" alt="Spoken Odyssey Logo" className="w-full h-full object-contain brightness-0 invert" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-stone-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-sm font-extrabold text-ink-900 dark:text-white flex items-center gap-2">
                       {activeSession.title}
                     </h3>
-                    <p className="text-[10px] font-bold text-stone-400">
+                    <p className="text-[10px] font-bold text-ink-400">
                       Grounded in {conversation.length} message turn{conversation.length === 1 ? '' : 's'}
                     </p>
                   </div>
@@ -406,7 +406,7 @@ export default function AiFamilyHistorianPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={createNewSession}
-                    className="text-xs font-bold text-[#4A3AFF] bg-[#EEF2FF] hover:bg-[#4A3AFF] hover:text-white px-3 py-1.5 rounded-lg border border-[#C7D2FE]/60 transition-colors flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-[#4A3AFF] bg-[#F3F2FF] hover:bg-[#4A3AFF] hover:text-white px-3 py-1.5 rounded-lg border border-[#DADDE9]/60 transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">New Chat</span>
@@ -421,10 +421,10 @@ export default function AiFamilyHistorianPage() {
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#4A3AFF] to-[#6366F1] flex items-center justify-center p-3 mx-auto shadow-xl shadow-[#4A3AFF]/20">
                       <img src="/odysseyIcon.png" alt="Spoken Odyssey Logo" className="w-full h-full object-contain brightness-0 invert" />
                     </div>
-                    <h3 className="text-xl font-extrabold text-stone-900 dark:text-white">
+                    <h3 className="text-xl font-extrabold text-ink-900 dark:text-white">
                       Ask your AI Family Historian
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm text-ink-500 dark:text-ink-400 max-w-md mx-auto font-medium leading-relaxed">
                       Discover life advice, stories, voice notes, and heritage preserved across your family space.
                     </p>
                   </div>
@@ -443,7 +443,7 @@ export default function AiFamilyHistorianPage() {
                       <div className={`max-w-[88%] sm:max-w-[82%] rounded-2xl p-4 text-sm relative group ${
                         msg.role === "user"
                           ? "bg-[#4A3AFF] text-white rounded-br-none shadow-md shadow-[#4A3AFF]/10"
-                          : "bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 text-stone-800 dark:text-slate-100 rounded-bl-none shadow-xs"
+                          : "bg-ink-50 dark:bg-ink-800/80 border border-ink-200/80 dark:border-ink-700/80 text-ink-800 dark:text-ink-100 rounded-bl-none shadow-xs"
                       }`}>
                         
                         {/* Header Role Title */}
@@ -452,7 +452,7 @@ export default function AiFamilyHistorianPage() {
                           {msg.role === "assistant" && (
                             <button
                               onClick={() => handleCopy(msg.text, index)}
-                              className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-stone-400 hover:text-[#4A3AFF] dark:hover:text-indigo-300"
+                              className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-ink-400 hover:text-[#4A3AFF] dark:hover:text-brand-300"
                               title="Copy Answer"
                             >
                               {copiedIndex === index ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -467,8 +467,8 @@ export default function AiFamilyHistorianPage() {
 
                         {/* Grounded Source Memory Cards (ChatGPT Citations) */}
                         {msg.role === "assistant" && msg.sources && msg.sources.length > 0 && (
-                          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
-                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#4A3AFF] dark:text-indigo-400 mb-2">
+                          <div className="mt-4 pt-3 border-t border-ink-200 dark:border-ink-700">
+                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#4A3AFF] dark:text-brand-400 mb-2">
                               <BookOpen className="w-3.5 h-3.5" />
                               Based on {msg.sourcesCount} family {msg.sourcesCount === 1 ? 'memory' : 'memories'}:
                             </div>
@@ -477,20 +477,20 @@ export default function AiFamilyHistorianPage() {
                                 <button
                                   key={src.memoryId}
                                   onClick={() => window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { id: src.memoryId, memoryId: src.memoryId, title: src.title, ...src } }))}
-                                  className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#4A3AFF] text-left group/card transition-all cursor-pointer shadow-2xs"
+                                  className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-700 hover:border-[#4A3AFF] text-left group/card transition-all cursor-pointer shadow-2xs"
                                 >
                                   <div className="space-y-0.5 pr-2 truncate">
-                                    <div className="text-xs font-bold text-stone-900 dark:text-white group-hover/card:text-[#4A3AFF] transition-colors truncate">
+                                    <div className="text-xs font-bold text-ink-900 dark:text-white group-hover/card:text-[#4A3AFF] transition-colors truncate">
                                       {src.title}
                                     </div>
-                                    <div className="flex items-center gap-2 text-[10px] text-stone-500 truncate">
+                                    <div className="flex items-center gap-2 text-[10px] text-ink-500 truncate">
                                       <span className="flex items-center gap-1"><User className="w-3 h-3" />{src.authorName}</span>
                                       {src.occurredAt && (
                                         <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />{new Date(src.occurredAt).toLocaleDateString()}</span>
                                       )}
                                     </div>
                                   </div>
-                                  <span className="text-[10px] font-bold text-[#4A3AFF] bg-[#EEF2FF] dark:bg-indigo-950 px-2 py-1 rounded-md shrink-0">
+                                  <span className="text-[10px] font-bold text-[#4A3AFF] bg-[#F3F2FF] dark:bg-brand-900 px-2 py-1 rounded-md shrink-0">
                                     View →
                                   </span>
                                 </button>
@@ -504,7 +504,7 @@ export default function AiFamilyHistorianPage() {
                 )}
 
                 {loading && (
-                  <div className="flex items-center gap-3 text-[#4A3AFF] dark:text-indigo-400 text-xs font-bold bg-[#EEF2FF]/80 dark:bg-indigo-950/40 p-4 rounded-2xl border border-[#C7D2FE]/80 dark:border-indigo-900/40 animate-pulse">
+                  <div className="flex items-center gap-3 text-[#4A3AFF] dark:text-brand-400 text-xs font-bold bg-[#F3F2FF]/80 dark:bg-brand-900/40 p-4 rounded-2xl border border-[#DADDE9]/80 dark:border-brand-900/40 animate-pulse">
                     <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#4A3AFF] to-[#6366F1] p-1 flex items-center justify-center shadow-xs">
                       <img src="/odysseyIcon.png" alt="SO" className="w-full h-full object-contain brightness-0 invert animate-spin" />
                     </div>
@@ -523,7 +523,7 @@ export default function AiFamilyHistorianPage() {
               </div>
 
               {/* Fixed Bottom Input Area (ChatGPT Style Floating Bar) */}
-              <div className="p-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 space-y-2 shrink-0">
+              <div className="p-4 border-t border-ink-200/80 dark:border-ink-800 bg-ink-50/60 dark:bg-ink-900/60 space-y-2 shrink-0">
                 <form onSubmit={handleSend} className="flex gap-2.5 items-center">
                   <input
                     type="text"
@@ -531,19 +531,19 @@ export default function AiFamilyHistorianPage() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Ask your AI Family Historian..."
                     disabled={loading}
-                    className="flex-1 px-4 py-3 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4A3AFF] dark:text-white placeholder:text-stone-400 font-medium shadow-2xs"
+                    className="flex-1 px-4 py-3 text-sm bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4A3AFF] dark:text-white placeholder:text-ink-400 font-medium shadow-2xs"
                   />
                   <button
                     type="submit"
                     disabled={!query.trim() || loading}
-                    className="px-5 py-3 bg-[#4A3AFF] hover:bg-[#3b2dd1] text-white rounded-xl font-bold text-sm hover:opacity-95 disabled:opacity-50 flex items-center gap-2 shadow-md transition-all shrink-0 cursor-pointer active:scale-95"
+                    className="px-5 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl font-bold text-sm hover:opacity-95 disabled:opacity-50 flex items-center gap-2 shadow-md transition-all shrink-0 cursor-pointer active:scale-95"
                   >
                     <Send className="w-4 h-4" />
                     <span className="hidden sm:inline">Ask</span>
                   </button>
                 </form>
 
-                <p className="text-[10px] text-center text-stone-400 font-medium">
+                <p className="text-[10px] text-center text-ink-400 font-medium">
                   AI Family Historian synthesizes responses strictly from authorized family memories.
                 </p>
               </div>
