@@ -217,12 +217,22 @@ export default function PublishWizard() {
     const handleOpen = (e) => {
       const albumIdFromEvent = e?.detail?.albumId || "";
       const visibilityFromEvent = e?.detail?.visibility || "Private";
-      const initialType = e?.detail?.initialType || "";
-      const opensMilestoneForm = initialType === "milestone";
-      
+      const initialType = String(e?.detail?.initialType || "").toLowerCase();
+      // Shortcuts (e.g. the Home capture tiles) open straight on the matching form.
+      const directType = {
+        voice: "voice",
+        audio: "voice",
+        text: "written",
+        written: "written",
+        photo: "visual",
+        video: "visual",
+        visual: "visual",
+        milestone: "milestone",
+      }[initialType] || "";
+
       setPreselectedAlbumId(albumIdFromEvent);
-      setStep(opensMilestoneForm ? 2 : 1);
-      setMemoryType(opensMilestoneForm ? "milestone" : "");
+      setStep(directType ? 2 : 1);
+      setMemoryType(directType);
       setTitle("");
       setWrittenContent("");
       setMood("Reflective");

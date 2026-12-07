@@ -10,20 +10,20 @@ import {
   Video,
   PenLine,
   ChevronRight,
-  ChevronLeft,
+  ArrowUpRight,
   Settings,
   Plus,
   Award,
   Lock,
   Flag,
-  Users,
   Image as ImageIcon,
   FolderArchive,
-  HelpCircle,
   Clock,
-  Play,
   Check,
   Sparkles,
+  MessageCircle,
+  UserPlus,
+  Bell,
 } from "lucide-react";
 
 import { useAuth } from "@/context/AuthProvider";
@@ -121,6 +121,311 @@ function getMemberAvatar(member) {
     member.profileImage ||
     member.image;
   return normalizeMediaUrl(url);
+}
+
+/* ══════════════════════════════════════════════════════════
+   PRESENTATION — DASHBOARD BUILDING BLOCKS
+══════════════════════════════════════════════════════════ */
+const CAPTURE_ACTIONS = [
+  { type: "voice", label: "Voice", hint: "Tell a story", icon: Mic, tint: "bg-violet/15 text-[#C9A6FF]" },
+  { type: "photo", label: "Photo", hint: "Add pictures", icon: Camera, tint: "bg-cobalt/15 text-[#8FB0FF]" },
+  { type: "video", label: "Video", hint: "Share a clip", icon: Video, tint: "bg-rose-400/15 text-rose-300" },
+  { type: "text", label: "Write", hint: "Put it in words", icon: PenLine, tint: "bg-amber/15 text-amber" },
+];
+
+const STARTER_PROMPTS = [
+  { id: "starter-1", question: "What was your favorite memory together this year?", category: "Memories" },
+  { id: "starter-2", question: "What advice would you give your younger self?", category: "Wisdom" },
+  { id: "starter-3", question: "What family tradition means the most to you?", category: "Heritage" },
+];
+
+const WAVEFORM = [28, 46, 34, 62, 84, 58, 40, 72, 92, 66, 44, 56, 78, 96, 64, 42, 58, 82, 70, 48, 36, 60, 76, 52, 38, 54, 68, 44, 30, 50];
+
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}
+
+function formatToday() {
+  return new Date().toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function getMemoryKind(memory) {
+  if (isVoiceMemory(memory)) return { key: "voice", label: "Voice", icon: Mic };
+  if (isMilestoneMemory(memory)) return { key: "milestone", label: "Milestone", icon: Award };
+  if (isWrittenMemory(memory)) return { key: "text", label: "Story", icon: PenLine };
+  const type = String(memory?.type || memory?.mediaType || "").toLowerCase();
+  if (type.includes("video")) return { key: "video", label: "Video", icon: Video };
+  return { key: "photo", label: "Photo", icon: Camera };
+}
+
+function getMemberName(member, fallback = "Member") {
+  return (
+    member?.name ||
+    member?.displayName ||
+    member?.email?.split("@")[0] ||
+    fallback
+  );
+}
+
+function stopEvent(event) {
+  event.stopPropagation();
+}
+
+function SectionHeader({ title, description, href, linkLabel = "View all", children }) {
+  return (
+    <div className="mb-4 flex items-end justify-between gap-4">
+      <div className="min-w-0">
+        <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink-900">{title}</h2>
+        {description && (
+          <p className="mt-0.5 truncate text-[13px] text-ink-500">{description}</p>
+        )}
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        {children}
+        {href && (
+          <Link
+            href={href}
+            className="group inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12.5px] font-medium text-ink-500 transition hover:bg-ink-900/[0.04] hover:text-ink-900"
+          >
+            {linkLabel}
+            <ArrowUpRight
+              size={13}
+              className="transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+            />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Avatar({ src, name, size = 32, className = "" }) {
+  const initial = String(name || "U").trim().charAt(0).toUpperCase() || "U";
+  const style = { width: size, height: size, fontSize: Math.max(10, Math.round(size * 0.38)) };
+  return src ? (
+    <img
+      src={src}
+      alt={name || "Member"}
+      style={style}
+      className={`shrink-0 rounded-full object-cover ring-2 ring-white ${className}`}
+    />
+  ) : (
+    <span
+      style={style}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-violet font-semibold text-white ring-2 ring-white ${className}`}
+    >
+      {initial}
+    </span>
+  );
+}
+
+function MemoryVisual({ item, feature = false }) {
+  const isVoice = isVoiceMemory(item);
+  const isWritten = isWrittenMemory(item);
+  const isMilestone = isMilestoneMemory(item);
+  const cover = isVoice || isMilestone ? null : getMemoryCover(item);
+
+  if (cover) {
+    return (
+      <img
+        src={cover}
+        alt={item.title || "Memory"}
+        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      />
+    );
+  }
+
+  if (isVoice) {
+    const voiceUrl = normalizeMediaUrl(
+      item.audioUrl || item.mediaUrl || item.mediaList?.[0]?.mediaUrl || item.mediaList?.[0]?.url
+    );
+    return (
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-ink-900 p-4">
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-violet/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-brand-500/40 blur-3xl" />
+        <div className="relative flex flex-1 items-center justify-center gap-[3px] px-2">
+          {WAVEFORM.slice(0, feature ? 30 : 18).map((height, idx) => (
+            <span
+              key={idx}
+              style={{ height: `${height * (feature ? 0.9 : 0.55)}%` }}
+              className="w-[3px] rounded-full bg-white/70 group-hover:bg-white transition-colors"
+            />
+          ))}
+        </div>
+        {feature && (
+          <div
+            className="relative rounded-full bg-white/95 px-2 py-1 shadow-sm"
+            onClick={stopEvent}
+            onKeyDown={stopEvent}
+          >
+            <audio
+              controls
+              preload="none"
+              src={voiceUrl || undefined}
+              aria-label={`Play voice memory: ${item.title || "Untitled moment"}`}
+              className="block h-8 w-full min-w-0"
+            />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (isWritten) {
+    const writtenText = String(
+      item.description || item.content || item.text || item.transcriptText || ""
+    ).trim();
+    return (
+      <div className="relative flex h-full w-full flex-col bg-[#FBF7F0] p-5 text-left">
+        <span className="font-display text-[44px] leading-none text-amber/70">“</span>
+        <p
+          className={`-mt-3 whitespace-pre-wrap break-words font-display italic text-ink-800 ${
+            feature ? "text-[22px] leading-[1.3] line-clamp-5" : "text-[15px] leading-snug line-clamp-4"
+          }`}
+        >
+          {writtenText || item.title || "Written memory"}
+        </p>
+      </div>
+    );
+  }
+
+  if (isMilestone) {
+    return (
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#FFF6E0] via-[#FDEFD3] to-[#F8E1B8] p-4 text-center">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.9),transparent_60%)]" />
+        <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-amber-600 shadow-[0_10px_30px_-10px_rgba(180,83,9,0.45)]">
+          <Award size={26} strokeWidth={1.7} aria-hidden="true" />
+        </span>
+        <span className="relative mt-3 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-amber-800/80">
+          Life milestone
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-50 to-[#EEF0FF] text-brand-500">
+      <ImageIcon size={24} strokeWidth={1.6} className="opacity-70" />
+    </div>
+  );
+}
+
+function getCardActivation(onActivate) {
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick: onActivate,
+    onKeyDown: (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        onActivate();
+      }
+    },
+  };
+}
+
+function FeaturedMemory({ item, onOpen }) {
+  const kind = getMemoryKind(item);
+  const KindIcon = kind.icon;
+  const activation = getCardActivation(() => onOpen(item));
+  const duration = isVoiceMemory(item) ? null : item.duration || item.mediaDuration || null;
+  const author = item.author?.displayName || item.author?.name || item.user?.displayName || item.user?.name || item.authorName;
+
+  return (
+    <article
+      {...activation}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-ink-900/[0.06] bg-white shadow-[var(--shadow-xs)] outline-none transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] focus-visible:ring-2 focus-visible:ring-brand-500/40"
+    >
+      <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 md:aspect-auto md:min-h-[260px] md:flex-1">
+        <div className="absolute inset-0">
+          <MemoryVisual item={item} feature />
+        </div>
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-medium text-ink-800 shadow-sm backdrop-blur">
+          <KindIcon size={12} strokeWidth={2} /> {kind.label}
+        </span>
+        <span className="absolute right-3 top-3 rounded-full bg-ink-950/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+          Latest
+        </span>
+        {duration && (
+          <span className="absolute bottom-3 right-3 rounded-md bg-ink-950/65 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-white backdrop-blur">
+            {duration}
+          </span>
+        )}
+      </div>
+      <div className="flex items-end justify-between gap-4 p-5">
+        <div className="min-w-0">
+          <h3 className="truncate text-[17px] font-semibold tracking-[-0.02em] text-ink-900 transition-colors group-hover:text-brand-500">
+            {item.title || "Untitled moment"}
+          </h3>
+          <p className="mt-1 truncate text-[13px] text-ink-500">
+            {author ? `${author} · ` : ""}
+            {formatRelativeTime(item.occurredAt || item.createdAt)}
+          </p>
+        </div>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-900/10 text-ink-500 transition group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white">
+          <ArrowUpRight size={16} />
+        </span>
+      </div>
+    </article>
+  );
+}
+
+function MemoryRow({ item, onOpen }) {
+  const kind = getMemoryKind(item);
+  const KindIcon = kind.icon;
+  const activation = getCardActivation(() => onOpen(item));
+  const cover = isVoiceMemory(item) || isMilestoneMemory(item) ? null : getMemoryCover(item);
+  const tileTone = {
+    voice: "bg-ink-900 text-white",
+    milestone: "bg-[#FDEFD3] text-amber-700",
+    text: "bg-[#FBF7F0] text-amber-700",
+    video: "bg-rose-50 text-rose-500",
+    photo: "bg-brand-50 text-brand-500",
+  }[kind.key];
+
+  return (
+    <div
+      {...activation}
+      className="group flex cursor-pointer items-center gap-3.5 rounded-2xl p-2 outline-none transition hover:bg-ink-900/[0.03] focus-visible:ring-2 focus-visible:ring-brand-500/40"
+    >
+      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-ink-100">
+        {cover ? (
+          <img
+            src={cover}
+            alt={item.title || "Memory"}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <span className={`flex h-full w-full items-center justify-center ${tileTone}`}>
+            <KindIcon size={20} strokeWidth={1.8} />
+          </span>
+        )}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[14px] font-semibold tracking-[-0.01em] text-ink-900 transition-colors group-hover:text-brand-500">
+          {item.title || "Untitled moment"}
+        </p>
+        <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-ink-500">
+          <KindIcon size={12} strokeWidth={2} className="text-ink-400" />
+          {kind.label}
+          <span className="text-ink-300">·</span>
+          {formatRelativeTime(item.occurredAt || item.createdAt)}
+        </p>
+      </div>
+      <ChevronRight size={16} className="shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-ink-600" />
+    </div>
+  );
+}
+
+function SkeletonBlock({ className = "" }) {
+  return <div className={`skeleton rounded-xl ${className}`} />;
 }
 
 export default function Home() {
@@ -623,702 +928,580 @@ export default function Home() {
 
   if (loading || !isAuthenticated) return null;
 
+  const firstName =
+    String(profile?.displayName || firebaseUser?.displayName || profile?.name || "")
+      .trim()
+      .split(" ")[0] || "";
+  const memberCount = familyMembers.length;
+  const featuredMemory = memoriesList[0] || null;
+  const moreMemories = memoriesList.slice(1, 5);
+  const showMemorySkeleton = isLoadingData && memoriesList.length === 0;
+  const pendingPrompt =
+    qaQuestions.find((qa) => {
+      const answered = Array.isArray(qa.responses) ? qa.responses.length : qa.responseCount || 0;
+      return answered < (memberCount || 1);
+    }) || null;
+  const todaysPrompt = pendingPrompt || STARTER_PROMPTS[0];
+  const promptList = qaQuestions.length > 0 ? qaQuestions.slice(0, 3) : STARTER_PROMPTS;
+
+  const kpis = [
+    { label: "Memories", value: stats.totalMemories, delta: stats.momentsThisMonth, href: "/memories", icon: FolderArchive },
+    { label: "Albums", value: stats.albumsCount, delta: stats.albumsThisMonth, href: "/albums", icon: ImageIcon },
+    { label: "Family Q&A", value: stats.qaCount, delta: stats.qaThisMonth, href: "/discover", icon: MessageCircle },
+    { label: "Milestones", value: stats.milestonesCount, delta: null, href: "/timeline", icon: Flag },
+  ];
+
+  const reveal = (delay = 0) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
+  });
+
   return (
-    <div className="w-full space-y-5 pb-16">
-
-      {/* ════════════════════════════════════════════════════════
-          1. HERO BANNER WITH CLEAN EARTH ARTWORK & LIVE FAMILY SPACE
-      ════════════════════════════════════════════════════════ */}
-      <section className="relative isolate flex min-h-[240px] items-center overflow-hidden rounded-[28px] bg-ink-950 shadow-[0_30px_60px_-30px_rgba(11,14,36,0.55)]">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src="/explore.png"
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover object-[70%_center]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/75 to-ink-950/10" />
-          <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(74,58,255,0.45),transparent)]" />
+    <div className="w-full pb-16 pt-1">
+      {/* ── 1. GREETING ───────────────────────────────────────── */}
+      <motion.header
+        {...reveal(0)}
+        className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div className="min-w-0">
+          <p className="text-[12.5px] font-medium text-ink-500">{formatToday()}</p>
+          <h1 className="mt-1.5 text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-900 sm:text-[38px]">
+            {getGreeting()}
+            {firstName ? (
+              <>
+                ,{" "}
+                <span className="font-display italic text-gradient">{firstName}</span>
+              </>
+            ) : null}
+          </h1>
+          <p className="mt-2 text-[14.5px] text-ink-500">
+            Here’s what’s new in{" "}
+            <span className="font-medium text-ink-800">{familyName}</span>.
+          </p>
         </div>
-
-        <div className="relative z-10 flex w-full flex-col items-start justify-between gap-8 p-7 sm:p-9 md:flex-row md:items-center">
-          <div className="max-w-lg text-left">
-            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/50">Welcome back</p>
-            <h1 className="mt-3 text-[34px] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-[44px]">
-              <span className="font-display italic font-normal text-white/90">{familyName}</span>
-            </h1>
-            <p className="mt-3 max-w-sm text-[14.5px] leading-relaxed text-white/65">
-              This is your space to capture, celebrate and live your life together.
-            </p>
-
-            <button
-              onClick={() => handleOpenPublish("all")}
-              className="group mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-semibold text-ink-900 shadow-[0_12px_30px_-10px_rgba(155,77,255,0.6)] transition hover:-translate-y-0.5 active:scale-95"
-            >
-              <Plus size={16} strokeWidth={2.4} className="transition-transform duration-300 group-hover:rotate-90" />
-              Create a moment
-            </button>
-          </div>
-
-          {/* Right: Floating "Our Family Space" Glass Card (Live API Data) */}
-          <div className="w-full md:w-auto self-end md:self-auto">
-            <div className="min-w-[280px] rounded-[22px] border border-white/10 bg-white/[0.08] p-5 text-white backdrop-blur-xl sm:min-w-[340px]">
-              {/* Header */}
-              <div className="flex items-center justify-between gap-4 mb-3">
-                <h3 className="text-[13.5px] font-semibold text-white">
-                  Our Family Space
-                </h3>
-                <Link
-                  href="/family"
-                  className="inline-flex items-center gap-1 text-[12px] font-medium text-white/70 transition hover:text-white"
-                >
-                  Manage <Settings size={12} className="stroke-[2.2]" />
-                </Link>
-              </div>
-
-              {/* Avatars Row */}
-              <div className="flex items-center justify-between gap-2">
-                {familyMembers.slice(0, 5).map((member, idx) => {
-                  const avatarSrc = getMemberAvatar(member);
-                  const displayName =
-                    member.name ||
-                    member.displayName ||
-                    member.email?.split("@")[0] ||
-                    `Member ${idx + 1}`;
-                  return (
-                    <div
-                      key={member.id || member._id || idx}
-                      className="flex flex-col items-center"
-                    >
-                      {avatarSrc ? (
-                        <img
-                          src={avatarSrc}
-                          alt={displayName}
-                          className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20"
-                        />
-                      ) : (
-                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-100 text-[#4A3AFF] font-extrabold border-2 border-white shadow-sm flex items-center justify-center text-xs">
-                          {displayName.charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                      <span className="mt-1.5 max-w-[60px] truncate text-[12.5px] font-medium text-white/75">
-                        {displayName}
-                      </span>
-                    </div>
-                  );
-                })}
-
-                {/* +N Overflow Bubble */}
-                {familyMembers.length > 5 && (
-                  <div className="flex flex-col items-center">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-50 border-2 border-white flex items-center justify-center text-[12.5px] font-bold text-[#4A3AFF] shadow-sm">
-                      +{familyMembers.length - 5}
-                    </div>
-                    <span className="text-[11.5px] font-medium text-transparent mt-1">.</span>
-                  </div>
-                )}
-              </div>
-
-              {/* Status */}
-              <div className="mt-3 border-t border-white/10 pt-3 text-left">
-                <p className="text-[12.5px] font-medium text-white/45">
-                  {familyMembers.length} {familyMembers.length === 1 ? "member" : "members"} &nbsp;•&nbsp; Private
-                </p>
-              </div>
-            </div>
-          </div>
-
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/family" className="btn-ghost h-11 px-4 text-[13.5px]">
+            <UserPlus size={15} /> Invite family
+          </Link>
+          <button
+            type="button"
+            onClick={() => handleOpenPublish("all")}
+            className="btn-primary h-11 px-5 text-[13.5px]"
+          >
+            <Plus size={16} /> New memory
+          </button>
         </div>
-      </section>
+      </motion.header>
 
-      {/* ════════════════════════════════════════════════════════
-          2. STAT CARDS SECTION (5 COMPACT LIVE DATABASE CARDS)
-      ════════════════════════════════════════════════════════ */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
-        {/* Card 1: Moments */}
-        <div className="surface-card p-5 text-left flex flex-col justify-between">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
-              <Camera size={14} className="stroke-[2.2]" />
-            </div>
-            <span className="text-[12.5px] font-medium text-ink-500">Moments</span>
-          </div>
-          <div>
-            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
-              {stats.totalMemories}
-            </h2>
-            <p className="mt-2 text-[12px] font-medium text-ink-400">
-              +{stats.momentsThisMonth} this month
-            </p>
-          </div>
-        </div>
+      {/* ── 2. CAPTURE + FAMILY SPACE ─────────────────────────── */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <motion.section
+          {...reveal(0.05)}
+          className="relative overflow-hidden rounded-[24px] bg-ink-900 p-6 text-white shadow-[var(--shadow-lg)] sm:p-8 lg:col-span-8"
+        >
+          <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-violet/30 blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-40 left-10 h-80 w-96 rounded-full bg-brand-500/35 blur-[100px]" />
+          <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.25]" />
 
-        {/* Card 2: Albums */}
-        <div className="surface-card p-5 text-left flex flex-col justify-between">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
-              <FolderArchive size={14} className="stroke-[2.2]" />
-            </div>
-            <span className="text-[12.5px] font-medium text-ink-500">Albums</span>
-          </div>
-          <div>
-            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
-              {stats.albumsCount}
-            </h2>
-            <p className="mt-2 text-[12px] font-medium text-ink-400">
-              +{stats.albumsThisMonth} this month
-            </p>
-          </div>
-        </div>
-
-        {/* Card 3: Family Q&A */}
-        <div className="surface-card p-5 text-left flex flex-col justify-between">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
-              <HelpCircle size={14} className="stroke-[2.2]" />
-            </div>
-            <span className="text-[12.5px] font-medium text-ink-500">Family Q&A</span>
-          </div>
-          <div>
-            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
-              {stats.qaCount}
-            </h2>
-            <p className="mt-2 text-[12px] font-medium text-ink-400">
-              +{stats.qaThisMonth} this month
-            </p>
-          </div>
-        </div>
-
-        {/* Card 4: Milestones */}
-        <div className="surface-card p-5 text-left flex flex-col justify-between">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
-              <Flag size={14} className="stroke-[2.2]" />
-            </div>
-            <span className="text-[12.5px] font-medium text-ink-500">Milestones</span>
-          </div>
-          <div>
-            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
-              {stats.milestonesCount}
-            </h2>
-            <Link
-              href="/timeline"
-              className="mt-2 inline-block text-[12px] font-medium text-brand-500 hover:underline"
-            >
-              Celebrate life
-            </Link>
-          </div>
-        </div>
-
-        {/* Card 5: Days Together */}
-        <div className="surface-card p-5 text-left flex flex-col justify-between col-span-2 sm:col-span-1">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
-              <Users size={14} className="stroke-[2.2]" />
-            </div>
-            <span className="text-[12.5px] font-medium text-ink-500">Days Together</span>
-          </div>
-          <div>
-            <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em] text-ink-900 leading-none tabular-nums">
-              {stats.daysTogether}
-            </h2>
-            <p className="mt-2 text-[12px] font-medium text-ink-400">
-              and counting
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════════
-          3. MAIN CONTENT GRID (LEFT 2 COLS + RIGHT ACTIVITY COL)
-      ════════════════════════════════════════════════════════ */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 items-start">
-
-        {/* ── LEFT 2 COLUMNS ── */}
-        <div className="xl:col-span-2 space-y-5">
-
-          {/* Top Row: Capture a moment + Recent Moments */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-
-            {/* A. Capture a moment Card (4 Cols on md+) */}
-            <div className="md:col-span-4 surface-card p-5 text-left flex flex-col justify-between">
-              <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900 mb-3">
-                Capture a moment
-              </h3>
-              <div className="grid grid-cols-2 gap-2.5 my-auto">
-                {/* Voice */}
-                <button
-                  onClick={() => handleOpenPublish("voice")}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
-                    <Mic size={16} className="stroke-[2]" />
-                  </div>
-                  <span className="mt-2 text-[12px] font-medium text-ink-700">
-                    Voice
-                  </span>
-                </button>
-
-                {/* Photo */}
-                <button
-                  onClick={() => handleOpenPublish("photo")}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
-                    <Camera size={16} className="stroke-[2]" />
-                  </div>
-                  <span className="mt-2 text-[12px] font-medium text-ink-700">
-                    Photo
-                  </span>
-                </button>
-
-                {/* Video */}
-                <button
-                  onClick={() => handleOpenPublish("video")}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
-                    <Video size={16} className="stroke-[2]" />
-                  </div>
-                  <span className="mt-2 text-[12px] font-medium text-ink-700">
-                    Video
-                  </span>
-                </button>
-
-                {/* Write */}
-                <button
-                  onClick={() => handleOpenPublish("text")}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-3 transition-all hover:-translate-y-0.5 hover:border-brand-500/25 hover:bg-white hover:shadow-[var(--shadow-sm)] active:scale-95"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-500 shadow-[var(--shadow-xs)] ring-1 ring-ink-900/[0.06] transition-transform group-hover:scale-105">
-                    <PenLine size={16} className="stroke-[2]" />
-                  </div>
-                  <span className="mt-2 text-[12px] font-medium text-ink-700">
-                    Write
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* B. Recent Moments Media Rail (8 Cols on md+) - Live API */}
-            <div className="md:col-span-8 surface-card p-5 text-left flex flex-col justify-between">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
-                  Recent Moments
-                </h3>
-                <Link
-                  href="/memories"
-                  className="text-[12.5px] font-medium text-ink-500 transition hover:text-brand-500"
-                >
-                  View all
-                </Link>
-              </div>
-
-              {/* 4 Cards Row or Clean Empty State */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {memoriesList.length > 0 ? (
-                  memoriesList.slice(0, 4).map((item) => {
-                    const isVoice = isVoiceMemory(item);
-                    const isWritten = isWrittenMemory(item);
-                    const isMilestone = isMilestoneMemory(item);
-                    const cover = isVoice || isMilestone ? null : getMemoryCover(item);
-                    const voiceUrl = normalizeMediaUrl(
-                      item.audioUrl || item.mediaUrl || item.mediaList?.[0]?.mediaUrl || item.mediaList?.[0]?.url
-                    );
-                    const writtenText = String(
-                      item.description || item.content || item.text || item.transcriptText || ""
-                    ).trim();
-                    const duration = isVoice
-                      ? null
-                      : item.duration || item.mediaDuration || null;
-
-                    return (
-                      <div
-                        key={item._id || item.id}
-                        onClick={() => handleOpenMemory(item)}
-                        className="group cursor-pointer flex flex-col"
-                      >
-                        <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-ink-100 border border-ink-200/60 shadow-xs">
-                          {cover ? (
-                            <img
-                              src={cover}
-                              alt={item.title || "Memory"}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          ) : isVoice ? (
-                            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-violet-50 via-brand-50 to-brand-100 p-1.5">
-                              <div className="w-full min-w-0 rounded-xl rounded-bl-sm bg-white/95 border border-violet-100 px-1.5 py-1 shadow-sm" onClick={(event) => event.stopPropagation()}>
-                                <audio
-                                  controls
-                                  preload="none"
-                                  src={voiceUrl || undefined}
-                                  aria-label={`Play voice memory: ${item.title || "Untitled Moment"}`}
-                                  className="block w-full min-w-0 h-7"
-                                />
-                              </div>
-                            </div>
-                          ) : isWritten ? (
-                            <div className="w-full h-full flex items-start bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 p-3 text-left">
-                              <p className="text-[11.5px] sm:text-[12.5px] leading-relaxed text-ink-700 line-clamp-5 whitespace-pre-wrap break-words">
-                                {writtenText || item.title || "Written memory"}
-                              </p>
-                            </div>
-                          ) : isMilestone ? (
-                            <div className="relative w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-100 p-3 text-center">
-                              <div className="absolute inset-x-5 top-1/2 h-px bg-gradient-to-r from-transparent via-amber-300/70 to-transparent" />
-                              <div className="relative w-11 h-11 rounded-full bg-white border border-amber-200 shadow-[0_4px_12px_rgba(180,83,9,0.12)] flex items-center justify-center text-amber-600">
-                                <Award size={22} strokeWidth={1.9} aria-hidden="true" />
-                              </div>
-                              <span className="mt-2 px-2 py-0.5 rounded-full bg-white/80 border border-amber-200/80 text-[8px] font-extrabold uppercase tracking-[0.12em] text-amber-700">
-                                Life milestone
-                              </span>
-                            </div>
-                          ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-brand-50 to-brand-50 text-brand-500 p-2 text-center">
-                              <Camera size={18} className="mb-1 opacity-70" />
-                              <span className="text-[10.5px] font-bold text-ink-600 truncate max-w-full">
-                                {item.title || "Moment"}
-                              </span>
-                            </div>
-                          )}
-
-                          {/* Duration / Type Pill */}
-                          {duration && (
-                            <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[10.5px] font-bold text-white leading-none">
-                              {duration}
-                            </div>
-                          )}
-                        </div>
-                        <h4 className="text-[13px] font-bold text-ink-900 mt-1.5 truncate group-hover:text-[#4A3AFF] transition-colors">
-                          {item.title || "Untitled Moment"}
-                        </h4>
-                        <p className="text-[11.5px] font-medium text-ink-400">
-                          {formatRelativeTime(item.occurredAt || item.createdAt)}
-                        </p>
-                      </div>
-                    );
-                  })
-                ) : (
-                  <div className="col-span-2 sm:col-span-4 p-5 text-center border border-dashed border-ink-200 rounded-xl bg-ink-50/50 flex flex-col items-center justify-center">
-                    <p className="text-xs font-semibold text-ink-600 mb-1.5">
-                      No moments captured yet.
-                    </p>
-                    <button
-                      onClick={() => handleOpenPublish("all")}
-                      className="btn-primary h-9 px-4 text-[12.5px]"
-                    >
-                      <Plus size={12} /> Capture your first moment
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Row 2: Family Q&A Card (Live Database Prompts) */}
-          <div className="surface-card p-5 text-left">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
-                    Family Q&A
-                  </h3>
-                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11.5px] font-semibold uppercase tracking-wider text-brand-500">
-                    Prompts
-                  </span>
-                </div>
-                <p className="mt-1 text-[13px] text-ink-500">
-                  Get to know each other better. One question at a time.
-                </p>
-              </div>
-
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[11.5px] font-medium text-white/80">
+                <Sparkles size={12} className="text-amber" /> Today’s prompt
+              </span>
               <Link
                 href="/discover"
-                className="btn-ghost h-9 whitespace-nowrap px-4 text-[12.5px]"
+                className="text-[12.5px] font-medium text-white/60 transition hover:text-white"
               >
-                View Questions
+                More prompts
               </Link>
             </div>
 
-            {/* Q&A Questions Row */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {qaQuestions.length > 0 ? (
-                qaQuestions.slice(0, 3).map((qa) => {
-                  const responsesCount = Array.isArray(qa.responses)
-                    ? qa.responses.length
-                    : qa.responseCount || 0;
-                  const authorName =
-                    qa.creator?.displayName ||
-                    qa.creator?.name ||
-                    qa.authorName ||
-                    "Family Prompt";
-                  const authorAvatar = getMemberAvatar(qa.creator);
-                  const responderAvatars = (qa.responses || [])
-                    .map((r) => getMemberAvatar(r.user || r.author))
-                    .filter(Boolean)
-                    .slice(0, 3);
-                  const isCompleted = responsesCount >= (familyMembers.length || 1);
+            <div className="flex flex-1 flex-col justify-center py-2 lg:py-6">
+            <p className="mt-5 max-w-[640px] font-display text-[28px] leading-[1.12] tracking-[-0.01em] text-white sm:text-[38px] lg:text-[44px]">
+              “{todaysPrompt.question}”
+            </p>
 
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => handleOpenPublish("voice")}
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-semibold text-ink-900 shadow-sm transition hover:bg-white/90 active:scale-[0.98]"
+              >
+                <Mic size={16} /> Answer with your voice
+              </button>
+              <span className="text-[12.5px] text-white/50">Takes about a minute</span>
+            </div>
+            </div>
+
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <p className="mb-3 text-[11.5px] font-medium uppercase tracking-[0.14em] text-white/45">
+                Or capture something new
+              </p>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {CAPTURE_ACTIONS.map((action) => {
+                  const ActionIcon = action.icon;
                   return (
-                    <div
-                      key={qa._id || qa.id}
-                      className="flex flex-col justify-between rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-ink-900/10 hover:bg-white hover:shadow-[var(--shadow-sm)]"
+                    <button
+                      key={action.type}
+                      type="button"
+                      onClick={() => handleOpenPublish(action.type)}
+                      className="group flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3 text-left transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]"
                     >
-                      <div className="flex items-start gap-2.5">
-                        {authorAvatar ? (
-                          <img
-                            src={authorAvatar}
-                            alt={authorName}
-                            className="w-7 h-7 rounded-full object-cover flex-shrink-0 border border-white shadow-xs"
-                          />
-                        ) : (
-                          <div className="w-7 h-7 rounded-full bg-brand-100 text-[#4A3AFF] flex items-center justify-center font-bold text-[11.5px] flex-shrink-0">
-                            {authorName.charAt(0).toUpperCase()}
-                          </div>
-                        )}
-                        <p className="text-[13px] font-bold text-ink-900 leading-snug">
-                          {qa.question}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center justify-between mt-3 pt-2 border-t border-ink-100">
-                        <span className="text-[11.5px] font-semibold text-ink-500">
-                          {responsesCount}/{familyMembers.length || 1} answered
-                        </span>
-                        <div className="flex items-center -space-x-1.5">
-                          {responderAvatars.map((src, idx) => (
-                            <img
-                              key={idx}
-                              src={src}
-                              alt="Answered"
-                              className="w-5 h-5 rounded-full border border-white object-cover shadow-2xs"
-                            />
-                          ))}
-                          {isCompleted ? (
-                            <div className="w-5 h-5 rounded-full bg-brand-100 border border-white flex items-center justify-center text-[#4A3AFF]">
-                              <Check size={10} className="stroke-[3]" />
-                            </div>
-                          ) : (
-                            <button
-                              onClick={() => handleOpenPublish("voice")}
-                              className="w-5 h-5 rounded-full bg-brand-50 border border-white flex items-center justify-center text-[10.5px] font-bold text-[#4A3AFF] hover:bg-brand-100 transition-colors cursor-pointer"
-                              title="Answer Prompt"
-                            >
-                              +
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
+                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${action.tint}`}>
+                        <ActionIcon size={18} strokeWidth={1.9} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[13.5px] font-semibold text-white">{action.label}</span>
+                        <span className="block truncate text-[11.5px] text-white/50">{action.hint}</span>
+                      </span>
+                    </button>
                   );
-                })
-              ) : (
-                /* Interactive Starter Prompts when DB has no custom prompts yet */
-                [
-                  {
-                    id: "starter-1",
-                    question: "What was your favorite memory together this year?",
-                    category: "Memories",
-                  },
-                  {
-                    id: "starter-2",
-                    question: "What advice would you give your younger self?",
-                    category: "Wisdom",
-                  },
-                  {
-                    id: "starter-3",
-                    question: "What family tradition means the most to you?",
-                    category: "Heritage",
-                  },
-                ].map((prompt, idx) => (
-                  <div
-                    key={prompt.id}
-                    className="flex flex-col justify-between rounded-2xl border border-ink-900/[0.06] bg-ink-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-ink-900/10 hover:bg-white hover:shadow-[var(--shadow-sm)]"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-brand-50 text-[#4A3AFF] flex items-center justify-center flex-shrink-0 font-bold text-[11.5px]">
-                        Q{idx + 1}
-                      </div>
-                      <p className="text-[13px] font-bold text-ink-900 leading-snug">
-                        {prompt.question}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between mt-3 pt-2 border-t border-ink-100">
-                      <span className="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
-                        {prompt.category}
-                      </span>
-                      <button
-                        onClick={() => handleOpenPublish("voice")}
-                        className="text-[11.5px] font-bold text-[#4A3AFF] hover:underline cursor-pointer"
-                      >
-                        Answer prompt →
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          {/* Row 3: Our Life Timeline (Live Database Milestones) */}
-          <div className="surface-card p-5 text-left">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
-                Our Life Timeline
-              </h3>
-              <Link
-                href="/timeline"
-                className="text-[12.5px] font-medium text-ink-500 transition hover:text-brand-500"
-              >
-                View full timeline
-              </Link>
-            </div>
-
-            {/* Timeline Horizontal Line with Nodes */}
-            <div className="relative pt-3 pb-1 overflow-x-auto">
-              {/* Connected Line */}
-              <div className="absolute top-[26px] left-6 right-6 h-0.5 bg-brand-100 border-dashed border-b border-brand-300" />
-
-              <div className="flex items-start justify-between gap-4 min-w-[540px] relative z-10 px-2">
-                {latestTimelineMilestones.length > 0 ? (
-                  latestTimelineMilestones.map((mile) => (
-                    <div
-                      key={mile.id || mile.year}
-                      onClick={() => mile.raw && handleOpenMemory(mile.raw)}
-                      className="flex flex-col items-center text-center cursor-pointer group"
-                    >
-                      <span className="text-[12px] font-extrabold text-ink-500 mb-1 group-hover:text-[#4A3AFF] transition-colors">
-                        {mile.isUpcoming ? `Upcoming · ${mile.year}` : mile.year}
-                      </span>
-                      <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white shadow-sm ring-2 ring-brand-100 bg-ink-100 group-hover:scale-105 group-hover:ring-[#4A3AFF] transition-all">
-                        <img
-                          src={mile.image}
-                          alt={mile.label}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <span className="text-[11.5px] font-semibold text-ink-700 mt-1.5 max-w-[85px] leading-tight truncate group-hover:text-[#4A3AFF] transition-colors">
-                        {mile.label}
-                      </span>
-                    </div>
-                  ))
-                ) : (
-                  <div className="py-2 text-center text-ink-400 w-full">
-                    <span className="text-xs font-medium">Add key milestones to build your family story line.</span>
-                  </div>
-                )}
-
-                {/* Add Milestone Dashed Button */}
-                <div className="flex flex-col items-center text-center">
-                  <span className="text-[12px] font-extrabold text-transparent mb-1">
-                    .
-                  </span>
-                  <button
-                    onClick={() => handleOpenPublish("milestone")}
-                    className="w-9 h-9 rounded-full border-2 border-dashed border-ink-300 hover:border-[#4A3AFF] flex items-center justify-center text-ink-400 hover:text-[#4A3AFF] bg-white transition-colors cursor-pointer"
-                  >
-                    <Plus size={16} className="stroke-[2.2]" />
-                  </button>
-                  <span className="text-[11.5px] font-semibold text-ink-500 mt-1.5 leading-tight">
-                    Add
-                    <br />
-                    milestone
-                  </span>
-                </div>
+                })}
               </div>
             </div>
           </div>
+        </motion.section>
 
-        </div>
+        <motion.section
+          {...reveal(0.1)}
+          className="surface-card flex flex-col p-6 lg:col-span-4"
+        >
+          <div className="flex items-center justify-between">
+            <span className="eyebrow">Family space</span>
+            <Link
+              href="/family"
+              aria-label="Manage family space"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-ink-400 transition hover:bg-ink-900/[0.04] hover:text-ink-900"
+            >
+              <Settings size={16} />
+            </Link>
+          </div>
 
-        {/* ── RIGHT COLUMN: RECENT ACTIVITY (Live Notifications / Actions) ── */}
-        <div className="xl:col-span-1 space-y-5">
-          <div className="surface-card p-5 text-left">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-ink-900">
-                Recent Activity
-              </h3>
+          <h2 className="mt-3 truncate font-display text-[30px] leading-tight text-ink-900">
+            {familyName}
+          </h2>
+          <p className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-500">
+            <Lock size={12} />
+            {memberCount} {memberCount === 1 ? "member" : "members"} · Private
+          </p>
+
+          <ul className="mt-5 space-y-1">
+            {familyMembers.slice(0, 3).map((member, idx) => {
+              const name = getMemberName(member);
+              const role = member.relationship || member.role || "Member";
+              return (
+                <li key={member.id || member._id || idx} className="flex items-center gap-3 py-1.5">
+                  <Avatar src={getMemberAvatar(member)} name={name} size={34} className="ring-0" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13.5px] font-medium text-ink-900">{name}</span>
+                    <span className="block truncate text-[12px] capitalize text-ink-500">{role}</span>
+                  </span>
+                </li>
+              );
+            })}
+            {memberCount > 3 && (
+              <li className="py-1 text-[12.5px] text-ink-500">
+                +{memberCount - 3} more {memberCount - 3 === 1 ? "member" : "members"}
+              </li>
+            )}
+            <li>
               <Link
-                href="/memories"
-                className="text-[12.5px] font-medium text-ink-500 transition hover:text-brand-500"
+                href="/family"
+                className="group flex items-center gap-3 rounded-xl py-1.5 text-[13.5px] font-medium text-ink-500 transition hover:text-brand-500"
               >
-                View all
+                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-dashed border-ink-300 transition group-hover:border-brand-500">
+                  <Plus size={15} />
+                </span>
+                Invite a family member
               </Link>
+            </li>
+          </ul>
+
+          <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
+            <div className="rounded-2xl bg-ink-900/[0.03] p-3.5">
+              <p className="text-[24px] font-semibold tabular-nums tracking-[-0.03em] text-ink-900">
+                {stats.daysTogether}
+              </p>
+              <p className="text-[12px] text-ink-500">Days together</p>
             </div>
-
-            {/* Activity List */}
-            <div className="divide-y divide-ink-100">
-              {recentActivities.length > 0 ? (
-                recentActivities.map((act) => (
-                  <div
-                    key={act.id}
-                    onClick={() => act.memory && handleOpenMemory(act.memory)}
-                    className="py-3 flex items-center justify-between gap-3 hover:bg-ink-50/50 transition-colors rounded-lg px-1.5 cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {act.avatar ? (
-                        <img
-                          src={act.avatar}
-                          alt={act.user}
-                          className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-white shadow-2xs"
-                        />
-                      ) : (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-cobalt to-violet text-white font-black text-xs flex items-center justify-center flex-shrink-0 border border-white shadow-2xs">
-                          {(act.user || "U").charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <p className="text-[12.5px] text-ink-600 truncate">
-                          <span className="font-bold text-ink-900">{act.user}</span>{" "}
-                          {act.action}
-                        </p>
-                        <p className="text-[13px] font-bold text-ink-900 truncate">
-                          {act.title}
-                        </p>
-                        <p className="text-[11px] text-ink-400 font-medium mt-0.5">
-                          {act.timeAgo}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Right Media Thumbnail */}
-                    {act.thumb && (
-                      <div className="w-12 h-8 rounded-md overflow-hidden bg-ink-100 flex-shrink-0 border border-ink-200/60 shadow-2xs">
-                        <img
-                          src={act.thumb}
-                          alt={act.title || "thumbnail"}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                  </div>
-                ))
-              ) : (
-                <div className="py-8 text-center text-ink-400">
-                  <p className="text-xs font-semibold">No recent activity yet</p>
-                  <p className="text-[11.5px] mt-1 text-ink-500">
-                    Capture a moment to begin your family story.
-                  </p>
-                </div>
-              )}
+            <div className="rounded-2xl bg-ink-900/[0.03] p-3.5">
+              <p className="text-[24px] font-semibold tabular-nums tracking-[-0.03em] text-ink-900">
+                {stats.momentsThisMonth}
+              </p>
+              <p className="text-[12px] text-ink-500">New this month</p>
             </div>
           </div>
-        </div>
-
+        </motion.section>
       </div>
 
-      {/* ════════════════════════════════════════════════════════
-          4. BOTTOM SECURITY & PRIVACY PILL
-      ════════════════════════════════════════════════════════ */}
-      <div className="flex justify-center pt-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-ink-900/[0.06] bg-white px-5 py-2.5 text-[12.5px] font-semibold text-ink-600 shadow-2xs">
-          <Lock size={12} className="text-ink-500" />
-          <span>Your space is private, secure and always yours.</span>
+      {/* ── 3. KPI STRIP ──────────────────────────────────────── */}
+      <motion.section
+        {...reveal(0.15)}
+        className="surface-card mt-5 grid grid-cols-2 overflow-hidden md:grid-cols-4"
+      >
+        {kpis.map((kpi, idx) => {
+          const KpiIcon = kpi.icon;
+          return (
+            <Link
+              key={kpi.label}
+              href={kpi.href}
+              className={`group flex items-center gap-3.5 p-5 transition hover:bg-ink-900/[0.02] ${
+                idx % 2 === 1 ? "border-l border-ink-900/[0.06]" : ""
+              } ${idx > 1 ? "border-t border-ink-900/[0.06] md:border-t-0" : ""} ${
+                idx === 2 ? "md:border-l" : ""
+              }`}
+            >
+              <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 sm:flex">
+                <KpiIcon size={19} strokeWidth={1.8} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[12.5px] text-ink-500">{kpi.label}</span>
+                <span className="mt-0.5 flex items-baseline gap-2">
+                  <span className="text-[26px] font-semibold leading-none tabular-nums tracking-[-0.035em] text-ink-900">
+                    {kpi.value}
+                  </span>
+                  {kpi.delta ? (
+                    <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-600">
+                      +{kpi.delta}
+                    </span>
+                  ) : null}
+                </span>
+              </span>
+              <ChevronRight size={16} className="hidden shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-ink-600 lg:block" />
+            </Link>
+          );
+        })}
+      </motion.section>
+
+      {/* ── 4. MAIN GRID ──────────────────────────────────────── */}
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* LEFT */}
+        <div className="space-y-5 lg:col-span-8">
+          {/* Recent memories */}
+          <motion.section {...reveal(0.2)} className="surface-card p-5 sm:p-6">
+            <SectionHeader
+              title="Recent memories"
+              description="The latest moments shared in your family space"
+              href="/memories"
+            />
+
+            {showMemorySkeleton ? (
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
+                <SkeletonBlock className="aspect-[16/10] md:col-span-7" />
+                <div className="space-y-3 md:col-span-5">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div key={i} className="flex items-center gap-3.5 p-2">
+                      <SkeletonBlock className="h-16 w-16" />
+                      <div className="flex-1 space-y-2">
+                        <SkeletonBlock className="h-3.5 w-3/4" />
+                        <SkeletonBlock className="h-3 w-1/2" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : featuredMemory ? (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+                <div className="md:col-span-7">
+                  <FeaturedMemory item={featuredMemory} onOpen={handleOpenMemory} />
+                </div>
+                <div className="flex flex-col md:col-span-5">
+                  {moreMemories.length > 0 ? (
+                    <div className="space-y-1">
+                      {moreMemories.map((item) => (
+                        <MemoryRow key={item._id || item.id} item={item} onOpen={handleOpenMemory} />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-ink-200 p-6 text-center">
+                      <p className="text-[13px] text-ink-500">More moments will appear here.</p>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleOpenPublish("all")}
+                    className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink-200 py-3 text-[13px] font-medium text-ink-500 transition hover:border-brand-400 hover:bg-brand-50/50 hover:text-brand-500"
+                  >
+                    <Plus size={15} /> Add a memory
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-ink-200 bg-ink-50/40 px-6 py-12 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
+                  <Sparkles size={24} strokeWidth={1.7} />
+                </span>
+                <h3 className="mt-4 text-[16px] font-semibold text-ink-900">Your story starts here</h3>
+                <p className="mt-1 max-w-sm text-[13.5px] text-ink-500">
+                  Capture a voice note, photo, video or a few written lines — every memory makes your family archive richer.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => handleOpenPublish("all")}
+                  className="btn-primary mt-5 h-10 px-5 text-[13px]"
+                >
+                  <Plus size={15} /> Capture your first memory
+                </button>
+              </div>
+            )}
+          </motion.section>
+
+          {/* Family Q&A */}
+          <motion.section {...reveal(0.25)} className="surface-card p-5 sm:p-6">
+            <SectionHeader
+              title="Family Q&A"
+              description="Questions that turn into stories — one answer at a time"
+              href="/discover"
+              linkLabel="All questions"
+            />
+
+            <ul className="divide-y divide-ink-900/[0.06]">
+              {promptList.map((qa, idx) => {
+                const isStarter = String(qa.id || "").startsWith("starter-");
+                const responsesCount = Array.isArray(qa.responses)
+                  ? qa.responses.length
+                  : qa.responseCount || 0;
+                const total = memberCount || 1;
+                const isCompleted = !isStarter && responsesCount >= total;
+                const progress = Math.min(100, Math.round((responsesCount / total) * 100));
+                const authorName =
+                  qa.creator?.displayName || qa.creator?.name || qa.authorName || "Family prompt";
+                const responderAvatars = (qa.responses || [])
+                  .map((r) => ({
+                    src: getMemberAvatar(r.user || r.author),
+                    name: getMemberName(r.user || r.author, "Family"),
+                  }))
+                  .slice(0, 3);
+
+                return (
+                  <li
+                    key={qa._id || qa.id || idx}
+                    className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-5"
+                  >
+                    <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                      {isStarter ? (
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[12px] font-semibold text-brand-500">
+                          Q{idx + 1}
+                        </span>
+                      ) : qa.creator ? (
+                        <Avatar src={getMemberAvatar(qa.creator)} name={authorName} size={36} className="ring-0" />
+                      ) : (
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500">
+                          <MessageCircle size={16} strokeWidth={1.9} />
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[14.5px] font-medium leading-snug text-ink-900">
+                          {qa.question}
+                        </p>
+                        {isStarter ? (
+                          <p className="mt-1.5 text-[12px] text-ink-500">
+                            Suggested · {qa.category}
+                          </p>
+                        ) : (
+                          <div className="mt-2 flex items-center gap-3">
+                            <div className="h-1.5 w-28 overflow-hidden rounded-full bg-ink-900/[0.06]">
+                              <div
+                                className={`h-full rounded-full ${isCompleted ? "bg-emerald-500" : "bg-brand-500"}`}
+                                style={{ width: `${Math.max(progress, 4)}%` }}
+                              />
+                            </div>
+                            <span className="text-[12px] tabular-nums text-ink-500">
+                              {responsesCount}/{total} answered
+                            </span>
+                            {responderAvatars.length > 0 && (
+                              <span className="flex -space-x-1.5">
+                                {responderAvatars.map((responder, rIdx) => (
+                                  <Avatar key={rIdx} src={responder.src} name={responder.name} size={20} />
+                                ))}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    {isCompleted ? (
+                      <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-emerald-50 px-3 py-1.5 text-[12.5px] font-medium text-emerald-700 sm:self-center">
+                        <Check size={13} strokeWidth={2.5} /> Everyone answered
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenPublish("voice")}
+                        className="btn-ghost h-9 shrink-0 self-start px-4 text-[12.5px] sm:self-center"
+                      >
+                        <Mic size={13} /> Answer
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.section>
+        </div>
+
+        {/* RIGHT */}
+        <div className="space-y-5 lg:col-span-4">
+          {/* Timeline */}
+          <motion.section {...reveal(0.3)} className="surface-card p-5 sm:p-6">
+            <SectionHeader title="Life timeline" href="/timeline" linkLabel="Open" />
+
+            {latestTimelineMilestones.length > 0 ? (
+              <ol className="relative">
+                <span className="absolute bottom-4 left-[27px] top-4 w-px bg-gradient-to-b from-brand-200 via-ink-200 to-transparent" />
+                {latestTimelineMilestones.map((mile) => (
+                  <li key={mile.id || mile.year}>
+                    <button
+                      type="button"
+                      onClick={() => mile.raw && handleOpenMemory(mile.raw)}
+                      className={`group relative flex w-full items-center gap-3.5 rounded-2xl p-2 text-left transition ${
+                        mile.raw ? "hover:bg-ink-900/[0.03]" : "cursor-default"
+                      }`}
+                    >
+                      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-ink-100 ring-4 ring-white">
+                        {mile.image ? (
+                          <img src={mile.image} alt={mile.label} className="h-full w-full object-cover" />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center bg-[#FDEFD3] text-amber-700">
+                            <Award size={16} />
+                          </span>
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[13.5px] font-medium text-ink-900 transition-colors group-hover:text-brand-500">
+                          {mile.label}
+                        </span>
+                        <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-ink-500">
+                          <span className="tabular-nums">{mile.year}</span>
+                          {mile.isUpcoming && (
+                            <span className="rounded-full bg-amber/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-700">
+                              Upcoming
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="rounded-2xl bg-ink-900/[0.03] p-4 text-[13px] leading-relaxed text-ink-500">
+                Mark the big moments — first homes, new arrivals, graduations — to build your family’s story line.
+              </p>
+            )}
+
+            <button
+              type="button"
+              onClick={() => handleOpenPublish("milestone")}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-ink-200 py-2.5 text-[13px] font-medium text-ink-500 transition hover:border-brand-400 hover:bg-brand-50/50 hover:text-brand-500"
+            >
+              <Flag size={14} /> Add milestone
+            </button>
+          </motion.section>
+
+          {/* Activity */}
+          <motion.section {...reveal(0.35)} className="surface-card p-5 sm:p-6">
+            <SectionHeader title="Recent activity" href="/notifications" />
+
+            {recentActivities.length > 0 ? (
+              <ul className="space-y-1">
+                {recentActivities.slice(0, 6).map((act, idx) => {
+                  const actor = act.user || act.actor?.name || act.actor?.displayName || "Someone";
+                  const action = act.action || act.message || "shared a memory";
+                  const avatar = act.avatar || getMemberAvatar(act.actor);
+                  const timeAgo = act.timeAgo || formatRelativeTime(act.createdAt);
+                  return (
+                    <li key={act.id || idx}>
+                      <button
+                        type="button"
+                        onClick={() => act.memory && handleOpenMemory(act.memory)}
+                        className={`flex w-full items-start gap-3 rounded-2xl p-2 text-left transition ${
+                          act.memory ? "hover:bg-ink-900/[0.03]" : "cursor-default"
+                        }`}
+                      >
+                        <Avatar src={avatar} name={actor} size={34} className="ring-0" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[13px] leading-snug text-ink-600">
+                            <span className="font-semibold text-ink-900">{actor}</span>{" "}
+                            {action}
+                            {act.title ? (
+                              <>
+                                {" "}
+                                <span className="font-medium text-ink-900">“{act.title}”</span>
+                              </>
+                            ) : null}
+                          </span>
+                          <span className="mt-0.5 flex items-center gap-1 text-[11.5px] text-ink-400">
+                            <Clock size={11} /> {timeAgo}
+                          </span>
+                        </span>
+                        {act.thumb && (
+                          <img
+                            src={act.thumb}
+                            alt={act.title || "Thumbnail"}
+                            className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                          />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <div className="flex flex-col items-center rounded-2xl bg-ink-900/[0.03] px-4 py-8 text-center">
+                <Bell size={18} className="text-ink-400" />
+                <p className="mt-2 text-[13px] font-medium text-ink-700">All quiet for now</p>
+                <p className="mt-0.5 text-[12.5px] text-ink-500">
+                  New memories and answers from your family will show up here.
+                </p>
+              </div>
+            )}
+          </motion.section>
+
+          {/* Albums (available when the full data set is loaded) */}
+          {albumsList.length > 0 && (
+            <motion.section {...reveal(0.4)} className="surface-card p-5 sm:p-6">
+              <SectionHeader title="Albums" href="/albums" />
+              <div className="grid grid-cols-2 gap-3">
+                {albumsList.slice(0, 4).map((album, idx) => {
+                  const albumId = album._id || album.id;
+                  const albumCover = getMemoryCover(album) || getMemoryCover(album.memories?.[0]);
+                  return (
+                    <Link
+                      key={albumId || idx}
+                      href={albumId ? `/albums/${albumId}` : "/albums"}
+                      className="group block"
+                    >
+                      <span className="block aspect-square overflow-hidden rounded-2xl bg-ink-100">
+                        {albumCover ? (
+                          <img
+                            src={albumCover}
+                            alt={album.title || album.name || "Album"}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center text-ink-400">
+                            <FolderArchive size={20} />
+                          </span>
+                        )}
+                      </span>
+                      <span className="mt-2 block truncate text-[13px] font-medium text-ink-900">
+                        {album.title || album.name || "Untitled album"}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </motion.section>
+          )}
         </div>
       </div>
 
+      {/* ── 5. FOOTNOTE ───────────────────────────────────────── */}
+      <p className="mt-10 flex items-center justify-center gap-2 text-[12.5px] text-ink-400">
+        <Lock size={12} /> Your family space is private, encrypted and always yours.
+      </p>
     </div>
   );
 }
