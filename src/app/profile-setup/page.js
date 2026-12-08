@@ -107,7 +107,7 @@ export default function ProfileSetup() {
 
   if (loading || (!isAuthenticated && !loading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#0f172a]">
+      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
         <Loader2 className="w-8 h-8 text-[var(--brand)] animate-spin" />
       </div>
     );
@@ -120,14 +120,14 @@ export default function ProfileSetup() {
         <div className="w-full h-1.5 bg-[var(--border)] rounded-full overflow-hidden">
           <div className="w-full h-full bg-[var(--brand)] rounded-full" />
         </div>
-        <p className="mt-4 text-[var(--brand)] font-bold text-sm tracking-wide uppercase">Final Step</p>
-        <h1 className="text-3xl font-bold tracking-tight mt-1">Setup your profile</h1>
+        <p className="mt-4 text-[var(--brand)] font-semibold text-sm tracking-wide uppercase">Final Step</p>
+        <h1 className="text-3xl font-semibold tracking-tight mt-1">Setup your profile</h1>
       </header>
 
       <main className="flex-1 flex flex-col max-w-sm mx-auto w-full relative z-10">
         
         {errorMsg && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-rose-800 dark:text-rose-400 p-4 text-xs font-bold shadow-sm animate-fade-in">
+          <div className="mb-6 flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 p-4 text-xs font-semibold shadow-sm animate-fade-in">
             <AlertCircle size={16} className="shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -165,19 +165,19 @@ export default function ProfileSetup() {
           {/* Input Fields */}
           <div className="space-y-6 w-full mb-8">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider opacity-50 mb-2 pl-2">Display Name</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider opacity-50 mb-2 pl-2">Display Name</label>
               <input 
                 type="text" 
                 placeholder="e.g. Alexander" 
                 required
-                className="w-full p-4 rounded-2xl glass border border-[var(--border)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20 outline-none transition-all font-semibold text-[var(--ink)] bg-ink-50 dark:bg-ink-800"
+                className="w-full p-4 rounded-2xl glass border border-[var(--border)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20 outline-none transition-all font-semibold text-[var(--ink)] bg-ink-50"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider opacity-50 mb-2 pl-2">Default Privacy</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider opacity-50 mb-2 pl-2">Default Privacy</label>
               <div className="grid grid-cols-2 gap-3">
                 <button 
                   type="button"
@@ -189,7 +189,7 @@ export default function ProfileSetup() {
                   }`}
                 >
                   <span className="text-2xl filter drop-shadow-sm">👨‍👩‍👧‍👦</span>
-                  <span className={`font-bold text-sm ${privacy === "Family Only" ? "text-[var(--brand)]" : ""}`}>Family Only</span>
+                  <span className={`font-semibold text-sm ${privacy === "Family Only" ? "text-[var(--brand)]" : ""}`}>Family Only</span>
                 </button>
                 <button 
                   type="button"
@@ -201,7 +201,7 @@ export default function ProfileSetup() {
                   }`}
                 >
                   <span className="text-2xl filter drop-shadow-sm grayscale">🌍</span>
-                  <span className={`font-bold text-sm ${privacy === "Public" ? "text-[var(--brand)]" : ""}`}>Public</span>
+                  <span className={`font-semibold text-sm ${privacy === "Public" ? "text-[var(--brand)]" : ""}`}>Public</span>
                 </button>
               </div>
               <p className="text-xs opacity-50 text-center mt-3 font-medium">You can change this per memory.</p>
@@ -212,7 +212,7 @@ export default function ProfileSetup() {
             <button 
               type="submit"
               disabled={isSaving || isSkipping}
-              className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold shadow-lg shadow-[var(--brand)]/30 hover:scale-[1.02] active:scale-95 transition-all group disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold shadow-lg shadow-[var(--brand)]/30 hover:scale-[1.02] active:scale-95 transition-all group disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSaving ? (
                 <>
@@ -231,7 +231,7 @@ export default function ProfileSetup() {
               type="button"
               onClick={handleSkip}
               disabled={isSaving || isSkipping}
-              className="text-ink-500 hover:text-ink-800 dark:hover:text-ink-200 transition-colors font-bold text-sm tracking-wide py-2 hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="text-ink-500 hover:text-ink-800 transition-colors font-semibold text-sm tracking-wide py-2 hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSkipping ? (
                 <span className="flex items-center justify-center gap-2">

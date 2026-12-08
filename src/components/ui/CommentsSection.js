@@ -3,17 +3,16 @@
 import { useEffect, useState, useRef } from "react";
 import { Reply, Send, CornerDownRight } from "lucide-react";
 import { getStoredUserProfile } from "@/data/userProfile";
-import { people } from "@/data/mockApp";
 import { useAuth } from "@/context/AuthProvider";
 import { getComments, addComment, reactToComment } from "@/services/backend";
 
 
 const REACTIONS = [
-  { id: "like", label: "Like", icon: "👍", color: "text-brand-500 dark:text-brand-400 font-extrabold" },
-  { id: "love", label: "Love", icon: "❤️", color: "text-rose-500 font-extrabold" },
-  { id: "haha", label: "Haha", icon: "😄", color: "text-amber-500 font-extrabold" },
-  { id: "wow", label: "Wow", icon: "😮", color: "text-yellow-500 font-extrabold" },
-  { id: "sad", label: "Sad", icon: "😢", color: "text-brand-400 font-extrabold" }
+  { id: "like", label: "Like", icon: "👍", color: "text-brand-500 font-semibold" },
+  { id: "love", label: "Love", icon: "❤️", color: "text-rose-500 font-semibold" },
+  { id: "haha", label: "Haha", icon: "😄", color: "text-amber-500 font-semibold" },
+  { id: "wow", label: "Wow", icon: "😮", color: "text-yellow-500 font-semibold" },
+  { id: "sad", label: "Sad", icon: "😢", color: "text-brand-400 font-semibold" }
 ];
 
 const isMockId = (id) => {
@@ -79,13 +78,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
         avatar: c.avatar || getAuthorAvatar(c.author),
         text: c.text,
         time: c.time || "2 hours ago",
-        reactions: c.reactions || {
-          like: Math.floor(Math.random() * 8) + 2,
-          love: Math.floor(Math.random() * 4),
-          haha: Math.floor(Math.random() * 2),
-          wow: 0,
-          sad: 0
-        },
+        reactions: c.reactions || { like: 0, love: 0, haha: 0, wow: 0, sad: 0 },
         userReaction: null,
         replies: (c.replies || []).map((r, rIdx) => ({
           id: r.id || `${id}-reply-${rIdx}-${Date.now()}`,
@@ -110,14 +103,12 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
 
   const getAuthorAvatar = (authorName) => {
     if (!authorName) return "https://api.dicebear.com/7.x/initials/svg?seed=A";
-    if (
-      authorName.toLowerCase().includes("alexander") || 
-      (authProfile && authorName.toLowerCase().includes((authProfile.displayName || "").toLowerCase()))
-    ) {
-      return authProfile?.photoURL || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=240&q=80";
+    const initials = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(authorName)}`;
+    const ownName = (authProfile?.displayName || "").toLowerCase();
+    if (ownName && authorName.toLowerCase() === ownName) {
+      return authProfile?.photoURL || initials;
     }
-    const matched = people.find(p => p.name.toLowerCase().includes(authorName.toLowerCase()));
-    return matched ? matched.avatar : `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(authorName)}`;
+    return initials;
   };
 
   const flattenReplies = (repliesList, rootAuthor = "") => {
@@ -277,7 +268,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
     return parts.map((part, idx) => {
       if (part.startsWith("@")) {
         return (
-          <span key={idx} className="text-[#4A3AFF] font-bold dark:text-[#8f83ff] mr-0.5">
+          <span key={idx} className="text-brand-500 font-semibold mr-0.5">
             {part}
           </span>
         );
@@ -371,7 +362,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
   const renderReactionsPicker = (commentId, replyId = null) => {
     return (
       <div 
-        className="absolute bottom-full left-0 z-35 mb-2 flex items-center gap-1 rounded-full border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 px-2 py-1.5 shadow-xl animate-scale-up"
+        className="absolute bottom-full left-0 z-35 mb-2 flex items-center gap-1 rounded-full border border-ink-200 bg-white px-2 py-1.5 shadow-xl animate-scale-up"
         onMouseEnter={() => {
           if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
         }}
@@ -416,7 +407,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
         {renderTextWithMentions(text.slice(0, 55))}...
         <button 
           onClick={() => setExpandedReplies(prev => ({ ...prev, [reply.id]: true }))}
-          className="ml-1 font-extrabold text-[var(--brand)] hover:underline focus:outline-none cursor-pointer"
+          className="ml-1 font-semibold text-[var(--brand)] hover:underline focus:outline-none cursor-pointer"
         >
           See More
         </button>
@@ -425,7 +416,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
   };
 
   return (
-    <div className="space-y-4 pt-4 mt-2 border-t border-ink-100 dark:border-ink-800/60 animate-fade-in text-left">
+    <div className="space-y-4 pt-4 mt-2 border-t border-ink-100 animate-fade-in text-left">
       {/* Comments List */}
       <div className="space-y-5 max-h-[420px] overflow-y-auto pr-1">
         {comments.map((comment) => {
@@ -448,15 +439,15 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                   className="h-8.5 w-8.5 rounded-full object-cover shrink-0 border border-ink-200 shadow-sm"
                 />
                 <div className="flex-1 min-w-0">
-                  <div className="relative inline-block rounded-2xl bg-ink-100 dark:bg-ink-800/70 px-4 py-2.5 shadow-sm max-w-[92%] break-words">
+                  <div className="relative inline-block rounded-2xl bg-ink-100 px-4 py-2.5 shadow-sm max-w-[92%] break-words">
                     <div className="flex items-baseline justify-between gap-4 mb-0.5">
-                      <p className="text-[12px] font-extrabold text-[var(--ink)] dark:text-white leading-tight">{comment.author}</p>
+                      <p className="text-[12px] font-semibold text-[var(--ink)] leading-tight">{comment.author}</p>
                     </div>
-                    <p className="text-xs font-semibold leading-relaxed text-ink-600 dark:text-ink-300">{renderTextWithMentions(comment.text)}</p>
+                    <p className="text-xs font-semibold leading-relaxed text-ink-600">{renderTextWithMentions(comment.text)}</p>
                     
                     {/* Floating Reactions Badge */}
                     {totalCount > 0 && (
-                      <div className="absolute bottom-[-9px] right-2 bg-white dark:bg-ink-800 rounded-full py-0.5 px-1.5 shadow-sm border border-ink-100 dark:border-ink-700 flex items-center gap-0.5 text-[10px] text-ink-500 dark:text-ink-400 font-bold select-none z-20">
+                      <div className="absolute bottom-[-9px] right-2 bg-white rounded-full py-0.5 px-1.5 shadow-sm border border-ink-100 flex items-center gap-0.5 text-[11px] text-ink-500 font-semibold select-none z-20">
                         <span className="flex items-center">
                           {activeTypes.map((t) => (
                             <span key={t.id} title={t.label} className="mr-[1px] last:mr-0">{t.icon}</span>
@@ -468,7 +459,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                   </div>
                   
                   {/* Actions Row */}
-                  <div className="mt-1 flex items-center gap-3 pl-3.5 text-[11px] font-extrabold text-ink-400 select-none">
+                  <div className="mt-1 flex items-center gap-3 pl-3.5 text-[11px] font-semibold text-ink-500 select-none">
                     <span>{comment.time}</span>
                     
                     {/* Hover Reaction Trigger */}
@@ -522,8 +513,8 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                       >
                         {/* Curved Tree Connector */}
                         <div className="absolute left-[-16px] top-0 bottom-0 w-5 pointer-events-none">
-                          <div className={`absolute left-0 top-0 ${isReplyLast ? "h-[17px]" : "bottom-0"} border-l-2 border-ink-200 dark:border-ink-800`} />
-                          <div className="absolute left-0 top-0 h-[17px] w-full border-b-2 border-ink-200 dark:border-ink-800 rounded-bl-lg" />
+                          <div className={`absolute left-0 top-0 ${isReplyLast ? "h-[17px]" : "bottom-0"} border-l-2 border-ink-200`} />
+                          <div className="absolute left-0 top-0 h-[17px] w-full border-b-2 border-ink-200 rounded-bl-lg" />
                         </div>
 
                         <img
@@ -533,18 +524,18 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                         />
                         <div className="flex-1 min-w-0">
                           <div className={`relative inline-block px-1 py-1 max-w-[95%] break-words transition-all ${
-                            isSub ? "border-l-2 border-l-[#4A3AFF]/50 pl-2.5" : ""
+                            isSub ? "border-l-2 border-l-brand-500/50 pl-2.5" : ""
                           }`}>
                             <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                              <p className="text-[11px] font-extrabold text-[var(--ink)] dark:text-white leading-tight">{reply.author}</p>
+                              <p className="text-[11px] font-semibold text-[var(--ink)] leading-tight">{reply.author}</p>
                             </div>
-                            <p className="text-xs font-semibold leading-relaxed text-ink-600 dark:text-ink-300">
+                            <p className="text-xs font-semibold leading-relaxed text-ink-600">
                               {renderReplyText(reply)}
                             </p>
 
                             {/* Reply reaction floating badge */}
                             {replyReactionsCount > 0 && (
-                              <div className="absolute bottom-[-9px] right-2 bg-white dark:bg-ink-800 rounded-full py-0.5 px-1.2 shadow-sm border border-ink-100 dark:border-ink-700 flex items-center gap-0.5 text-[9px] text-ink-500 dark:text-ink-400 font-bold select-none z-20">
+                              <div className="absolute bottom-[-9px] right-2 bg-white rounded-full py-0.5 px-1.2 shadow-sm border border-ink-100 flex items-center gap-0.5 text-[11px] text-ink-500 font-semibold select-none z-20">
                                 <span className="flex items-center">
                                   {replyActiveTypes.map((t) => (
                                     <span key={t.id} title={t.label} className="mr-[1px] last:mr-0">{t.icon}</span>
@@ -556,7 +547,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                           </div>
 
                           {/* Reply actions */}
-                          <div className="mt-1 flex items-center gap-3 pl-3 text-[10px] font-extrabold text-ink-400 select-none">
+                          <div className="mt-1 flex items-center gap-3 pl-3 text-[11px] font-semibold text-ink-500 select-none">
                             <span>{reply.time}</span>
                             
                             {/* Hover Reaction Trigger */}
@@ -603,12 +594,12 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                                 onKeyDown={e => {
                                   if (e.key === "Enter") handleAddReply(comment.id, reply.id);
                                 }}
-                                className="h-8.5 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-semibold outline-none focus:border-[var(--brand)] text-[var(--ink)] dark:text-white"
+                                className="h-8.5 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-semibold outline-none focus:border-[var(--brand)] text-[var(--ink)]"
                                 autoFocus
                               />
                               <button 
                                 onClick={() => handleAddReply(comment.id, reply.id)}
-                                className="h-8.5 w-8.5 rounded-xl bg-[var(--brand)] text-white flex items-center justify-center hover:bg-[var(--brand-hover)] transition cursor-pointer shrink-0"
+                                className="h-8.5 w-8.5 rounded-full bg-[var(--brand)] text-white flex items-center justify-center hover:bg-[var(--brand-hover)] transition cursor-pointer shrink-0"
                                 aria-label="Send reply"
                               >
                                 <Send size={12} />
@@ -625,13 +616,13 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                     <div className="relative pl-6 flex items-center z-10 py-0.5">
                       {/* Curved tree line to connection */}
                       <div className="absolute left-[-16px] top-0 bottom-0 w-5 pointer-events-none">
-                        <div className="absolute left-0 top-0 h-[15px] border-l-2 border-ink-200 dark:border-ink-800" />
-                        <div className="absolute left-0 top-0 h-[15px] w-full border-b-2 border-ink-200 dark:border-ink-800 rounded-bl-lg" />
+                        <div className="absolute left-0 top-0 h-[15px] border-l-2 border-ink-200" />
+                        <div className="absolute left-0 top-0 h-[15px] w-full border-b-2 border-ink-200 rounded-bl-lg" />
                       </div>
                       
                       <button 
                         onClick={() => setExpandedComments(prev => ({ ...prev, [comment.id]: true }))}
-                        className="text-[12px] font-extrabold text-ink-500 hover:text-[var(--brand)] transition cursor-pointer hover:underline pl-0.5"
+                        className="text-[12px] font-semibold text-ink-500 hover:text-[var(--brand)] transition cursor-pointer hover:underline pl-0.5"
                       >
                         View {allReplies.length} {allReplies.length === 1 ? "reply" : "replies"}...
                       </button>
@@ -643,13 +634,13 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                     <div className="relative pl-6 flex items-center z-10 py-0.5">
                       {/* Curved tree line to connection */}
                       <div className="absolute left-[-16px] top-0 bottom-0 w-5 pointer-events-none">
-                        <div className="absolute left-0 top-0 h-[15px] border-l-2 border-ink-200 dark:border-ink-800" />
-                        <div className="absolute left-0 top-0 h-[15px] w-full border-b-2 border-ink-200 dark:border-ink-800 rounded-bl-lg" />
+                        <div className="absolute left-0 top-0 h-[15px] border-l-2 border-ink-200" />
+                        <div className="absolute left-0 top-0 h-[15px] w-full border-b-2 border-ink-200 rounded-bl-lg" />
                       </div>
                       
                       <button 
                         onClick={() => setExpandedComments(prev => ({ ...prev, [comment.id]: false }))}
-                        className="text-[12px] font-extrabold text-ink-500 hover:text-[var(--brand)] transition cursor-pointer hover:underline pl-0.5"
+                        className="text-[12px] font-semibold text-ink-500 hover:text-[var(--brand)] transition cursor-pointer hover:underline pl-0.5"
                       >
                         Hide replies
                       </button>
@@ -663,8 +654,8 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                 <div className="pl-11 ml-4 relative flex gap-2 items-center animate-scale-up z-10">
                   {/* Curved tree line to reply input field */}
                   <div className="absolute left-[-16px] top-0 bottom-0 w-5 pointer-events-none">
-                    <div className="absolute left-0 top-0 h-[18px] border-l-2 border-ink-200 dark:border-ink-800" />
-                    <div className="absolute left-0 top-0 h-[18px] w-full border-b-2 border-ink-200 dark:border-ink-800 rounded-bl-lg" />
+                    <div className="absolute left-0 top-0 h-[18px] border-l-2 border-ink-200" />
+                    <div className="absolute left-0 top-0 h-[18px] w-full border-b-2 border-ink-200 rounded-bl-lg" />
                   </div>
 
                   <input
@@ -675,12 +666,12 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
                     onKeyDown={e => {
                       if (e.key === "Enter") handleAddReply(comment.id);
                     }}
-                    className="h-8.5 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-semibold outline-none focus:border-[var(--brand)] text-[var(--ink)] dark:text-white"
+                    className="h-8.5 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-semibold outline-none focus:border-[var(--brand)] text-[var(--ink)]"
                     autoFocus
                   />
                   <button 
                     onClick={() => handleAddReply(comment.id)}
-                    className="h-8.5 w-8.5 rounded-xl bg-[var(--brand)] text-white flex items-center justify-center hover:bg-[var(--brand-hover)] transition cursor-pointer shrink-0"
+                    className="h-8.5 w-8.5 rounded-full bg-[var(--brand)] text-white flex items-center justify-center hover:bg-[var(--brand-hover)] transition cursor-pointer shrink-0"
                     aria-label="Send reply"
                   >
                     <Send size={12} />
@@ -691,12 +682,12 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
           );
         })}
         {comments.length === 0 && (
-          <p className="text-xs font-semibold text-ink-400 text-center py-6">No comments yet. Start the conversation!</p>
+          <p className="text-xs font-semibold text-ink-500 text-center py-6">No comments yet. Start the conversation!</p>
         )}
       </div>
 
       {/* Main Comment Input Box */}
-      <form onSubmit={handleAddComment} className="flex gap-2.5 items-center border-t border-ink-100 dark:border-ink-800/60 pt-4">
+      <form onSubmit={handleAddComment} className="flex gap-2.5 items-center border-t border-ink-100 pt-4">
         {authProfile?.photoURL ? (
           <img
             src={authProfile.photoURL}
@@ -704,7 +695,7 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
             className="h-8.5 w-8.5 rounded-full object-cover shrink-0 border border-ink-200 hidden sm:block"
           />
         ) : (
-          <div className="h-8.5 w-8.5 rounded-full bg-[var(--brand)] text-white text-xs font-bold flex items-center justify-center shrink-0 hidden sm:flex">
+          <div className="h-8.5 w-8.5 rounded-full bg-[var(--brand)] text-white text-xs font-semibold flex items-center justify-center shrink-0 hidden sm:flex">
             {authProfile?.displayName?.charAt(0) || "A"}
           </div>
         )}
@@ -712,11 +703,11 @@ export default function CommentsSection({ memoryId, initialComments = [] }) {
           value={commentInput}
           onChange={(e) => setCommentInput(e.target.value)}
           placeholder={`Comment as ${authProfile?.displayName || "Alexander Mitchell"}...`}
-          className="h-10 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-xs font-bold outline-none focus:border-[var(--brand)] text-[var(--ink)] dark:text-white"
+          className="h-10 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-xs font-semibold outline-none focus:border-[var(--brand)] text-[var(--ink)]"
         />
         <button 
           type="submit"
-          className="h-10 rounded-xl bg-[var(--brand)] px-4 text-xs font-black text-white hover:bg-[var(--brand-hover)] transition cursor-pointer"
+          className="h-10 rounded-full bg-[var(--brand)] px-4 text-xs font-semibold text-white hover:bg-[var(--brand-hover)] transition cursor-pointer"
         >
           Post
         </button>

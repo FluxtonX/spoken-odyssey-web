@@ -1,8 +1,9 @@
 "use client";
 
+import { showToastMessage } from "@/components/ui/Toast";
+
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import DashboardHeader from "@/components/layout/DashboardHeader";
 import WavesBackground from "@/components/layout/WavesBackground";
 import { useAuth } from "@/context/AuthProvider";
 import { 
@@ -56,11 +57,21 @@ export default function SettingsPage() {
   // Active Tab State: "profile" | "privacy" | "security" | "notifications" | "legacy" | "connected"
   const [activeTab, setActiveTab] = useState("profile");
 
+  // Deep link to a section: /settings?section=privacy (used by the old /settings/* routes).
+  useEffect(() => {
+    const section = new URLSearchParams(window.location.search).get("section");
+    if (["profile", "privacy", "security", "notifications", "legacy", "connected"].includes(section)) {
+      setActiveTab(section);
+    }
+  }, []);
+
   // Loading & Saving States
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
-  const [toastMessage, setToastMessage] = useState(null);
+  // In-page messages now go to the shared toast system; the old banner below no longer renders.
+  const toastMessage = null;
+  const setToastMessage = showToastMessage;
 
   // Profile Form States (100% Real DB Hydration)
   const [formData, setFormData] = useState({
@@ -635,7 +646,7 @@ export default function SettingsPage() {
       type="button"
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-        checked ? "bg-[#4A3AFF]" : "bg-ink-200"
+        checked ? "bg-brand-500" : "bg-ink-200"
       }`}
     >
       <span
@@ -661,26 +672,19 @@ export default function SettingsPage() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="w-full relative pb-24 min-h-screen"
+        className="relative w-full"
       >
-        <DashboardHeader />
 
         {/* Master Alignment Wrapper */}
-        <div className="w-full mt-2 md:mt-6 px-4 md:px-8 max-w-6xl mx-auto flex flex-col">
+        <div className="w-full flex flex-col">
           
-          {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-400 mb-2">
-            <span>Dashboard</span>
-            <ChevronRight size={14} />
-            <span className="text-[#4A3AFF] font-bold">Settings</span>
-          </div>
 
           {/* Page Title & Subtitle */}
           <motion.div variants={fadeInUp} className="mb-8">
-            <h1 className="text-[32px] md:text-[40px] font-extrabold text-ink-900 tracking-tight leading-tight mb-1">
+            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-900 sm:text-[36px]">
               Settings
             </h1>
-            <p className="text-ink-500 font-medium text-[15px]">
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-500">
               Manage your account, privacy, and legacy preferences
             </p>
           </motion.div>
@@ -691,7 +695,7 @@ export default function SettingsPage() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               className={`w-full mb-6 p-4 rounded-2xl shadow-lg flex items-center justify-between text-[14px] font-semibold ${
-                toastMessage.type === "error" ? "bg-red-500 text-white" : "bg-[#4A3AFF] text-white"
+                toastMessage.type === "error" ? "bg-red-500 text-white" : "bg-brand-500 text-white"
               }`}
             >
               <div className="flex items-center gap-3">
@@ -704,39 +708,45 @@ export default function SettingsPage() {
           {/* ====================================================
               MAIN 2-COLUMN SETTINGS GRID
               ==================================================== */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
             
             {/* LEFT SIDEBAR: Vertical Tab Navigation */}
-            <motion.div variants={fadeInUp} className="lg:col-span-4 flex flex-col gap-2">
+            <motion.nav
+              variants={fadeInUp}
+              aria-label="Settings sections"
+              className="hide-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0 sticky-panel lg:col-span-3 lg:flex-col lg:gap-1 lg:overflow-visible lg:rounded-[20px] lg:border lg:border-ink-900/[0.06] lg:bg-white lg:p-2 lg:shadow-[var(--shadow-xs)]"
+            >
               {tabsNav.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-[14px] transition-all cursor-pointer ${
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex h-10 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border px-4 text-[14px] font-medium transition-all lg:h-11 lg:w-full lg:rounded-xl lg:border-transparent ${
                       isActive
-                        ? "bg-[#4A3AFF] text-white shadow-md shadow-[#4A3AFF]/20"
-                        : "text-ink-600 hover:text-ink-900 hover:bg-white/60"
+                        ? "border-ink-900 bg-ink-900 text-white lg:border-transparent lg:bg-brand-50 lg:text-brand-700"
+                        : "border-ink-900/[0.08] bg-white text-ink-600 hover:text-ink-900 lg:bg-transparent lg:hover:bg-ink-900/[0.04]"
                     }`}
                   >
-                    <Icon size={18} className={isActive ? "text-white" : "text-ink-400"} />
+                    <Icon size={17} className={isActive ? "text-white lg:text-brand-500" : "text-ink-500"} />
                     <span>{tab.label}</span>
                   </button>
                 );
               })}
-            </motion.div>
+            </motion.nav>
 
             {/* RIGHT PANEL: Active Tab Container */}
-            <motion.div variants={fadeInUp} className="lg:col-span-8 w-full">
+            <motion.div variants={fadeInUp} className="min-w-0 w-full lg:col-span-9">
               
               {/* ----------------------------------------------------
                   TAB 1: PROFILE SETTINGS (Screenshot 1)
                   ---------------------------------------------------- */}
               {activeTab === "profile" && (
-                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                  <h2 className="text-[18px] font-bold text-ink-900 mb-6">
+                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                  <h2 className="text-[18px] font-semibold text-ink-900 mb-6">
                     Personal information
                   </h2>
 
@@ -749,7 +759,7 @@ export default function SettingsPage() {
                           alt={formData.displayName}
                           className="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md"
                         />
-                        <div className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#4A3AFF] text-white flex items-center justify-center shadow-sm">
+                        <div className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-sm">
                           <Camera size={12} />
                         </div>
                         <input
@@ -762,7 +772,7 @@ export default function SettingsPage() {
                       </div>
 
                       <div className="flex flex-col">
-                        <span className="font-bold text-[16px] text-ink-900">{formData.displayName}</span>
+                        <span className="font-semibold text-[16px] text-ink-900">{formData.displayName}</span>
                         <span className="text-[13px] font-medium text-ink-500">{formData.email}</span>
                       </div>
                     </div>
@@ -770,7 +780,7 @@ export default function SettingsPage() {
                     {/* Inputs */}
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
+                        <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider mb-1.5">
                           Full name
                         </label>
                         <input
@@ -778,12 +788,12 @@ export default function SettingsPage() {
                           required
                           value={formData.displayName}
                           onChange={(e) => setFormData(prev => ({ ...prev, displayName: e.target.value }))}
-                          className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                          className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-brand-500/20 focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
+                        <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider mb-1.5">
                           Email
                         </label>
                         <input
@@ -796,7 +806,7 @@ export default function SettingsPage() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
+                          <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider mb-1.5">
                             Location
                           </label>
                           <input
@@ -804,12 +814,12 @@ export default function SettingsPage() {
                             placeholder="Islamabad, Pakistan"
                             value={formData.location}
                             onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
-                            className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                            className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-brand-500/20 focus:bg-white focus:outline-none transition-all"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
+                          <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider mb-1.5">
                             Profession / Occupation
                           </label>
                           <input
@@ -817,26 +827,26 @@ export default function SettingsPage() {
                             placeholder="Product Designer"
                             value={formData.profession}
                             onChange={(e) => setFormData(prev => ({ ...prev, profession: e.target.value }))}
-                            className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                            className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-brand-500/20 focus:bg-white focus:outline-none transition-all"
                           />
                         </div>
                       </div>
 
                       {/* Date of Birth directly below Location */}
                       <div>
-                        <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
+                        <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider mb-1.5">
                           Date of Birth / Birthday
                         </label>
                         <input
                           type="date"
                           value={formData.birthDate}
                           onChange={(e) => setFormData(prev => ({ ...prev, birthDate: e.target.value }))}
-                          className="w-full md:w-1/2 px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                          className="w-full md:w-1/2 px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-brand-500/20 focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider mb-1.5">
+                        <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider mb-1.5">
                           Bio
                         </label>
                         <input
@@ -844,7 +854,7 @@ export default function SettingsPage() {
                           placeholder="Designer, father, Corkman. Preserving the stories that matter."
                           value={formData.bio}
                           onChange={(e) => setFormData(prev => ({ ...prev, bio: e.target.value }))}
-                          className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-[#4A3AFF]/20 focus:bg-white focus:outline-none transition-all"
+                          className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl font-medium text-ink-800 text-[14px] focus:ring-2 focus:ring-brand-500/20 focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -854,7 +864,7 @@ export default function SettingsPage() {
                       <button
                         type="submit"
                         disabled={isSaving}
-                        className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold px-7 py-3 rounded-xl shadow-md text-[14px] cursor-pointer transition-all flex items-center gap-2"
+                        className="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-7 py-3 rounded-full shadow-md text-[14px] cursor-pointer transition-all flex items-center gap-2"
                       >
                         {isSaving ? (
                           <>
@@ -874,15 +884,15 @@ export default function SettingsPage() {
                   TAB 2: PRIVACY CONTROLS (Screenshot 2)
                   ---------------------------------------------------- */}
               {activeTab === "privacy" && (
-                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                  <h2 className="text-[18px] font-bold text-ink-900 mb-6">
+                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                  <h2 className="text-[18px] font-semibold text-ink-900 mb-6">
                     Privacy controls
                   </h2>
 
                   <div className="divide-y divide-ink-200/60">
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Public profile</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Public profile</h4>
                         <p className="text-[13px] font-medium text-ink-500">Others can discover your public stories</p>
                       </div>
                       <ToggleSwitch 
@@ -893,7 +903,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Show on Discover</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Show on Discover</h4>
                         <p className="text-[13px] font-medium text-ink-500">Appear in public story discovery</p>
                       </div>
                       <ToggleSwitch 
@@ -904,7 +914,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Allow followers</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Allow followers</h4>
                         <p className="text-[13px] font-medium text-ink-500">Others can follow your public archive</p>
                       </div>
                       <ToggleSwitch 
@@ -915,7 +925,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Share activity</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Share activity</h4>
                         <p className="text-[13px] font-medium text-ink-500">Show when you add new public memories</p>
                       </div>
                       <ToggleSwitch 
@@ -926,13 +936,13 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between pt-5">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Data export</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Data export</h4>
                         <p className="text-[13px] font-medium text-ink-500">Download your entire archive</p>
                       </div>
                       <button 
                         onClick={handleDataExport}
                         disabled={isExporting}
-                        className="border border-[#4A3AFF] text-[#4A3AFF] font-bold px-5 py-2 rounded-xl text-[13px] hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer flex items-center gap-2"
+                        className="border border-brand-500 text-brand-500 font-semibold px-5 py-2 rounded-full text-[13px] hover:bg-brand-500/10 transition-colors cursor-pointer flex items-center gap-2"
                       >
                         {isExporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
                         <span>Export</span>
@@ -948,22 +958,22 @@ export default function SettingsPage() {
               {activeTab === "security" && (
                 <div className="space-y-6">
                   {/* Card 1: Password & authentication */}
-                  <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                    <h2 className="text-[18px] font-bold text-ink-900 mb-6">
+                  <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                    <h2 className="text-[18px] font-semibold text-ink-900 mb-6">
                       Password & authentication
                     </h2>
 
                     <div className="divide-y divide-ink-200/60">
                       <div className="py-4 flex items-center justify-between">
                         <div>
-                          <h4 className="font-bold text-[15px] text-ink-900">Password</h4>
+                          <h4 className="font-semibold text-[15px] text-ink-900">Password</h4>
                           <p className="text-[13px] font-medium text-ink-500">
                             Last changed: {mfaStatus?.passwordChangedAt ? new Date(mfaStatus.passwordChangedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Initial account password"}
                           </p>
                         </div>
                         <button 
                           onClick={() => setShowPasswordModal(true)}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] font-bold px-5 py-2 rounded-xl text-[13px] hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer"
+                          className="border border-brand-500 text-brand-500 font-semibold px-5 py-2 rounded-full text-[13px] hover:bg-brand-500/10 transition-colors cursor-pointer"
                         >
                           Change
                         </button>
@@ -972,8 +982,8 @@ export default function SettingsPage() {
                       <div className="py-4 flex items-center justify-between">
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="font-bold text-[15px] text-ink-900">Two-factor authentication (2FA)</h4>
-                            <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
+                            <h4 className="font-semibold text-[15px] text-ink-900">Two-factor authentication (2FA)</h4>
+                            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-md ${
                               mfaStatus?.mfaEnabled ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
                             }`}>
                               {mfaStatus?.mfaEnabled ? "ACTIVE" : "DISABLED"}
@@ -988,7 +998,7 @@ export default function SettingsPage() {
                         <button
                           type="button"
                           onClick={() => router.push("/settings/security")}
-                          className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold px-5 py-2 rounded-xl text-[13px] transition-all cursor-pointer shadow-md flex items-center gap-1.5 shrink-0"
+                          className="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-5 py-2 rounded-full text-[13px] transition-all cursor-pointer shadow-md flex items-center gap-1.5 shrink-0"
                         >
                           <span>{mfaStatus?.mfaEnabled ? "Manage 2FA" : "Configure 2FA"}</span>
                           <ChevronRight size={14} />
@@ -997,7 +1007,7 @@ export default function SettingsPage() {
 
                       <div className="py-4 flex items-center justify-between">
                         <div>
-                          <h4 className="font-bold text-[15px] text-ink-900">Login notifications</h4>
+                          <h4 className="font-semibold text-[15px] text-ink-900">Login notifications</h4>
                           <p className="text-[13px] font-medium text-ink-500">Email on new device sign-in via Brevo</p>
                         </div>
                         <ToggleSwitch 
@@ -1009,8 +1019,8 @@ export default function SettingsPage() {
                   </div>
 
                   {/* Card 2: Active sessions */}
-                  <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                    <h2 className="text-[18px] font-bold text-ink-900 mb-6">
+                  <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                    <h2 className="text-[18px] font-semibold text-ink-900 mb-6">
                       Active sessions
                     </h2>
 
@@ -1018,20 +1028,20 @@ export default function SettingsPage() {
                       {sessions.map((sess) => (
                         <div key={sess.id} className="py-4 flex items-center justify-between">
                           <div>
-                            <h4 className="font-bold text-[15px] text-ink-900">{sess.deviceName || sess.device}</h4>
+                            <h4 className="font-semibold text-[15px] text-ink-900">{sess.deviceName || sess.device}</h4>
                             <p className="text-[13px] font-medium text-ink-500">
                               IP: {sess.ipAddress || "127.0.0.1 (Localhost)"} • Last active: {sess.lastActive ? (typeof sess.lastActive === "string" && (sess.lastActive.includes("Active") || sess.lastActive.includes("ago")) ? sess.lastActive : new Date(sess.lastActive).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })) : "Active now"}
                             </p>
                           </div>
 
                           {sess.isCurrent ? (
-                            <span className="bg-emerald-100 text-emerald-700 font-bold px-3.5 py-1 rounded-full text-[12px]">
+                            <span className="bg-emerald-100 text-emerald-700 font-semibold px-3.5 py-1 rounded-full text-[12px]">
                               Current
                             </span>
                           ) : (
                             <button
                               onClick={() => handleRevokeSession(sess.id)}
-                              className="border border-red-200 text-red-600 hover:bg-red-50 font-bold px-4 py-1.5 rounded-xl text-[12px] transition-colors cursor-pointer"
+                              className="border border-red-200 text-red-600 hover:bg-red-50 font-semibold px-4 py-1.5 rounded-full text-[12px] transition-colors cursor-pointer"
                             >
                               Revoke
                             </button>
@@ -1047,15 +1057,15 @@ export default function SettingsPage() {
                   TAB 4: NOTIFICATIONS (Screenshot 4)
                   ---------------------------------------------------- */}
               {activeTab === "notifications" && (
-                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                  <h2 className="text-[18px] font-bold text-ink-900 mb-6">
+                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                  <h2 className="text-[18px] font-semibold text-ink-900 mb-6">
                     Notification preferences
                   </h2>
 
                   <div className="divide-y divide-ink-200/60">
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Daily memory prompt</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Daily memory prompt</h4>
                         <p className="text-[13px] font-medium text-ink-500">A writing or recording prompt each day</p>
                       </div>
                       <ToggleSwitch 
@@ -1066,7 +1076,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Legacy alerts</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Legacy alerts</h4>
                         <p className="text-[13px] font-medium text-ink-500">Reminders to update legacy settings</p>
                       </div>
                       <ToggleSwitch 
@@ -1077,7 +1087,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Family Circle activity</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Family Circle activity</h4>
                         <p className="text-[13px] font-medium text-ink-500">When family members add or share</p>
                       </div>
                       <ToggleSwitch 
@@ -1088,7 +1098,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">AI Insights ready</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">AI Insights ready</h4>
                         <p className="text-[13px] font-medium text-ink-500">Monthly life summary and insights</p>
                       </div>
                       <ToggleSwitch 
@@ -1099,7 +1109,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Forgotten memories</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Forgotten memories</h4>
                         <p className="text-[13px] font-medium text-ink-500">Resurface memories you haven't revisited</p>
                       </div>
                       <ToggleSwitch 
@@ -1110,7 +1120,7 @@ export default function SettingsPage() {
 
                     <div className="py-4 flex items-center justify-between">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Follower activity</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Follower activity</h4>
                         <p className="text-[13px] font-medium text-ink-500">When someone follows your public profile</p>
                       </div>
                       <ToggleSwitch 
@@ -1126,8 +1136,8 @@ export default function SettingsPage() {
                   TAB 5: LEGACY ACCESS (Figma Screenshot 1)
                   ---------------------------------------------------- */}
               {activeTab === "legacy" && (
-                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                  <h2 className="text-[18px] font-bold text-ink-900 mb-2">
+                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                  <h2 className="text-[18px] font-semibold text-ink-900 mb-2">
                     Legacy release
                   </h2>
                   <p className="text-[14px] text-ink-500 font-medium leading-relaxed mb-6">
@@ -1139,7 +1149,7 @@ export default function SettingsPage() {
                     <div className="py-4 flex items-center justify-between gap-4">
                       <span className="font-semibold text-[14px] text-ink-800">Legacy administrator</span>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="bg-[#F5F6FA] text-[#4A3AFF] font-bold text-[13px] px-3.5 py-1 rounded-full border border-[#DADDE9]/70">
+                        <span className="bg-ink-50 text-brand-500 font-semibold text-[13px] px-3.5 py-1 rounded-full border border-ink-200/70">
                           {legacyState.administratorName}
                         </span>
                         <button
@@ -1147,7 +1157,7 @@ export default function SettingsPage() {
                             setTempEditValue(legacyState.administratorName);
                             setActiveLegacyEditModal("administrator");
                           }}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] font-bold text-[13px] px-4 py-1 rounded-xl hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer"
+                          className="border border-brand-500 text-brand-500 font-semibold text-[13px] px-4 py-1 rounded-full hover:bg-brand-500/10 transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
@@ -1158,7 +1168,7 @@ export default function SettingsPage() {
                     <div className="py-4 flex items-center justify-between gap-4">
                       <span className="font-semibold text-[14px] text-ink-800">Release condition</span>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="bg-[#F5F6FA] text-[#4A3AFF] font-bold text-[13px] px-3.5 py-1 rounded-full border border-[#DADDE9]/70">
+                        <span className="bg-ink-50 text-brand-500 font-semibold text-[13px] px-3.5 py-1 rounded-full border border-ink-200/70">
                           {legacyState.releaseCondition}
                         </span>
                         <button
@@ -1166,7 +1176,7 @@ export default function SettingsPage() {
                             setTempEditValue(legacyState.releaseCondition);
                             setActiveLegacyEditModal("condition");
                           }}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] font-bold text-[13px] px-4 py-1 rounded-xl hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer"
+                          className="border border-brand-500 text-brand-500 font-semibold text-[13px] px-4 py-1 rounded-full hover:bg-brand-500/10 transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
@@ -1177,7 +1187,7 @@ export default function SettingsPage() {
                     <div className="py-4 flex items-center justify-between gap-4">
                       <span className="font-semibold text-[14px] text-ink-800">Family Circle access</span>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="bg-[#F5F6FA] text-[#4A3AFF] font-bold text-[13px] px-3.5 py-1 rounded-full border border-[#DADDE9]/70">
+                        <span className="bg-ink-50 text-brand-500 font-semibold text-[13px] px-3.5 py-1 rounded-full border border-ink-200/70">
                           {legacyState.familyCircleAccess}
                         </span>
                         <button
@@ -1185,7 +1195,7 @@ export default function SettingsPage() {
                             setTempEditValue(legacyState.familyCircleAccess);
                             setActiveLegacyEditModal("access");
                           }}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] font-bold text-[13px] px-4 py-1 rounded-xl hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer"
+                          className="border border-brand-500 text-brand-500 font-semibold text-[13px] px-4 py-1 rounded-full hover:bg-brand-500/10 transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
@@ -1196,7 +1206,7 @@ export default function SettingsPage() {
                     <div className="py-4 flex items-center justify-between gap-4">
                       <span className="font-semibold text-[14px] text-ink-800">Public profile after passing</span>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="bg-[#F5F6FA] text-[#4A3AFF] font-bold text-[13px] px-3.5 py-1 rounded-full border border-[#DADDE9]/70">
+                        <span className="bg-ink-50 text-brand-500 font-semibold text-[13px] px-3.5 py-1 rounded-full border border-ink-200/70">
                           {legacyState.publicProfile}
                         </span>
                         <button
@@ -1204,7 +1214,7 @@ export default function SettingsPage() {
                             setTempEditValue(legacyState.publicProfile);
                             setActiveLegacyEditModal("profile");
                           }}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] font-bold text-[13px] px-4 py-1 rounded-xl hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer"
+                          className="border border-brand-500 text-brand-500 font-semibold text-[13px] px-4 py-1 rounded-full hover:bg-brand-500/10 transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
@@ -1215,7 +1225,7 @@ export default function SettingsPage() {
                     <div className="py-4 flex items-center justify-between gap-4">
                       <span className="font-semibold text-[14px] text-ink-800">Memorial message</span>
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="bg-[#F5F6FA] text-[#4A3AFF] font-bold text-[13px] px-3.5 py-1 rounded-full border border-[#DADDE9]/70">
+                        <span className="bg-ink-50 text-brand-500 font-semibold text-[13px] px-3.5 py-1 rounded-full border border-ink-200/70">
                           {legacyState.memorialMessage}
                         </span>
                         <button
@@ -1223,7 +1233,7 @@ export default function SettingsPage() {
                             setTempEditValue(legacyState.memorialMessage);
                             setActiveLegacyEditModal("message");
                           }}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] font-bold text-[13px] px-4 py-1 rounded-xl hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer"
+                          className="border border-brand-500 text-brand-500 font-semibold text-[13px] px-4 py-1 rounded-full hover:bg-brand-500/10 transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
@@ -1237,8 +1247,8 @@ export default function SettingsPage() {
                   TAB 6: CONNECTED ACCOUNTS (Figma Screenshot 2)
                   ---------------------------------------------------- */}
               {activeTab === "connected" && (
-                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-                  <h2 className="text-[18px] font-bold text-ink-900 mb-6">
+                <div className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+                  <h2 className="text-[18px] font-semibold text-ink-900 mb-6">
                     Connected accounts
                   </h2>
 
@@ -1246,20 +1256,20 @@ export default function SettingsPage() {
                     {/* 1. Apple Photos */}
                     <div className="py-4 flex items-center justify-between gap-4">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Apple Photos</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Apple Photos</h4>
                         <p className="text-[13px] font-medium text-ink-500">Sync photos from your library</p>
                       </div>
                       {connectedServices.applePhotos ? (
                         <button
                           onClick={() => toggleConnectedService("applePhotos")}
-                          className="border border-red-300 text-red-600 hover:bg-red-50 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Disconnect
                         </button>
                       ) : (
                         <button
                           onClick={() => toggleConnectedService("applePhotos")}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] hover:bg-[#4A3AFF]/10 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-brand-500 text-brand-500 hover:bg-brand-500/10 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Connect
                         </button>
@@ -1269,20 +1279,20 @@ export default function SettingsPage() {
                     {/* 2. Google Drive */}
                     <div className="py-4 flex items-center justify-between gap-4">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Google Drive</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Google Drive</h4>
                         <p className="text-[13px] font-medium text-ink-500">Import documents and photos</p>
                       </div>
                       {connectedServices.googleDrive ? (
                         <button
                           onClick={() => toggleConnectedService("googleDrive")}
-                          className="border border-red-300 text-red-600 hover:bg-red-50 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Disconnect
                         </button>
                       ) : (
                         <button
                           onClick={() => toggleConnectedService("googleDrive")}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] hover:bg-[#4A3AFF]/10 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-brand-500 text-brand-500 hover:bg-brand-500/10 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Connect
                         </button>
@@ -1292,20 +1302,20 @@ export default function SettingsPage() {
                     {/* 3. Spotify */}
                     <div className="py-4 flex items-center justify-between gap-4">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Spotify</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Spotify</h4>
                         <p className="text-[13px] font-medium text-ink-500">Tag memories with the music you loved</p>
                       </div>
                       {connectedServices.spotify ? (
                         <button
                           onClick={() => toggleConnectedService("spotify")}
-                          className="border border-red-300 text-red-600 hover:bg-red-50 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Disconnect
                         </button>
                       ) : (
                         <button
                           onClick={() => toggleConnectedService("spotify")}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] hover:bg-[#4A3AFF]/10 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-brand-500 text-brand-500 hover:bg-brand-500/10 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Connect
                         </button>
@@ -1315,20 +1325,20 @@ export default function SettingsPage() {
                     {/* 4. Dropbox */}
                     <div className="py-4 flex items-center justify-between gap-4">
                       <div>
-                        <h4 className="font-bold text-[15px] text-ink-900">Dropbox</h4>
+                        <h4 className="font-semibold text-[15px] text-ink-900">Dropbox</h4>
                         <p className="text-[13px] font-medium text-ink-500">Import from your cloud storage</p>
                       </div>
                       {connectedServices.dropbox ? (
                         <button
                           onClick={() => toggleConnectedService("dropbox")}
-                          className="border border-red-300 text-red-600 hover:bg-red-50 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Disconnect
                         </button>
                       ) : (
                         <button
                           onClick={() => toggleConnectedService("dropbox")}
-                          className="border border-[#4A3AFF] text-[#4A3AFF] hover:bg-[#4A3AFF]/10 font-bold text-[13px] px-5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="border border-brand-500 text-brand-500 hover:bg-brand-500/10 font-semibold text-[13px] px-5 py-1.5 rounded-full transition-colors cursor-pointer shrink-0"
                         >
                           Connect
                         </button>
@@ -1345,22 +1355,22 @@ export default function SettingsPage() {
 
         {/* Dynamic Legacy Edit Modal (Modifies PostgreSQL DB via API) */}
         {activeLegacyEditModal && (
-          <div className="fixed inset-0 z-50 bg-ink-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-ink-950/55 backdrop-blur-sm flex items-start overflow-y-auto justify-center p-4">
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-white rounded-[24px] p-6 max-w-md w-full shadow-2xl border border-ink-200"
+              className="my-auto bg-white rounded-[24px] p-6 max-w-md w-full shadow-2xl border border-ink-200"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-[20px] font-bold text-ink-900">
+                <h3 className="text-[20px] font-semibold text-ink-900">
                   Update {activeLegacyEditModal === "administrator" ? "Legacy Administrator" :
                           activeLegacyEditModal === "condition" ? "Release Condition" :
                           activeLegacyEditModal === "access" ? "Family Circle Access" :
                           activeLegacyEditModal === "profile" ? "Public Profile After Passing" : "Memorial Message"}
                 </h3>
-                <button
+                <button aria-label="Close"
                   onClick={() => setActiveLegacyEditModal(null)}
-                  className="w-8 h-8 rounded-full bg-ink-100 text-ink-500 flex items-center justify-center"
+                  className="h-10 w-10 rounded-full bg-ink-100 text-ink-500 flex items-center justify-center"
                 >
                   <X size={16} />
                 </button>
@@ -1369,14 +1379,14 @@ export default function SettingsPage() {
               {/* Selector for Administrator using Real Connected Family Members */}
               {activeLegacyEditModal === "administrator" && (
                 <div className="space-y-3 mb-6">
-                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider">
+                  <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider">
                     Select Nominated Family Member
                   </label>
                   {connectedFamilyMembers.length > 0 ? (
                     <select
                       value={tempEditValue}
                       onChange={(e) => setTempEditValue(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl text-[14px] font-medium text-ink-800"
+                      className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800"
                     >
                       {connectedFamilyMembers.map((fam) => (
                         <option key={fam.id} value={fam.name || fam.displayName}>
@@ -1390,7 +1400,7 @@ export default function SettingsPage() {
                       value={tempEditValue}
                       onChange={(e) => setTempEditValue(e.target.value)}
                       placeholder="e.g. Jack O'Connor"
-                      className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl text-[14px] font-medium text-ink-800"
+                      className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800"
                     />
                   )}
                 </div>
@@ -1399,13 +1409,13 @@ export default function SettingsPage() {
               {/* Selectors for Options */}
               {activeLegacyEditModal === "condition" && (
                 <div className="space-y-3 mb-6">
-                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider">
+                  <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider">
                     Release Condition
                   </label>
                   <select
                     value={tempEditValue}
                     onChange={(e) => setTempEditValue(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl text-[14px] font-medium text-ink-800"
+                    className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800"
                   >
                     <option value="After verified passing">After verified passing</option>
                     <option value="After 12 months inactivity">After 12 months inactivity</option>
@@ -1416,13 +1426,13 @@ export default function SettingsPage() {
 
               {activeLegacyEditModal === "access" && (
                 <div className="space-y-3 mb-6">
-                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider">
+                  <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider">
                     Family Circle Access Scope
                   </label>
                   <select
                     value={tempEditValue}
                     onChange={(e) => setTempEditValue(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl text-[14px] font-medium text-ink-800"
+                    className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800"
                   >
                     <option value="Full archive">Full archive</option>
                     <option value="Shared memories only">Shared memories only</option>
@@ -1433,13 +1443,13 @@ export default function SettingsPage() {
 
               {activeLegacyEditModal === "profile" && (
                 <div className="space-y-3 mb-6">
-                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider">
+                  <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider">
                     Public Profile State After Passing
                   </label>
                   <select
                     value={tempEditValue}
                     onChange={(e) => setTempEditValue(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl text-[14px] font-medium text-ink-800"
+                    className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800"
                   >
                     <option value="Remain public">Remain public</option>
                     <option value="Convert to private memorial">Convert to private memorial</option>
@@ -1450,7 +1460,7 @@ export default function SettingsPage() {
 
               {activeLegacyEditModal === "message" && (
                 <div className="space-y-3 mb-6">
-                  <label className="block text-[12px] font-bold text-ink-600 uppercase tracking-wider">
+                  <label className="block text-[12px] font-semibold text-ink-600 uppercase tracking-wider">
                     Memorial Message Summary
                   </label>
                   <input
@@ -1458,7 +1468,7 @@ export default function SettingsPage() {
                     value={tempEditValue}
                     onChange={(e) => setTempEditValue(e.target.value)}
                     placeholder="Written · 340 words"
-                    className="w-full px-4 py-3 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl text-[14px] font-medium text-ink-800"
+                    className="w-full px-4 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium text-ink-800"
                   />
                 </div>
               )}
@@ -1466,13 +1476,13 @@ export default function SettingsPage() {
               <div className="flex gap-3">
                 <button
                   onClick={() => setActiveLegacyEditModal(null)}
-                  className="flex-1 py-3 bg-ink-100 hover:bg-ink-200 text-ink-700 font-bold rounded-xl text-[14px]"
+                  className="flex-1 py-3 bg-ink-100 hover:bg-ink-200 text-ink-700 font-semibold rounded-full text-[14px]"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={() => handleSaveLegacySetting(activeLegacyEditModal, tempEditValue)}
-                  className="flex-1 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-xl text-[14px] shadow-md"
+                  className="flex-1 py-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-full text-[14px] shadow-md"
                 >
                   Save to DB
                 </button>
@@ -1483,26 +1493,26 @@ export default function SettingsPage() {
 
         {/* Change Password Modal */}
         {showPasswordModal && (
-          <div className="fixed inset-0 z-50 bg-ink-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-ink-950/55 backdrop-blur-sm flex items-start overflow-y-auto justify-center p-4">
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-[28px] p-6 md:p-8 max-w-md w-full shadow-2xl border border-ink-200 relative overflow-hidden"
+              className="my-auto bg-white rounded-[28px] p-6 md:p-8 max-w-md w-full shadow-2xl border border-ink-200 relative overflow-hidden"
             >
-              <button 
+              <button aria-label="Close" 
                 onClick={() => { setShowPasswordModal(false); setPasswordModalFeedback(null); }}
-                className="absolute top-6 right-6 text-ink-400 hover:text-ink-700 p-1.5 rounded-full hover:bg-ink-100 transition-colors"
+                className="absolute top-6 right-6 text-ink-500 hover:text-ink-700 p-1.5 rounded-full hover:bg-ink-100 transition-colors"
               >
                 <X size={20} />
               </button>
 
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center font-semibold">
                   <Key size={20} />
                 </div>
                 <div>
-                  <h3 className="text-[20px] font-bold text-ink-900 leading-tight">
+                  <h3 className="text-[20px] font-semibold text-ink-900 leading-tight">
                     Change Password
                   </h3>
                   <p className="text-xs text-ink-500 font-medium">Update your account credentials safely.</p>
@@ -1510,7 +1520,7 @@ export default function SettingsPage() {
               </div>
 
               {passwordModalFeedback && (
-                <div className={`mt-4 p-3.5 rounded-xl flex items-center gap-2.5 text-xs font-bold border ${
+                <div className={`mt-4 p-3.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold border ${
                   passwordModalFeedback.type === "success" 
                     ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
                     : "bg-red-50 text-red-700 border-red-200"
@@ -1524,13 +1534,13 @@ export default function SettingsPage() {
                 <div className="space-y-4 my-6">
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[11px] font-bold text-ink-600 uppercase tracking-wider">
+                      <label className="block text-[11px] font-semibold text-ink-600 uppercase tracking-wider">
                         6-Digit OTP Code
                       </label>
                       <button
                         type="button"
                         onClick={() => { setPasswordModalMode("normal"); setPasswordModalFeedback(null); }}
-                        className="text-xs font-bold text-[#4A3AFF] hover:underline cursor-pointer"
+                        className="text-xs font-semibold text-brand-500 hover:underline cursor-pointer"
                       >
                         Back to normal change
                       </button>
@@ -1541,12 +1551,12 @@ export default function SettingsPage() {
                       value={modalOtpCode}
                       onChange={(e) => setModalOtpCode(e.target.value.replace(/\D/g, ""))}
                       placeholder="849204"
-                      className="w-full text-center tracking-[0.5em] font-mono py-3 bg-ink-50 border border-ink-200 rounded-xl text-[18px] font-extrabold focus:border-[#4A3AFF] outline-none"
+                      className="w-full text-center tracking-[0.5em] font-mono py-3 bg-ink-50 border border-ink-200 rounded-xl text-[18px] font-semibold focus:border-brand-500 outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-ink-600 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-600 uppercase tracking-wider mb-1">
                       New Password
                     </label>
                     <div className="relative">
@@ -1555,12 +1565,12 @@ export default function SettingsPage() {
                         value={passwordForm.newPass}
                         onChange={(e) => setPasswordForm(prev => ({ ...prev, newPass: e.target.value }))}
                         placeholder="••••••••"
-                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/10 outline-none transition-all"
+                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 outline-none transition-all"
                       />
                       <button
                         type="button"
                         onClick={() => setShowNewPass(!showNewPass)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700 transition-colors p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-700 transition-colors p-1"
                         title={showNewPass ? "Hide password" : "Show password"}
                       >
                         {showNewPass ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1569,7 +1579,7 @@ export default function SettingsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-ink-600 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-600 uppercase tracking-wider mb-1">
                       Confirm New Password
                     </label>
                     <div className="relative">
@@ -1578,12 +1588,12 @@ export default function SettingsPage() {
                         value={passwordForm.confirmPass}
                         onChange={(e) => setPasswordForm(prev => ({ ...prev, confirmPass: e.target.value }))}
                         placeholder="••••••••"
-                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/10 outline-none transition-all"
+                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 outline-none transition-all"
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPass(!showConfirmPass)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700 transition-colors p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-700 transition-colors p-1"
                         title={showConfirmPass ? "Hide password" : "Show password"}
                       >
                         {showConfirmPass ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1596,14 +1606,14 @@ export default function SettingsPage() {
                   {/* Current Password Field + Small Forgot Password Button */}
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[11px] font-bold text-ink-600 uppercase tracking-wider">
+                      <label className="block text-[11px] font-semibold text-ink-600 uppercase tracking-wider">
                         Current Password
                       </label>
                       <button
                         type="button"
                         onClick={handleForgotPasswordFromModal}
                         disabled={isSendingResetEmail}
-                        className="text-xs font-bold text-[#4A3AFF] hover:underline disabled:opacity-50 flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-brand-500 hover:underline disabled:opacity-50 flex items-center gap-1 cursor-pointer"
                       >
                         {isSendingResetEmail ? <Loader2 size={12} className="animate-spin" /> : <Mail size={12} />}
                         <span>Forgot Password?</span>
@@ -1615,12 +1625,12 @@ export default function SettingsPage() {
                         value={passwordForm.current}
                         onChange={(e) => setPasswordForm(prev => ({ ...prev, current: e.target.value }))}
                         placeholder="••••••••"
-                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/10 outline-none transition-all"
+                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 outline-none transition-all"
                       />
                       <button
                         type="button"
                         onClick={() => setShowCurrentPass(!showCurrentPass)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700 transition-colors p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-700 transition-colors p-1"
                         title={showCurrentPass ? "Hide password" : "Show password"}
                       >
                         {showCurrentPass ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1630,7 +1640,7 @@ export default function SettingsPage() {
 
                   {/* New Password Field */}
                   <div>
-                    <label className="block text-[11px] font-bold text-ink-600 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-600 uppercase tracking-wider mb-1">
                       New Password
                     </label>
                     <div className="relative">
@@ -1639,12 +1649,12 @@ export default function SettingsPage() {
                         value={passwordForm.newPass}
                         onChange={(e) => setPasswordForm(prev => ({ ...prev, newPass: e.target.value }))}
                         placeholder="••••••••"
-                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/10 outline-none transition-all"
+                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 outline-none transition-all"
                       />
                       <button
                         type="button"
                         onClick={() => setShowNewPass(!showNewPass)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700 transition-colors p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-700 transition-colors p-1"
                         title={showNewPass ? "Hide password" : "Show password"}
                       >
                         {showNewPass ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1654,7 +1664,7 @@ export default function SettingsPage() {
 
                   {/* Confirm Password Field */}
                   <div>
-                    <label className="block text-[11px] font-bold text-ink-600 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-600 uppercase tracking-wider mb-1">
                       Confirm New Password
                     </label>
                     <div className="relative">
@@ -1663,12 +1673,12 @@ export default function SettingsPage() {
                         value={passwordForm.confirmPass}
                         onChange={(e) => setPasswordForm(prev => ({ ...prev, confirmPass: e.target.value }))}
                         placeholder="••••••••"
-                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-[#4A3AFF] focus:ring-2 focus:ring-[#4A3AFF]/10 outline-none transition-all"
+                        className="w-full pl-4 pr-12 py-3 bg-ink-50 border border-ink-200 rounded-xl text-[14px] font-medium focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 outline-none transition-all"
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPass(!showConfirmPass)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700 transition-colors p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-700 transition-colors p-1"
                         title={showConfirmPass ? "Hide password" : "Show password"}
                       >
                         {showConfirmPass ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1682,7 +1692,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => { setShowPasswordModal(false); setPasswordModalFeedback(null); setPasswordModalMode("normal"); }}
-                  className="flex-1 py-3 bg-ink-100 hover:bg-ink-200 text-ink-700 font-bold rounded-xl text-[14px] transition-colors"
+                  className="flex-1 py-3 bg-ink-100 hover:bg-ink-200 text-ink-700 font-semibold rounded-full text-[14px] transition-colors"
                 >
                   Cancel
                 </button>
@@ -1690,7 +1700,7 @@ export default function SettingsPage() {
                   type="button"
                   disabled={isUpdatingPassword}
                   onClick={passwordModalMode === "otp" ? handleResetWithOtpFromModal : handleUpdatePasswordSubmit}
-                  className="flex-1 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold rounded-xl text-[14px] shadow-md transition-all active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-full text-[14px] shadow-md transition-all active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isUpdatingPassword ? (
                     <>

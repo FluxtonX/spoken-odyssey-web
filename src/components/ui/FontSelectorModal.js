@@ -1,10 +1,14 @@
 "use client";
 
+import useEscapeKey from "@/hooks/useEscapeKey";
+
 import React, { useState, useMemo } from "react";
 import { X, Check } from "lucide-react";
 import { postFonts } from "@/data/postFonts";
 
 export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelect }) {
+  useEscapeKey(isOpen, onClose);
+
   const [activeTab, setActiveTab] = useState("All");
 
   const categories = ["All", "Serif", "Sans-Serif", "Handwriting", "Monospace", "Display", "Islamic/Arabic"];
@@ -27,7 +31,7 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
         {/* Header */}
         <header className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
           <div>
-            <h3 className="text-lg font-black text-[var(--ink)] dark:text-white">Select Font Style</h3>
+            <h3 className="text-lg font-semibold text-[var(--ink)]">Select Font Style</h3>
             <p className="text-xs font-semibold text-ink-500">Pick a typography for your text post</p>
           </div>
           <button
@@ -45,7 +49,7 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
             <button
               key={cat}
               onClick={() => setActiveTab(cat)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black whitespace-nowrap transition ${
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                 activeTab === cat
                   ? "bg-[var(--brand)] text-white shadow-sm"
                   : "bg-[var(--surface)] text-ink-600 hover:bg-[var(--surface-hover)] border border-[var(--border)]"
@@ -70,12 +74,12 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
                   }}
                   className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition ${
                     isSelected
-                      ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)] shadow-sm font-extrabold"
+                      ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)] shadow-sm font-semibold"
                       : "border-[var(--border)] bg-[var(--surface)] text-ink-700 hover:border-[var(--brand)]/50 hover:bg-[var(--surface-hover)]"
                   }`}
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-ink-400 mb-1">{font.category}</p>
+                    <p className="text-xs font-semibold text-ink-500 mb-1">{font.category}</p>
                     <p 
                       className="text-lg truncate leading-relaxed"
                       style={{ fontFamily: font.fontFamily }}
@@ -83,7 +87,7 @@ export default function FontSelectorModal({ isOpen, onClose, selectedId, onSelec
                       {font.id === "default" ? font.name : "preservation of memories"}
                     </p>
                     {font.id !== "default" && (
-                      <p className="text-[10px] text-ink-500 font-medium">{font.name}</p>
+                      <p className="text-[11px] text-ink-500 font-medium">{font.name}</p>
                     )}
                   </div>
 

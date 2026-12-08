@@ -4,7 +4,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Mail, Lock, User, RefreshCw, CheckCircle2, Eye, EyeOff } from "lucide-react";
+import { ChevronLeft, Mail, Lock, User, RefreshCw, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/layout/AuthLayout";
 import { useAuth } from "@/context/AuthProvider";
 import { getAuthErrorMessage } from "@/services/firebase";

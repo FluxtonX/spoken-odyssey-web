@@ -266,7 +266,7 @@ export default function VideoPlayer({
       {(!isPlaying || showControls) && (
         <button
           onClick={togglePlay}
-          className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/60 hover:bg-[#4A3AFF] text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all transform hover:scale-110 active:scale-95 z-20 cursor-pointer"
+          className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/60 hover:bg-brand-500 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all transform hover:scale-110 active:scale-95 z-20 cursor-pointer"
           aria-label={isPlaying ? "Pause" : "Play"}
         >
           {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1" />}
@@ -277,17 +277,17 @@ export default function VideoPlayer({
       {(hasPrev || hasNext) && showControls && (
         <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 flex items-center justify-between pointer-events-none z-20">
           {hasPrev ? (
-            <button
+            <button aria-label="Previous"
               onClick={onPrev}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-black/60 hover:bg-[#4A3AFF] text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer"
+              className="pointer-events-auto w-11 h-11 rounded-full bg-black/60 hover:bg-brand-500 text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer"
             >
               <ChevronLeft size={24} />
             </button>
           ) : <div />}
           {hasNext ? (
-            <button
+            <button aria-label="Next"
               onClick={onNext}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-black/60 hover:bg-[#4A3AFF] text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer"
+              className="pointer-events-auto w-11 h-11 rounded-full bg-black/60 hover:bg-brand-500 text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer"
             >
               <ChevronRight size={24} />
             </button>
@@ -306,7 +306,7 @@ export default function VideoPlayer({
           <div className="relative w-full h-1.5 bg-white/30 rounded-lg overflow-hidden">
             {/* Watched portion highlight */}
             <div 
-              className="absolute top-0 left-0 h-full bg-[#4A3AFF] transition-all duration-100"
+              className="absolute top-0 left-0 h-full bg-brand-500 transition-all duration-100"
               style={{ width: `${duration > 0 ? (currentTime / duration) * 100 : 0}%` }}
             />
             {/* Range input on top */}
@@ -338,7 +338,7 @@ export default function VideoPlayer({
           <div className="flex items-center gap-3">
             <button 
               onClick={togglePlay} 
-              className="hover:text-[#4A3AFF] transition cursor-pointer p-1"
+              className="hover:text-brand-500 transition cursor-pointer p-1"
               aria-label={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}
@@ -346,7 +346,7 @@ export default function VideoPlayer({
 
             <button 
               onClick={() => skipTime(-10)} 
-              className="hover:text-[#4A3AFF] transition cursor-pointer p-1 text-white/80 hover:text-white"
+              className="hover:text-brand-500 transition cursor-pointer p-1 text-white/80 hover:text-white"
               title="Rewind 10s"
             >
               <RotateCcw size={18} />
@@ -354,7 +354,7 @@ export default function VideoPlayer({
 
             <button 
               onClick={() => skipTime(10)} 
-              className="hover:text-[#4A3AFF] transition cursor-pointer p-1 text-white/80 hover:text-white"
+              className="hover:text-brand-500 transition cursor-pointer p-1 text-white/80 hover:text-white"
               title="Skip 10s"
             >
               <RotateCw size={18} />
@@ -362,13 +362,13 @@ export default function VideoPlayer({
 
             {/* Volume Control */}
             <div className="flex items-center gap-1.5 group/vol">
-              <button onClick={toggleMute} className="hover:text-[#4A3AFF] transition cursor-pointer p-1">
+              <button onClick={toggleMute} className="hover:text-brand-500 transition cursor-pointer p-1">
                 {isMuted || volume === 0 ? <VolumeX size={20} /> : <Volume2 size={20} />}
               </button>
               <div className="relative w-16 h-1.5 bg-white/30 rounded-lg overflow-hidden">
                 {/* Volume highlight */}
                 <div 
-                  className="absolute top-0 left-0 h-full bg-[#4A3AFF] transition-all duration-100"
+                  className="absolute top-0 left-0 h-full bg-brand-500 transition-all duration-100"
                   style={{ width: `${(isMuted ? 0 : volume) * 100}%` }}
                 />
                 {/* Volume input */}
@@ -383,7 +383,7 @@ export default function VideoPlayer({
                   style={{ zIndex: 10 }}
                 />
                 {/* Volume percentage indicator */}
-                <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-white bg-black/70 px-1.5 py-0.5 rounded opacity-0 group-hover/vol:opacity-100 transition-opacity whitespace-nowrap">
+                <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[11px] font-bold text-white bg-black/70 px-1.5 py-0.5 rounded opacity-0 group-hover/vol:opacity-100 transition-opacity whitespace-nowrap">
                   {Math.round((isMuted ? 0 : volume) * 100)}%
                 </span>
               </div>
@@ -410,7 +410,7 @@ export default function VideoPlayer({
 
               {showSpeedMenu && (
                 <div className="absolute right-0 bottom-full mb-2 w-32 bg-ink-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl py-2 z-50 animate-fade-in">
-                  <div className="px-3 py-1 text-[11px] font-bold text-ink-400 uppercase tracking-wider border-b border-white/10 mb-1">
+                  <div className="px-3 py-1 text-[11px] font-bold text-ink-500 uppercase tracking-wider border-b border-white/10 mb-1">
                     Speed
                   </div>
                   {speedOptions.map((speed) => (
@@ -418,7 +418,7 @@ export default function VideoPlayer({
                       key={speed}
                       onClick={() => handleSpeedChange(speed)}
                       className={`w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between transition cursor-pointer ${
-                        playbackSpeed === speed ? "text-[#4A3AFF] font-bold bg-white/10" : "text-white/80 hover:bg-white/5"
+                        playbackSpeed === speed ? "text-brand-500 font-bold bg-white/10" : "text-white/80 hover:bg-white/5"
                       }`}
                     >
                       <span>{speed}x</span>
@@ -432,7 +432,7 @@ export default function VideoPlayer({
             {/* Fullscreen Button */}
             <button 
               onClick={toggleFullscreen} 
-              className="hover:text-[#4A3AFF] transition cursor-pointer p-1 text-white/90"
+              className="hover:text-brand-500 transition cursor-pointer p-1 text-white/90"
               title="Toggle Fullscreen"
             >
               {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}

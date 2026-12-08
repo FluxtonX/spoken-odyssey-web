@@ -222,12 +222,6 @@
     box-shadow: var(--shadow-md);
   }
 
-  .dark .figma-card {
-    background: #12152B;
-    border-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
-  }
-
   /* Elevated settings/legacy card */
   .legacy-3d-card {
     background: linear-gradient(180deg, #FFFFFF 0%, #FBFBFE 100%);
@@ -237,10 +231,6 @@
     transition: all 0.35s var(--ease-out-expo);
   }
 
-  .dark .legacy-3d-card {
-    background: #12152B;
-    border-color: rgba(255, 255, 255, 0.08);
-  }
 
   .figma-card-dark {
     background:
@@ -285,6 +275,61 @@
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
+  }
+
+  /* ---------- Layout ---------- */
+
+  /* Filter/toolbar row on collection pages: sticks just below the app top bar (h-16),
+     bleeds to the page gutters so its frosted background spans the content width. */
+  .sticky-toolbar {
+    position: sticky;
+    top: 4rem;
+    z-index: 20;
+    margin-inline: -1rem;
+    padding: 0.75rem 1rem;
+    background: rgba(246, 247, 251, 0.86);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+  @media (min-width: 640px) {
+    .sticky-toolbar { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .sticky-toolbar { margin-inline: -2.5rem; padding-inline: 2.5rem; }
+  }
+
+  /* Page enter transition for the signed-in app.
+     fill-mode "backwards" applies the start frame before the animation and leaves NO transform
+     afterwards — a lingering transform would trap `position: fixed` dialogs inside the page. */
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .animate-page-in { animation: page-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+  /* Thin route-change progress bar at the very top of the viewport. */
+  @keyframes nav-progress-grow {
+    0% { transform: scaleX(0); }
+    20% { transform: scaleX(0.35); }
+    60% { transform: scaleX(0.7); }
+    100% { transform: scaleX(0.9); }
+  }
+  .nav-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 110;
+    height: 2.5px;
+    transform-origin: left;
+    background: var(--brand-gradient);
+    box-shadow: 0 0 10px rgba(74, 58, 255, 0.45);
+    pointer-events: none;
+  }
+  .nav-progress[data-state="loading"] { animation: nav-progress-grow 8s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
+  .nav-progress[data-state="done"] { transform: scaleX(1); opacity: 0; transition: transform 0.2s ease-out, opacity 0.35s ease 0.15s; }
+
+  /* Side panels on detail/settings pages: stick below the top bar on laptop. */
+  @media (min-width: 1024px) {
+    .sticky-panel { position: sticky; top: 5.5rem; align-self: start; }
   }
 
   /* ---------- Buttons ---------- */

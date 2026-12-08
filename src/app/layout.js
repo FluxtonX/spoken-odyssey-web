@@ -1,6 +1,5 @@
 import "./globals.css";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import NavBar from "@/components/navigation/NavBar";
 import LayoutShell from "@/components/layout/LayoutShell";
 import { AuthProvider } from "@/context/AuthProvider";
 import MfaVerificationModal from "@/components/modals/MfaVerificationModal";
@@ -52,10 +51,8 @@ export default function RootLayout({ children }) {
       <body className="antialiased bg-[var(--background)] font-sans">
         <AuthProvider>
           <MfaVerificationModal />
-          <LayoutShell>
-            <NavBar />
-            {children}
-          </LayoutShell>
+          {/* NavBar is rendered by LayoutShell itself, outside the animated page wrapper */}
+          <LayoutShell>{children}</LayoutShell>
         </AuthProvider>
       </body>
     </html>

@@ -6,19 +6,8 @@ import { useRouter } from "next/navigation";
 import { UserCheck, ChevronRight } from "lucide-react";
 import { normalizeMediaUrl } from "@/services/backend";
 
-// Known fallback connections map for legacy demo IDs
-const KNOWN_CONNECTIONS = {
-  "conn-sarah": { name: "Sarah Mitchell", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80", profession: "Family Circle" },
-  "sarah": { name: "Sarah Mitchell", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80", profession: "Family Circle" },
-  "conn-mum": { name: "Margaret Murphy", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80", profession: "Mother" },
-  "mum": { name: "Margaret Murphy", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80", profession: "Mother" },
-  "conn-robert": { name: "Robert Mitchell", avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=240&q=80", profession: "Legacy Custodian" },
-  "robert": { name: "Robert Mitchell", avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=240&q=80", profession: "Legacy Custodian" },
-  "conn-elena": { name: "Elena Rostova", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80", profession: "Product Designer" },
-  "elena": { name: "Elena Rostova", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80", profession: "Product Designer" },
-  "conn-ciaran": { name: "Ciarán Murphy", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80", profession: "Family Circle" },
-  "ciaran": { name: "Ciarán Murphy", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80", profession: "Family Circle" },
-};
+// Tagged people are resolved from real data only (no built-in sample directory).
+const KNOWN_CONNECTIONS = {};
 
 export default function TaggedMembersBadge({
   memory,
@@ -220,7 +209,7 @@ export default function TaggedMembersBadge({
         type="button"
         onClick={handleBadgeClick}
         aria-label={`${taggedUsers.length} tagged ${taggedUsers.length === 1 ? "member" : "members"}`}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3F2FF] dark:bg-[#1E1B4B]/90 text-[#4A3AFF] dark:text-[#A5B4FC] border border-[#DADDE9] dark:border-[#3A2AE6]/60 font-bold shrink-0 shadow-2xs hover:bg-[#E0E7FF] dark:hover:bg-[#312E81] hover:border-[#818CF8] transition-all duration-200 cursor-pointer select-none max-w-max ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-500 border border-ink-200 font-bold shrink-0 shadow-2xs hover:bg-brand-100 hover:border-brand-300 transition-all duration-200 cursor-pointer select-none max-w-max ${className}`}
       >
         {/* Avatars Container */}
         <div className="flex items-center shrink-0">
@@ -228,7 +217,7 @@ export default function TaggedMembersBadge({
           <img
             src={getAvatarUrl(firstUser)}
             alt={firstUserName || "Tagged Member"}
-            className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white dark:ring-ink-900 shrink-0 z-10 shadow-2xs"
+            className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white shrink-0 z-10 shadow-2xs"
           />
 
           {/* Avatar 2 (if multiple users) */}
@@ -236,7 +225,7 @@ export default function TaggedMembersBadge({
             <img
               src={getAvatarUrl(secondUser)}
               alt={secondUser.displayName || secondUser.name || "Tagged member"}
-              className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white dark:ring-ink-900 shrink-0 -ml-2.5 z-0 shadow-2xs"
+              className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full object-cover ring-1.5 ring-white shrink-0 -ml-2.5 z-0 shadow-2xs"
             />
           )}
         </div>
@@ -251,10 +240,10 @@ export default function TaggedMembersBadge({
       {showTooltip && popoverOpen && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="absolute right-0 top-full mt-2 z-50 min-w-[210px] max-w-[280px] bg-white dark:bg-[#1E2038] rounded-2xl shadow-xl border border-[#DADDE9] dark:border-[#3A2AE6]/60 p-2.5 animate-scale-up text-left"
+          className="absolute right-0 top-full mt-2 z-50 min-w-[210px] max-w-[280px] bg-white rounded-2xl shadow-xl border border-ink-200 p-2.5 animate-scale-up text-left"
         >
-          <div className="flex items-center gap-1.5 px-2 py-1 mb-1 border-b border-ink-100 dark:border-ink-800 text-[10px] font-extrabold uppercase tracking-wider text-ink-400 dark:text-ink-400">
-            <UserCheck size={12} className="text-[#4A3AFF]" />
+          <div className="flex items-center gap-1.5 px-2 py-1 mb-1 border-b border-ink-100 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
+            <UserCheck size={12} className="text-brand-500" />
             <span>Tagged People ({taggedUsers.length})</span>
           </div>
 
@@ -269,20 +258,20 @@ export default function TaggedMembersBadge({
                 <div
                   key={user.id || showName}
                   onClick={(e) => handleUserClick(e, user)}
-                  className="flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-[#F3F2FF] dark:hover:bg-[#2C2D54] transition-colors cursor-pointer group"
+                  className="flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-brand-50 transition-colors cursor-pointer group"
                 >
-                  <img src={avatar} alt={showName} className="w-7 h-7 rounded-full object-cover shrink-0 shadow-2xs border border-white dark:border-ink-800" />
+                  <img src={avatar} alt={showName} className="w-7 h-7 rounded-full object-cover shrink-0 shadow-2xs border border-white" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-ink-900 dark:text-white truncate group-hover:text-[#4A3AFF] transition-colors">
+                    <p className="text-xs font-bold text-ink-900 truncate group-hover:text-brand-500 transition-colors">
                       @{showName}
                     </p>
                     {relation && relation.toLowerCase() !== "family member" && (
-                      <p className="text-[10px] text-ink-400 dark:text-ink-400 truncate">
+                      <p className="text-[11px] text-ink-500 truncate">
                         {relation}
                       </p>
                     )}
                   </div>
-                  <ChevronRight size={13} className="text-ink-300 group-hover:text-[#4A3AFF] transition-colors shrink-0" />
+                  <ChevronRight size={13} className="text-ink-300 group-hover:text-brand-500 transition-colors shrink-0" />
                 </div>
               );
             })}

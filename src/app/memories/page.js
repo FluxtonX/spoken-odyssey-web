@@ -1,21 +1,21 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import DashboardHeader from "@/components/layout/DashboardHeader";
-import { Mic, FileText, Image as ImageIcon, Play, Pause, Plus, Search, Filter, LayoutGrid, List, Lock, Lightbulb, ArrowLeft, Film } from "lucide-react";
+import { Mic, FileText, Image as ImageIcon, Play, Plus, Search, LayoutGrid, List, Lock, Lightbulb, Film, Glasses, ChevronRight, ChevronDown, Award } from "lucide-react";
+import PageHeader from "@/components/ui/PageHeader";
+import Button from "@/components/ui/Button";
+import Tabs from "@/components/ui/Tabs";
+import EmptyState from "@/components/ui/EmptyState";
+import Skeleton from "@/components/ui/Skeleton";
 import clsx from "clsx";
 import { useAuth } from "@/context/AuthProvider";
 import { getMemoriesFromBackend, normalizeMediaUrl } from "@/services/backend";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { staggerContainer, fadeInUp } from "@/lib/animations";
 import VoicePlayer from "@/components/ui/VoicePlayer";
 import CardMediaSlider from "@/components/ui/CardMediaSlider";
 import TaggedMembersBadge from "@/components/ui/TaggedMembersBadge";
 import TimeCapsuleCountdown from "@/components/ui/TimeCapsuleCountdown";
 
 export default function MyArchive() {
-  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeType, setActiveType] = useState("All");
   const [activeYear, setActiveYear] = useState("All");
@@ -31,6 +31,13 @@ export default function MyArchive() {
 
   // Progressive Chunk Loading (12 items per batch)
   const [visibleCount, setVisibleCount] = useState(12);
+
+  // The shared top bar broadcasts its search text; filter this archive with it.
+  useEffect(() => {
+    const onDashboardSearch = (event) => setSearchQuery(event.detail || "");
+    window.addEventListener("dashboard:search", onDashboardSearch);
+    return () => window.removeEventListener("dashboard:search", onDashboardSearch);
+  }, []);
 
   useEffect(() => {
     setVisibleCount(12);
@@ -61,12 +68,12 @@ export default function MyArchive() {
 
   const formatDateSafely = (dateVal, memoryItem) => {
     if (!dateVal && memoryItem?.year) {
-      return `${memoryItem.month || "August"} ${memoryItem.year}`;
+      return memoryItem.month ? `${memoryItem.month} ${memoryItem.year}` : String(memoryItem.year);
     }
     if (!dateVal) return "Recent";
     const strVal = String(dateVal).trim();
     if (/^\d{4}$/.test(strVal)) {
-      return `${memoryItem?.month || "August"} ${strVal}`;
+      return memoryItem?.month ? `${memoryItem.month} ${strVal}` : strVal;
     }
     const d = new Date(dateVal);
     if (isNaN(d.getTime())) return strVal;
@@ -333,11 +340,11 @@ export default function MyArchive() {
 
   const getIconForType = (typeStr) => {
     const type = (typeStr || "").toLowerCase();
-    if (type === "voice" || type === "audio") return <Mic size={16} strokeWidth={2.5} className="text-[#f59e0b]" />;
-    if (type === "text" || type === "written") return <FileText size={16} strokeWidth={2.5} className="text-[#10b981]" />;
-    if (type === "thought") return <Lightbulb size={16} strokeWidth={2.5} className="text-[#8b5cf6]" />;
-    if (type === "photo" || type === "visual" || type === "image") return <ImageIcon size={16} strokeWidth={2.5} className="text-[#3b82f6]" />;
-    return <FileText size={16} strokeWidth={2.5} className="text-ink-400" />;
+    if (type === "voice" || type === "audio") return <Mic size={16} strokeWidth={2.5} className="text-amber-500" />;
+    if (type === "text" || type === "written") return <FileText size={16} strokeWidth={2.5} className="text-emerald-500" />;
+    if (type === "thought") return <Lightbulb size={16} strokeWidth={2.5} className="text-violet-500" />;
+    if (type === "photo" || type === "visual" || type === "image") return <ImageIcon size={16} strokeWidth={2.5} className="text-blue-500" />;
+    return <FileText size={16} strokeWidth={2.5} className="text-ink-500" />;
   };
 
   const getTypeLabel = (typeStr) => {
@@ -351,412 +358,380 @@ export default function MyArchive() {
 
   const getTypeColorClass = (typeStr) => {
     const type = (typeStr || "").toLowerCase();
-    if (type === "voice" || type === "audio") return "text-[#f59e0b]";
-    if (type === "text" || type === "written") return "text-[#10b981]";
-    if (type === "thought") return "text-[#8b5cf6]";
-    if (type === "photo" || type === "visual" || type === "image") return "text-[#3b82f6]";
+    if (type === "voice" || type === "audio") return "text-amber-500";
+    if (type === "text" || type === "written") return "text-emerald-500";
+    if (type === "thought") return "text-violet-500";
+    if (type === "photo" || type === "visual" || type === "image") return "text-blue-500";
     return "text-ink-500";
   };
 
-  return (
-    <div className="w-full relative min-h-screen">
-      <DashboardHeader onSearchChange={setSearchQuery} />
-      
-      <motion.div 
-        variants={staggerContainer}
-        initial="hidden"
-        animate="show"
-        className="w-full pb-24"
-      >
-        <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <div>
-            <button onClick={() => router.back()} className="flex items-center gap-1.5 text-ink-500 hover:text-ink-800 font-bold text-[13px] mb-4 transition-colors w-max">
-              <ArrowLeft size={16} strokeWidth={2.5} /> Back
-            </button>
-            <h1 className="mb-2 text-[34px] font-semibold leading-none tracking-[-0.035em] text-ink-900 md:text-[42px]">My <span className="font-display italic text-ink-500">Odyssey</span></h1>
-            <p className="text-ink-500 font-medium">
-              You have <span className="font-bold text-[var(--brand)]">{filteredMemories.length} memories</span> matching your criteria.
-            </p>
-          </div>
-          <button
-            onClick={openPublishModal}
-            className="btn-primary h-11 px-5 text-[14px]"
-          >
-            <Plus size={17} strokeWidth={2.4} />
-            <span>Add memory</span>
-          </button>
-        </motion.div>
+  const hasActiveFilters = activeType !== "All" || activeYear !== "All" || !!searchQuery;
+  const clearFilters = () => {
+    setSearchQuery("");
+    setActiveType("All");
+    setActiveYear("All");
+  };
 
-        {/* Filters & Toggles */}
-        <motion.div variants={fadeInUp} className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-10 w-full">
-          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-            {types.map((type) => (
+  return (
+    <div className="relative w-full pb-24 md:pb-8">
+      <PageHeader
+        eyebrow="Your archive"
+        title="My"
+        accent="Odyssey"
+        description={
+          isLoadingMemories
+            ? "Gathering your memories…"
+            : hasActiveFilters
+              ? `${filteredMemories.length} of ${userMemories.length} memories match your filters`
+              : `${userMemories.length} ${userMemories.length === 1 ? "memory" : "memories"} in your archive`
+        }
+        actions={
+          <Button icon={Plus} onClick={openPublishModal}>
+            Add memory
+          </Button>
+        }
+      />
+
+      {/* Toolbar: type tabs, then year / sort / view controls. Stacks on mobile, single row on laptop. */}
+      <div className="sticky-toolbar mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <Tabs
+          ariaLabel="Memory type"
+          items={types.map((type) => ({ id: type, label: type }))}
+          value={activeType}
+          onChange={setActiveType}
+        />
+
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+          <label className="relative flex h-10 w-full items-center sm:w-56">
+            <span className="sr-only">Search your memories</span>
+            <Search size={15} className="pointer-events-none absolute left-3.5 text-ink-500" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search memories…"
+              className="h-10 w-full rounded-full border border-ink-900/[0.08] bg-white pl-9 pr-3 text-[13.5px] text-ink-800 shadow-[var(--shadow-xs)] placeholder:text-ink-400 transition hover:border-ink-900/20 focus:border-brand-500/60 focus:outline-none focus:ring-4 focus:ring-brand-500/10"
+            />
+          </label>
+          <ToolbarSelect label="Year" value={activeYear} onChange={setActiveYear}>
+            {years.map((year) => (
+              <option key={year} value={year}>
+                {year === "All" ? "All years" : year}
+              </option>
+            ))}
+          </ToolbarSelect>
+
+          <ToolbarSelect label="Sort" value={sortOrder} onChange={setSortOrder}>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </ToolbarSelect>
+
+          <div
+            role="group"
+            aria-label="Layout"
+            className="flex h-10 shrink-0 items-center rounded-full border border-ink-900/[0.08] bg-white p-1 shadow-[var(--shadow-xs)]"
+          >
+            {[
+              { id: "grid", icon: LayoutGrid, label: "Grid view" },
+              { id: "list", icon: List, label: "List view" },
+            ].map(({ id, icon: Icon, label }) => (
               <button
-                key={type}
-                onClick={() => setActiveType(type)}
+                key={id}
+                type="button"
+                onClick={() => setViewMode(id)}
+                aria-label={label}
+                aria-pressed={viewMode === id}
                 className={clsx(
-                  "h-9 px-4 rounded-full text-[13px] font-medium transition-all whitespace-nowrap border",
-                  activeType === type
-                    ? "bg-ink-900 border-ink-900 text-white shadow-[0_6px_16px_-8px_rgba(11,14,36,0.6)]"
-                    : "bg-white border-ink-900/10 text-ink-600 hover:border-ink-900/25 hover:text-ink-900"
+                  "flex h-8 w-9 items-center justify-center rounded-full transition",
+                  viewMode === id ? "bg-ink-900 text-white" : "text-ink-500 hover:text-ink-900"
                 )}
               >
-                {type}
+                <Icon size={16} />
               </button>
             ))}
-            
-            <div className="h-6 w-px bg-[#DADDE9] mx-2 hidden sm:block"></div>
-
-            {years.map((year) => {
-              if (year === "All") return null;
-              return (
-                <button
-                  key={year}
-                  onClick={() => setActiveYear(year)}
-                  className={clsx(
-                    "h-9 px-4 rounded-full text-[13px] font-medium transition-all whitespace-nowrap border",
-                    activeYear === year
-                      ? "bg-ink-900 border-ink-900 text-white shadow-[0_6px_16px_-8px_rgba(11,14,36,0.6)]"
-                      : "bg-white border-ink-900/10 text-ink-600 hover:border-ink-900/25 hover:text-ink-900"
-                  )}
-                >
-                  {year}
-                </button>
-              );
-            })}
           </div>
+        </div>
+      </div>
 
-          {/* View & Sort Toggles */}
-          <div className="flex items-center gap-3 self-end lg:self-center w-full lg:w-auto justify-end">
-            <select
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              className="bg-white border border-[#DADDE9] text-ink-600 text-[14px] font-semibold rounded-[14px] px-4 py-2 focus:outline-none focus:border-[#4A3AFF] focus:ring-1 focus:ring-[#4A3AFF] transition-all cursor-pointer appearance-none pr-10 relative shadow-sm"
-              style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%236b7280\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'%3E%3C/path%3E%3C/svg%3E")', backgroundPosition: 'right 0.75rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.2em 1.2em' }}
-            >
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="emotion">By Emotion</option>
-              <option value="tag">By tag</option>
-            </select>
-
-            <div className="flex bg-[#4A3AFF] rounded-[14px] p-1 shadow-inner">
-              <button
-                onClick={() => setViewMode("grid")}
-                className={clsx(
-                  "p-1.5 rounded-lg transition-all",
-                  viewMode === "grid" ? "bg-white text-[#4A3AFF] shadow-sm" : "text-white/70 hover:text-white"
-                )}
-              >
-                <LayoutGrid size={18} />
-              </button>
-              <button
-                onClick={() => setViewMode("list")}
-                className={clsx(
-                  "p-1.5 rounded-lg transition-all",
-                  viewMode === "list" ? "bg-white text-[#4A3AFF] shadow-sm" : "text-white/70 hover:text-white"
-                )}
-              >
-                <List size={18} />
-              </button>
+      {/* Results */}
+      {isLoadingMemories && userMemories.length === 0 ? (
+        <div className="columns-1 gap-5 sm:columns-2 xl:columns-3">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="mb-5 break-inside-avoid overflow-hidden rounded-[20px] border border-ink-900/[0.06] bg-white">
+              {i % 2 === 0 && <Skeleton className="h-48 w-full rounded-none" />}
+              <div className="p-5">
+                <Skeleton className="h-3 w-24" />
+                <Skeleton className="mt-4 h-5 w-3/4" />
+                <Skeleton className="mt-3 h-3 w-full" />
+                <Skeleton className="mt-2 h-3 w-2/3" />
+              </div>
             </div>
-          </div>
-        </motion.div>
-
-        {/* Grid / List Results */}
-        {filteredMemories.length === 0 ? (
-          <motion.div variants={fadeInUp} className="w-full py-20 flex flex-col items-center justify-center border-2 border-dashed border-[#DADDE9]/50 rounded-[24px] bg-white/40">
-            <div className="w-16 h-16 bg-[#F5F6FA] rounded-full flex items-center justify-center text-[#4A3AFF] mb-4">
-              <Search size={28} />
-            </div>
-            <h3 className="text-xl font-bold text-ink-800 mb-2">No memories found</h3>
-            <p className="text-ink-500 text-center max-w-sm">Try adjusting your filters or search query, or publish a new memory.</p>
-            <button
-              onClick={() => {
-                setSearchQuery("");
-                setActiveType("All");
-                setActiveYear("All");
-              }}
-              className="mt-6 text-[#4A3AFF] font-bold hover:underline"
-            >
-              Clear all filters
-            </button>
-          </motion.div>
+          ))}
+        </div>
+      ) : filteredMemories.length === 0 ? (
+        hasActiveFilters ? (
+          <EmptyState
+            icon={Search}
+            title="No memories match your filters"
+            description="Try a different type or year, or clear the search to see your whole archive."
+            action={<Button variant="secondary" onClick={clearFilters}>Clear filters</Button>}
+          />
         ) : (
-          <motion.div 
-            variants={staggerContainer}
-            className={clsx(
-              viewMode === "grid" 
-                ? "columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 w-full block" 
-                : "flex flex-col w-full space-y-4"
-            )}
-          >
-            {filteredMemories.slice(0, visibleCount).map((memory) => {
-              const normType = (memory.type || "").toLowerCase();
-              const isVoice = normType === "voice" || normType === "audio" || !!memory.audioUrl || !!memory.audio;
-              
-              const mediaSources = isVoice ? { items: [], video: null, image: null } : getMemoryMediaSources(memory);
-              const coverImg = normalizeMediaUrl(mediaSources.image);
-              const coverVid = normalizeMediaUrl(mediaSources.video);
-
-              const isVideo = !isVoice && (normType === "video" || !!coverVid);
-              const isWritten = !isVideo && !isVoice && (normType === "written" || normType === "text" || normType === "thought" || normType === "milestone");
-
-              const hasMedia = !isVoice && (mediaSources.items?.length > 0 || !!coverImg || !!coverVid);
-              const dateStr = formatDateSafely(memory.date || memory.createdAt || memory.occurredAt);
-
-              const openView = () => window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { ...memory, date: dateStr } }));
-              
-              if (viewMode === "list") {
-                return (
-                  <motion.div 
-                    variants={fadeInUp}
-                    key={memory._id || memory.id} 
-                    onClick={openView}
-                    className="w-full flex items-center p-5 bg-[#F3F2FF]/60 backdrop-blur-md rounded-2xl border border-[#818CF8]/60 hover:bg-white transition-all cursor-pointer group shadow-sm"
-                  >
-                    <div className="flex items-center gap-5">
-                      <div className={clsx(
-                        "w-[52px] h-[52px] rounded-[18px] flex items-center justify-center shrink-0 border border-white/50 shadow-sm",
-                        isWritten ? "bg-[#d1fae5]" : 
-                        isVoice ? "bg-[#fef3c7]" : 
-                        isVideo ? "bg-[#fce7f3]" :
-                        "bg-[#e0e7ff]"
-                      )}>
-                        {isWritten ? <FileText size={22} strokeWidth={2.5} className="text-[#10b981]" /> :
-                         isVoice ? <Mic size={22} strokeWidth={2.5} className="text-[#f59e0b]" /> :
-                         isVideo ? <Film size={22} strokeWidth={2.5} className="text-[#ec4899]" /> :
-                         <ImageIcon size={22} strokeWidth={2.5} className="text-[#3b82f6]" />}
-                      </div>
-                      <div className="flex flex-col justify-center flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                          <div className="flex items-center gap-2 min-w-0">
-                            {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={14} className="text-ink-400 shrink-0" />}
-                            <h3 className="text-[16px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors truncate">{memory.title}</h3>
-                            {memory.deviceSource === "AI_GLASSES" && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
-                                👓 Glasses POV
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            {(memory.unlockAt || memory.isVaultLocked) && (
-                              <TimeCapsuleCountdown unlockAt={memory.unlockAt} />
-                            )}
-                            <TaggedMembersBadge memory={memory} />
-                          </div>
-                        </div>
-                        <span className="text-[13px] font-medium text-ink-500">{dateStr}</span>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              }
-
-              if (isVideo || hasMedia) {
-                return (
-                  <motion.div 
-                    variants={fadeInUp}
-                    key={memory._id || memory.id} 
-                    onClick={openView}
-                    className="figma-card overflow-hidden group break-inside-avoid cursor-pointer flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full mb-6"
-                  >
-                    {mediaSources.items.length > 0 && (
-                      <CardMediaSlider mediaItems={mediaSources.items} title={memory.title} />
+          <EmptyState
+            icon={Mic}
+            title="Your Odyssey starts here"
+            description="Record a voice note, upload photos or write a story — every memory you add appears in this archive."
+            action={<Button icon={Plus} onClick={openPublishModal}>Add your first memory</Button>}
+          />
+        )
+      ) : viewMode === "list" ? (
+        <div className="overflow-hidden rounded-[20px] border border-ink-900/[0.06] bg-white shadow-[var(--shadow-xs)]">
+          {filteredMemories.slice(0, visibleCount).map((memory, index) => {
+            const view = describeMemory(memory);
+            return (
+              <div
+                key={getMemoryId(memory) || index}
+                {...activate(() => openMemory(memory, view.dateStr))}
+                className={clsx(
+                  "group flex cursor-pointer items-center gap-3.5 px-4 py-3.5 outline-none transition hover:bg-ink-50/70 focus-visible:bg-ink-50 sm:gap-4 sm:px-5",
+                  index > 0 && "border-t border-ink-900/[0.06]"
+                )}
+              >
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                  {view.coverImg ? (
+                    <img src={view.coverImg} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    <span className={clsx("flex h-full w-full items-center justify-center", view.kind.tile)}>
+                      <view.kind.icon size={20} strokeWidth={1.8} />
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    {view.isPrivate && <Lock size={13} className="shrink-0 text-ink-500" aria-label="Private" />}
+                    <h3 className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink-900 transition-colors group-hover:text-brand-500">
+                      {memory.title || "Untitled memory"}
+                    </h3>
+                  </div>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[13px] text-ink-500">
+                    <view.kind.icon size={12} className="text-ink-500" aria-hidden="true" />
+                    {view.kind.label}
+                    <span className="text-ink-300">·</span>
+                    {view.dateStr}
+                    {view.isGlasses && (
+                      <>
+                        <span className="text-ink-300">·</span>
+                        <Glasses size={12} className="text-ink-500" aria-hidden="true" /> Glasses
+                      </>
                     )}
-                    <div className="p-6 md:p-8 flex flex-col justify-between grow">
-                      <div>
-                        <div className="flex justify-between items-start mb-4">
-                          <div className="flex items-center gap-3">
-                            <img 
-                              src={memory.ownerAvatarUrl || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop"} 
-                              alt={memory.ownerDisplayName || "Author"} 
-                              className="w-8 h-8 rounded-full object-cover border border-[#DADDE9]"
-                            />
-                            <div className="flex flex-col">
-                              <span className="font-bold text-[13px] text-ink-900 leading-tight">
-                                {memory.ownerDisplayName || "Author"}
-                              </span>
-                              <span className="text-[11px] text-ink-500 font-medium">{dateStr}</span>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-center gap-2 flex-wrap">
-                            {memory.deviceSource === "AI_GLASSES" && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shadow-xs">
-                                👓 Glasses POV
-                              </span>
-                            )}
-                            {isVideo ? (
-                              <>
-                                <Film size={16} strokeWidth={2.5} className="text-[#ec4899]" />
-                                <span className="text-[11px] font-bold uppercase tracking-widest text-[#ec4899]">VIDEO</span>
-                              </>
-                            ) : (
-                              <>
-                                <ImageIcon size={16} strokeWidth={2.5} className="text-[#3b82f6]" />
-                                <span className="text-[11px] font-bold uppercase tracking-widest text-[#3b82f6]">PHOTO</span>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                        <div className="flex items-start justify-between gap-2 mb-3">
-                          <h3 className="text-[22px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
-                          <TaggedMembersBadge memory={memory} />
-                        </div>
-                        {memory.description && <p className="text-ink-500 mb-6 line-clamp-2 text-[15px] leading-relaxed">{memory.description}</p>}
-                      </div>
-                      <div className="flex flex-wrap gap-2 mt-auto">
-                        {(memory.tags && memory.tags.length > 0 ? memory.tags : ['memory']).map((tag) => (
-                          <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-ink-500">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              }
+                  </p>
+                </div>
+                <div className="hidden shrink-0 items-center gap-2 sm:flex">
+                  {(memory.unlockAt || memory.isVaultLocked) && <TimeCapsuleCountdown unlockAt={memory.unlockAt} />}
+                  <TaggedMembersBadge memory={memory} />
+                </div>
+                <ChevronRight size={16} className="shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-ink-600" />
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="columns-1 gap-5 sm:columns-2 xl:columns-3">
+          {filteredMemories.slice(0, visibleCount).map((memory, index) => {
+            const view = describeMemory(memory);
+            const tags = (memory.tags || []).filter(Boolean);
+            return (
+              <article
+                key={getMemoryId(memory) || index}
+                {...activate(() => openMemory(memory, view.dateStr))}
+                className="group mb-5 flex cursor-pointer break-inside-avoid flex-col overflow-hidden rounded-[20px] border border-ink-900/[0.06] bg-white shadow-[var(--shadow-xs)] outline-none transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] focus-visible:ring-2 focus-visible:ring-brand-500/40"
+              >
+                {/* Media */}
+                {view.mediaItems.length > 0 ? (
+                  <CardMediaSlider mediaItems={view.mediaItems} title={memory.title} />
+                ) : view.coverVid ? (
+                  <div className="relative aspect-video w-full bg-ink-900">
+                    <video src={view.coverVid} className="h-full w-full object-cover opacity-80" preload="metadata" />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-ink-900 shadow-lg">
+                        <Play size={20} fill="currentColor" className="ml-0.5" />
+                      </span>
+                    </span>
+                  </div>
+                ) : null}
 
-              if (isVoice) {
-                return (
-                  <motion.div 
-                    variants={fadeInUp}
-                    key={memory._id || memory.id} 
-                    onClick={openView}
-                    className="figma-card p-6 md:p-8 flex flex-col justify-between break-inside-avoid cursor-pointer hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full mb-6"
+                {/* Body */}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className={clsx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold", view.kind.chip)}>
+                      <view.kind.icon size={12} strokeWidth={2.2} aria-hidden="true" />
+                      {view.kind.label}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-[12.5px] text-ink-500">
+                      {view.isPrivate && <Lock size={12} className="text-ink-500" aria-label="Private" />}
+                      {view.dateStr}
+                    </span>
+                  </div>
+
+                  {(view.isGlasses || memory.unlockAt || memory.isVaultLocked) && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      {view.isGlasses && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[11.5px] font-medium text-brand-700">
+                          <Glasses size={12} aria-hidden="true" /> Glasses POV
+                        </span>
+                      )}
+                      {(memory.unlockAt || memory.isVaultLocked) && <TimeCapsuleCountdown unlockAt={memory.unlockAt} />}
+                    </div>
+                  )}
+
+                  <h3
+                    className={clsx(
+                      "mt-3.5 text-[18px] font-semibold leading-snug tracking-[-0.02em] text-ink-900 transition-colors group-hover:text-brand-500",
+                      view.isWritten && !view.hasMedia && "font-display text-[22px] font-normal leading-[1.25]"
+                    )}
                   >
-                    <div>
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {memory.deviceSource === "AI_GLASSES" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shadow-xs">
-                              👓 Glasses POV
-                            </span>
-                          )}
-                          <div className="flex items-center gap-1.5 text-[#f59e0b]">
-                            <Mic size={16} strokeWidth={2.5} />
-                            <span className="text-[11px] font-bold uppercase tracking-widest text-[#f59e0b]">VOICE</span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-ink-500" />}
-                          <span className="text-xs font-semibold text-ink-500">{dateStr}</span>
-                        </div>
-                      </div>
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <h3 className="text-[22px] font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
-                        <TaggedMembersBadge memory={memory} />
-                      </div>
-                      <p className="text-ink-500 mb-6 line-clamp-2 text-[15px] leading-relaxed">
-                        {memory.description || "No transcript available for this voice memory."}
-                      </p>
-                    </div>
+                    {memory.title || "Untitled memory"}
+                  </h3>
 
-                    <div className="mb-6 w-full" onClick={(e) => e.stopPropagation()}>
+                  {(memory.description || view.isVoice) && (
+                    <p className={clsx("mt-2 text-[14.5px] leading-relaxed text-ink-500", view.isWritten && !view.hasMedia ? "line-clamp-5" : "line-clamp-3")}>
+                      {memory.description || "No transcript yet for this voice memory."}
+                    </p>
+                  )}
+
+                  {view.isVoice && (
+                    <div className="mt-4" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                       <VoicePlayer memory={memory} />
                     </div>
-
-                    <div className="flex flex-wrap gap-2 mt-auto">
-                      {(memory.tags && memory.tags.length > 0 ? memory.tags : ['memory']).map((tag) => (
-                        <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-ink-500">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                );
-              }
-
-              return (
-                <motion.div 
-                  variants={fadeInUp}
-                  key={memory._id || memory.id} 
-                  onClick={openView}
-                  className="figma-card overflow-hidden group break-inside-avoid cursor-pointer flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full mb-6"
-                >
-                  {hasMedia && (
-                    <div className="bg-ink-900 relative overflow-hidden h-56 w-full shrink-0">
-                      {coverImg ? (
-                        <img 
-                          src={coverImg} 
-                          alt={memory.title || "Memory cover"} 
-                          onError={(e) => {
-                            e.currentTarget.style.display = "none";
-                          }}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-                        />
-                      ) : coverVid ? (
-                        <div className="relative w-full h-full">
-                          <video src={coverVid} className="w-full h-full object-cover opacity-80" />
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-12 h-12 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-md">
-                              <Play size={22} fill="currentColor" className="ml-0.5" />
-                            </div>
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
                   )}
-                  
-                  <div className="p-6 md:p-7 flex flex-col justify-between flex-1">
-                    <div>
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {memory.deviceSource === "AI_GLASSES" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 shadow-xs">
-                              👓 Glasses POV
-                            </span>
-                          )}
-                          {getIconForType(memory.type)}
-                          <span className={clsx("text-[12px] font-bold tracking-wide", getTypeColorClass(memory.type))}>
-                            {getTypeLabel(memory.type)}
-                          </span>
-                        </div>
-                        <div className="flex flex-col items-end gap-1">
-                          {(memory.unlockAt || memory.isVaultLocked) && (
-                            <TimeCapsuleCountdown unlockAt={memory.unlockAt} />
-                          )}
-                          <div className="flex items-center gap-1.5">
-                            {(memory.privacy === "Private" || memory.visibility === "Private") && <Lock size={12} className="text-ink-500" />}
-                            <span className="text-[13px] font-bold text-ink-700">{dateStr}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <h3 className="text-xl font-bold text-ink-900 group-hover:text-[#4A3AFF] transition-colors tracking-tight leading-snug">{memory.title}</h3>
-                        <TaggedMembersBadge memory={memory} />
-                      </div>
-                      <p className="text-ink-500 mb-6 text-[15px] leading-relaxed line-clamp-3">
-                        {memory.description}
-                      </p>
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-2 mt-auto">
-                      {(memory.tags && memory.tags.length > 0 ? memory.tags : ['memory']).map((tag) => (
-                        <span key={tag} className="px-3 py-1 bg-white border border-[#E5E7EB] rounded-full text-[11px] font-semibold text-ink-500">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        )}
 
-        {visibleCount < filteredMemories.length && (
-          <div className="w-full pt-8 flex justify-center">
-            <button
-              onClick={() => setVisibleCount((prev) => prev + 12)}
-              className="px-8 py-3 rounded-full bg-[#F3F2FF] text-[#4A3AFF] font-bold text-sm border border-[#DADDE9] hover:bg-[#4A3AFF] hover:text-white transition-all shadow-sm"
-            >
-              Load More Memories ({filteredMemories.length - visibleCount} remaining)
-            </button>
-          </div>
-        )}
-      </motion.div>
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink-900/[0.06] pt-4">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <AuthorAvatar name={memory.ownerDisplayName} src={memory.ownerAvatarUrl} />
+                      {tags.length > 0 ? (
+                        <div className="flex min-w-0 flex-wrap gap-1.5">
+                          {tags.slice(0, 2).map((tag) => (
+                            <span key={tag} className="max-w-[120px] truncate rounded-full bg-ink-50 px-2.5 py-0.5 text-[11.5px] font-medium text-ink-600">
+                              #{tag}
+                            </span>
+                          ))}
+                          {tags.length > 2 && <span className="text-[11.5px] font-medium text-ink-500">+{tags.length - 2}</span>}
+                        </div>
+                      ) : (
+                        <span className="truncate text-[12.5px] text-ink-500">{memory.ownerDisplayName || "You"}</span>
+                      )}
+                    </div>
+                    <TaggedMembersBadge memory={memory} />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {visibleCount < filteredMemories.length && (
+        <div className="flex justify-center pt-4">
+          <Button variant="secondary" onClick={() => setVisibleCount((prev) => prev + 12)}>
+            Show more ({filteredMemories.length - visibleCount} remaining)
+          </Button>
+        </div>
+      )}
     </div>
+  );
+
+  // --- render helpers (hoisted function declarations; no state) ---
+
+  function describeMemory(memory) {
+    const normType = (memory.type || "").toLowerCase();
+    const isVoice = normType === "voice" || normType === "audio" || !!memory.audioUrl || !!memory.audio;
+    const sources = isVoice ? { items: [], video: null, image: null } : getMemoryMediaSources(memory);
+    const coverImg = normalizeMediaUrl(sources.image);
+    const coverVid = normalizeMediaUrl(sources.video);
+    const isVideo = !isVoice && (normType === "video" || !!coverVid);
+    const isWritten = !isVideo && !isVoice && ["written", "text", "thought", "milestone"].includes(normType);
+    const hasMedia = !isVoice && (sources.items?.length > 0 || !!coverImg || !!coverVid);
+
+    let kind = KINDS.photo;
+    if (isVoice) kind = KINDS.voice;
+    else if (isVideo) kind = KINDS.video;
+    else if (normType === "milestone") kind = KINDS.milestone;
+    else if (normType === "thought") kind = KINDS.thought;
+    else if (isWritten) kind = KINDS.written;
+
+    return {
+      kind,
+      isVoice,
+      isVideo,
+      isWritten,
+      hasMedia,
+      coverImg,
+      coverVid,
+      mediaItems: sources.items || [],
+      isPrivate: memory.privacy === "Private" || memory.visibility === "Private",
+      isGlasses: memory.deviceSource === "AI_GLASSES",
+      dateStr: formatDateSafely(memory.date || memory.createdAt || memory.occurredAt),
+    };
+  }
+
+  function openMemory(memory, dateStr) {
+    window.dispatchEvent(new CustomEvent("openMemoryView", { detail: { ...memory, date: dateStr } }));
+  }
+}
+
+// Visual language for each memory type: label, icon, chip colours and list-tile colours.
+const KINDS = {
+  voice: { label: "Voice", icon: Mic, chip: "bg-amber-50 text-amber-700", tile: "bg-ink-900 text-white" },
+  video: { label: "Video", icon: Film, chip: "bg-pink-50 text-pink-600", tile: "bg-pink-50 text-pink-500" },
+  photo: { label: "Photo", icon: ImageIcon, chip: "bg-blue-50 text-blue-600", tile: "bg-blue-50 text-blue-500" },
+  written: { label: "Written", icon: FileText, chip: "bg-emerald-50 text-emerald-700", tile: "bg-[#FBF7F0] text-amber-700" },
+  thought: { label: "Thought", icon: Lightbulb, chip: "bg-violet-50 text-violet-600", tile: "bg-violet-50 text-violet-500" },
+  milestone: { label: "Milestone", icon: Award, chip: "bg-amber-50 text-amber-700", tile: "bg-[#FDEFD3] text-amber-700" },
+};
+
+// Makes a non-button element keyboard-activatable (Enter / Space) like a button.
+function activate(onActivate) {
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick: onActivate,
+    onKeyDown: (event) => {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        onActivate();
+      }
+    },
+  };
+}
+
+function AuthorAvatar({ name, src }) {
+  const initial = String(name || "Y").trim().charAt(0).toUpperCase() || "Y";
+  const normalized = src ? normalizeMediaUrl(src) : null;
+  return normalized ? (
+    <img src={normalized} alt={name || "Author"} className="h-7 w-7 shrink-0 rounded-full object-cover ring-2 ring-white" />
+  ) : (
+    <span
+      aria-hidden="true"
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-violet text-[11.5px] font-semibold text-white"
+    >
+      {initial}
+    </span>
+  );
+}
+
+function ToolbarSelect({ label, value, onChange, children }) {
+  return (
+    <label className="relative flex h-10 min-w-0 flex-1 items-center sm:flex-none">
+      <span className="sr-only">{label}</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-10 w-full min-w-0 cursor-pointer appearance-none rounded-full border border-ink-900/[0.08] bg-white pl-4 pr-9 text-[13.5px] font-medium text-ink-700 shadow-[var(--shadow-xs)] transition hover:border-ink-900/20 focus:border-brand-500/60 focus:outline-none focus:ring-4 focus:ring-brand-500/10"
+      >
+        {children}
+      </select>
+      <ChevronDown size={15} className="pointer-events-none absolute right-3 text-ink-500" aria-hidden="true" />
+    </label>
   );
 }

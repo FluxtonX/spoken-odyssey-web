@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import DashboardHeader from "@/components/layout/DashboardHeader";
 import WavesBackground from "@/components/layout/WavesBackground";
 import { Sparkles, Mic, Clock, PenLine, Award, Calendar, TrendingUp, RotateCcw, Star, Heart, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp, fadeInScale } from "@/lib/animations";
 import { useAuth } from "@/context/AuthProvider";
 import { getUserInsightsFromBackend, getMemoriesFromBackend } from "@/services/backend";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 import { computeUserInsights } from "@/lib/insightsEngine";
 
 export default function InsightsPage() {
@@ -91,10 +91,7 @@ export default function InsightsPage() {
 
   if (isLoading || !insightsData) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)]">
-        <Loader2 className="animate-spin text-[#4A3AFF] mb-3" size={36} />
-        <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">Generating live archive insights...</span>
-      </div>
+      <PageSkeleton label="Loading insights" />
     );
   }
 
@@ -148,47 +145,44 @@ export default function InsightsPage() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="w-full relative pb-24 min-h-screen"
+        className="relative w-full"
       >
-        <DashboardHeader />
 
-        <div className="w-full mt-2 md:mt-6">
+        <div className="w-full">
           {/* Header Section */}
-          <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
+          <motion.div variants={fadeInUp} className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-2">
-                <Sparkles className="text-[#4A3AFF]" size={28} strokeWidth={2.5} />
-                <h1 className="text-[32px] md:text-[36px] font-bold text-ink-900 tracking-tight leading-tight">Archive Insights</h1>
-              </div>
-              <p className="text-ink-600 font-medium text-[16px] pl-10">
+              <p className="eyebrow mb-2">Your story in numbers</p>
+              <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-900 sm:text-[36px]">Insights</h1>
+              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-500">
                 Patterns, themes, and reflections drawn from {stats.totalMemories} memories
               </p>
             </div>
 
             {/* Legacy Score Card */}
             <motion.div variants={fadeInScale} className="bg-gradient-to-br from-[#7B61FF] to-[#5A3FF0] rounded-[24px] px-8 py-5 text-white shadow-[0_16px_40px_rgba(90,63,240,0.4)] transform transition-transform hover:scale-105 flex flex-col items-center justify-center min-w-[200px]">
-              <span className="text-[12px] font-bold uppercase tracking-widest opacity-80 mb-1">Legacy Score</span>
-              <span className="text-[42px] font-black leading-none mb-1">{legacyScore}</span>
+              <span className="text-[12px] font-semibold uppercase tracking-widest opacity-80 mb-1">Legacy Score</span>
+              <span className="text-[42px] font-semibold leading-none mb-1">{legacyScore}</span>
               <span className="text-[12px] font-medium bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm">Archive Health ↑</span>
             </motion.div>
           </motion.div>
 
           {/* Life Summary Card */}
-          <motion.div variants={fadeInUp} className="relative overflow-hidden bg-gradient-to-br from-[#8C76FF] via-[#7050FF] to-[#5B3EE8] rounded-[24px] p-8 md:p-10 shadow-[0_16px_50px_rgba(91,62,232,0.3)] mb-8">
+          <motion.div variants={fadeInUp} className="relative overflow-hidden bg-gradient-to-br from-[#8C76FF] via-[#7050FF] to-brand-600 rounded-[24px] p-8 md:p-10 shadow-[0_16px_50px_rgba(91,62,232,0.3)] mb-8">
             <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4"></div>
 
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-6">
                 <Sparkles size={16} className="text-white/80" />
-                <span className="text-[12px] font-bold tracking-widest text-white/80 uppercase">Personal Archive Reflection</span>
+                <span className="text-[12px] font-semibold tracking-widest text-white/80 uppercase">Personal Archive Reflection</span>
               </div>
               <p className="text-[19px] md:text-[22px] font-medium text-white leading-relaxed italic mb-8 max-w-4xl">
                 "{lifeSummary}"
               </p>
               <div className="flex flex-wrap gap-3">
                 {lifeThemes.slice(0, 5).map((theme) => (
-                  <span key={theme.name} className="bg-white/95 text-[#5B3EE8] px-4 py-1.5 rounded-full text-[14px] font-bold shadow-sm">
+                  <span key={theme.name} className="bg-white/95 text-brand-600 px-4 py-1.5 rounded-full text-[14px] font-semibold shadow-sm">
                     {theme.name} ({theme.value}%)
                   </span>
                 ))}
@@ -197,10 +191,10 @@ export default function InsightsPage() {
           </motion.div>
 
           {/* Charts Row */}
-          <motion.div variants={staggerContainer} className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-6 mb-8 xl:grid-cols-2 xl:gap-8">
             {/* Life Themes Donut */}
             <motion.div variants={fadeInUp} className={`${card3DStyle} p-8 flex flex-col`}>
-              <h2 className="font-bold text-[18px] text-ink-900 mb-1">Life Themes</h2>
+              <h2 className="font-semibold text-[18px] text-ink-900 mb-1">Life Themes</h2>
               <p className="text-[14px] font-medium text-ink-500 mb-8">Distribution across your archive</p>
 
               <div className="flex-1 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -229,8 +223,8 @@ export default function InsightsPage() {
                     })}
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-white rounded-full m-[22px] shadow-[inset_0_4px_10px_rgba(0,0,0,0.05)]">
-                    <span className="text-[28px] font-black text-ink-900 leading-none">{stats.totalMemories}</span>
-                    <span className="text-[12px] font-bold text-ink-500">memories</span>
+                    <span className="text-[28px] font-semibold text-ink-900 leading-none">{stats.totalMemories}</span>
+                    <span className="text-[12px] font-semibold text-ink-500">memories</span>
                   </div>
                 </div>
 
@@ -242,7 +236,7 @@ export default function InsightsPage() {
                         <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: theme.color }}></span>
                         <span className="text-[14px] font-medium text-ink-700">{theme.name}</span>
                       </div>
-                      <span className="text-[14px] font-bold text-ink-900">{theme.value}%</span>
+                      <span className="text-[14px] font-semibold text-ink-900">{theme.value}%</span>
                     </div>
                   ))}
                 </div>
@@ -251,7 +245,7 @@ export default function InsightsPage() {
 
             {/* Emotional Landscape Line Chart */}
             <motion.div variants={fadeInUp} className={`${card3DStyle} p-8 flex flex-col`}>
-              <h2 className="font-bold text-[18px] text-ink-900 mb-1">Emotional Landscape</h2>
+              <h2 className="font-semibold text-[18px] text-ink-900 mb-1">Emotional Landscape</h2>
               <p className="text-[14px] font-medium text-ink-500 mb-6">Emotional texture of your memories, month by month</p>
 
               <div className="flex-1 w-full relative">
@@ -280,19 +274,19 @@ export default function InsightsPage() {
                 {/* Line Chart Legend */}
                 <div className="flex items-center gap-6 mt-4 ml-8">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-0.5 bg-[#10B981]"></span>
+                    <span className="w-4 h-0.5 bg-emerald-500"></span>
                     <span className="text-[12px] font-medium text-ink-500">Joy</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-0.5 bg-[#4A3AFF]"></span>
+                    <span className="w-4 h-0.5 bg-brand-500"></span>
                     <span className="text-[12px] font-medium text-ink-500">Reflection</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-0.5 bg-[#F59E0B]"></span>
+                    <span className="w-4 h-0.5 bg-amber-500"></span>
                     <span className="text-[12px] font-medium text-ink-500">Gratitude</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-0.5 border-t-2 border-dashed border-[#EF4444]"></span>
+                    <span className="w-4 h-0.5 border-t-2 border-dashed border-red-500"></span>
                     <span className="text-[12px] font-medium text-ink-500">Melancholy</span>
                   </div>
                 </div>
@@ -301,20 +295,20 @@ export default function InsightsPage() {
           </motion.div>
 
           {/* Stat Icons Row */}
-          <motion.div variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 mb-8">
+          <motion.div variants={staggerContainer} className="grid grid-cols-2 gap-4 mb-8 sm:grid-cols-3 xl:grid-cols-5 xl:gap-6">
             {statsList.map((stat, i) => (
               <motion.div variants={fadeInUp} key={i} className={`${card3DStyle} p-6 flex flex-col items-center justify-center text-center`}>
-                <div className="w-14 h-14 rounded-full bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-4 shadow-sm border border-[#DADDE9]/50">
+                <div className="w-14 h-14 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center mb-4 shadow-sm border border-ink-200/50">
                   <stat.icon size={24} strokeWidth={2} />
                 </div>
-                <span className="text-[28px] font-black text-ink-900 leading-none mb-1">{stat.value}</span>
+                <span className="text-[28px] font-semibold text-ink-900 leading-none mb-1">{stat.value}</span>
                 <span className="text-[12px] font-medium text-ink-500">{stat.label}</span>
               </motion.div>
             ))}
           </motion.div>
 
           {/* Insights Cards */}
-          <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-5 mb-8 sm:grid-cols-2 xl:grid-cols-3">
             {insights.map((item, i) => {
               const IconComp = item.icon === "RotateCcw" ? RotateCcw : item.icon === "Star" ? Star : TrendingUp;
               return (
@@ -322,7 +316,7 @@ export default function InsightsPage() {
                   <div className="w-10 h-10 rounded-full bg-ink-50 flex items-center justify-center mb-4 border border-ink-200 shadow-sm">
                     <IconComp size={18} strokeWidth={2.5} className={item.iconColor} />
                   </div>
-                  <h3 className="font-bold text-[16px] text-ink-900 mb-2">{item.title}</h3>
+                  <h3 className="font-semibold text-[16px] text-ink-900 mb-2">{item.title}</h3>
                   <p className="text-[14px] font-medium text-ink-500 leading-relaxed">{item.desc}</p>
                 </motion.div>
               );
@@ -331,58 +325,58 @@ export default function InsightsPage() {
 
           {/* Most Common Themes (Word Cloud) */}
           <motion.div variants={fadeInUp} className={`${card3DStyle} p-8 mb-8`}>
-            <h2 className="font-bold text-[18px] text-ink-900 mb-6">Most Common Themes</h2>
+            <h2 className="font-semibold text-[18px] text-ink-900 mb-6">Most Common Themes</h2>
             {wordCloud.length > 0 ? (
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-3">
                 {wordCloud.map((item, i) => {
                   const tagColors = [
-                    "text-[#4A3AFF]",
+                    "text-brand-500",
                     "text-[#D97706]",
                     "text-[#65A30D]",
                     "text-[#7C3AED]",
                     "text-[#84CC16]",
-                    "text-[#8B5CF6]",
+                    "text-violet-500",
                     "text-[#059669]",
                     "text-[#6D28D9]",
                   ];
                   const color = tagColors[i % tagColors.length];
                   return (
-                    <span key={item.text} style={{ fontSize: `${item.weight}px` }} className={`font-black ${color}`}>
+                    <span key={item.text} style={{ fontSize: `${item.weight}px` }} className={`font-semibold ${color}`}>
                       #{item.text}
                     </span>
                   );
                 })}
               </div>
             ) : (
-              <p className="text-sm text-ink-400 font-medium">Add tags to your memories to generate your personal theme cloud.</p>
+              <p className="text-sm text-ink-500 font-medium">Add tags to your memories to generate your personal theme cloud.</p>
             )}
           </motion.div>
 
           {/* People in your archive */}
           <motion.div variants={fadeInUp} className={`${card3DStyle} p-8`}>
             <div className="flex items-center gap-2 mb-6">
-              <Heart size={18} className="text-[#EF4444]" />
-              <h2 className="font-bold text-[18px] text-ink-900">People in your archive</h2>
+              <Heart size={18} className="text-red-500" />
+              <h2 className="font-semibold text-[18px] text-ink-900">People in your archive</h2>
             </div>
 
             {peopleInArchive.length > 0 ? (
               <div className="flex overflow-x-auto pb-4 gap-4 md:gap-8 hide-scrollbar">
                 {peopleInArchive.map((person, i) => (
                   <div key={i} className="flex flex-col items-center shrink-0 min-w-[100px] bg-white p-4 rounded-[20px] border border-ink-100 shadow-sm hover:shadow-md transition-shadow">
-                    <div className={`w-14 h-14 rounded-full ${person.bg} text-white flex items-center justify-center text-[20px] font-bold mb-3 shadow-md overflow-hidden`}>
+                    <div className={`w-14 h-14 rounded-full ${person.bg} text-white flex items-center justify-center text-[20px] font-semibold mb-3 shadow-md overflow-hidden`}>
                       {person.avatar ? (
                         <img src={person.avatar} alt={person.name} className="w-full h-full object-cover" />
                       ) : (
                         person.name.charAt(0)
                       )}
                     </div>
-                    <span className="font-bold text-[15px] text-ink-900 mb-0.5">{person.name}</span>
+                    <span className="font-semibold text-[15px] text-ink-900 mb-0.5">{person.name}</span>
                     <span className="text-[12px] font-medium text-ink-500">{person.count}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-ink-400 font-medium">Tag family members in your memories to see their connections here.</p>
+              <p className="text-sm text-ink-500 font-medium">Tag family members in your memories to see their connections here.</p>
             )}
           </motion.div>
         </div>

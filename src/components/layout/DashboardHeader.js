@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, ChevronRight, Search, Loader2, BookOpen, Image as ImageIcon, User, X, Sparkles, CalendarDays } from "lucide-react";
+import { Bell, ChevronRight, Menu, Search, Loader2, BookOpen, Image as ImageIcon, User, X, Sparkles, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/context/AuthProvider";
@@ -15,8 +15,9 @@ import {
   markNotificationAsRead,
   markAllNotificationsAsRead
 } from "@/services/backend";
-import { memories as mockMemories } from "@/data/mockApp";
-import HighlightText from "@/components/ui/HighlightText";
+import { usePathname } from "next/navigation";
+import { openCommandPalette } from "@/components/layout/CommandPalette";
+import { openSidebarDrawer } from "@/components/navigation/NavBar";
 import { io } from "socket.io-client";
 
 const formatSearchDate = (dateString) => {
@@ -46,8 +47,24 @@ const formatSearchDate = (dateString) => {
   });
 };
 
-export default function DashboardHeader({ onSearchChange }) {
+// Page name shown in the top bar, matched by path prefix (most specific first).
+const PAGE_TITLES = [
+  ["/settings/security", "Security"], ["/settings", "Settings"], ["/family-historian", "AI Historian"],
+  ["/family/albums", "Family album"], ["/family", "Family"], ["/memories/", "Memory"], ["/memories", "Odyssey"],
+  ["/albums/", "Album"], ["/albums", "Albums"], ["/people/", "Profile"], ["/profile", "Profile"],
+  ["/home", "Home"], ["/discover", "Discover"], ["/timeline", "Timeline"], ["/insights", "Insights"],
+  ["/then-now", "Then & Now"], ["/notifications", "Notifications"], ["/followers", "Followers"],
+  ["/search", "Search"], ["/subscription", "Subscription"], ["/support", "Support"], ["/record", "New memory"],
+];
+
+export default function DashboardHeader() {
   const router = useRouter();
+  const pathname = usePathname();
+  const pageTitle = (PAGE_TITLES.find(([prefix]) => pathname?.startsWith(prefix)) || [null, "Spoken Odyssey"])[1];
+  // The top bar only renders client-side (after auth loads), so reading navigator here is safe.
+  const [shortcutLabel] = useState(() =>
+    typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K"
+  );
   const { profile, firebaseUser, logout, getToken, isAuthenticated } = useAuth();
   
   const [userProfile, setUserProfile] = useState(null);
@@ -57,12 +74,6 @@ export default function DashboardHeader({ onSearchChange }) {
   const rawAvatar = profile?.avatarUrl || profile?.avatar || profile?.photoURL || profile?.image || userProfile?.avatar;
   const userAvatar = rawAvatar ? normalizeMediaUrl(rawAvatar) : `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=4A3AFF&color=fff`;
   
-  // Search & Auto-complete States
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState({ memories: [], albums: [], people: [] });
-  const [isSearching, setIsSearching] = useState(false);
-  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
-
   // Dropdown States & Real Notifications Data
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -71,14 +82,12 @@ export default function DashboardHeader({ onSearchChange }) {
   const [liveToast, setLiveToast] = useState(null);
 
   // Close dropdowns on click outside
-  const searchRef = useRef(null);
   const notifRef = useRef(null);
   const profileRef = useRef(null);
   const seenSocketNotificationIdsRef = useRef(new Set());
 
   useEffect(() => {
     function handleClickOutside(event) {
-      if (searchRef.current && !searchRef.current.contains(event.target)) setShowSearchDropdown(false);
       if (notifRef.current && !notifRef.current.contains(event.target)) setShowNotifications(false);
       if (profileRef.current && !profileRef.current.contains(event.target)) setShowProfileMenu(false);
     }
@@ -222,97 +231,6 @@ export default function DashboardHeader({ onSearchChange }) {
     }
   };
 
-  // Debounced Live Search logic across Memories, Albums, and People/Family
-  useEffect(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) {
-      setSearchResults({ memories: [], albums: [], people: [] });
-      setIsSearching(false);
-      return;
-    }
-
-    setIsSearching(true);
-    setShowSearchDropdown(true);
-
-    const handler = setTimeout(async () => {
-      let backendRes = null;
-      try {
-        const token = await getToken();
-        if (token) {
-          backendRes = await searchOnBackend(token, q);
-        }
-      } catch (err) {
-        console.warn("Backend live search error, falling back to local search:", err.message);
-      }
-
-      // Combine backend results with local client data for 100% smooth coverage
-      let localMemories = [];
-      try {
-        const saved = localStorage.getItem("spokenOdysseyLocalMemories");
-        localMemories = saved ? JSON.parse(saved) : mockMemories;
-      } catch {
-        localMemories = mockMemories;
-      }
-
-      const matchedLocalMemories = localMemories.filter((m) => {
-        const titleMatch = m.title?.toLowerCase().includes(q);
-        const descMatch = m.description?.toLowerCase().includes(q);
-        const tagMatch = (m.tags || []).some((t) => t.toLowerCase().includes(q));
-        const dateMatch = (m.date || m.createdAt || "").toString().toLowerCase().includes(q);
-        return titleMatch || descMatch || tagMatch || dateMatch;
-      });
-
-      // Default mock family & people for instant live auto-complete (e.g. Jack, Sarah, Sean)
-      const mockPeople = [
-        { id: "p1", name: "Jack O'Connor", role: "Brother", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" },
-        { id: "p2", name: "Sarah Mitchell", role: "Cousin", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" },
-        { id: "p3", name: "Brigid O'Brien", role: "Grandmother", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" },
-        { id: "p4", name: "Alexander Mitchell", role: "Uncle", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=120&q=80" },
-      ];
-
-      const matchedPeople = (backendRes?.people || []).length > 0 
-        ? backendRes.people 
-        : mockPeople.filter(p => p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q));
-
-      const mockAlbums = [
-        { id: "a1", title: "Summer Family Trip '24", subtitle: "14 memories" },
-        { id: "a2", title: "Grandpa's Stories", subtitle: "8 memories" },
-        { id: "a3", title: "Car & Road Trips", subtitle: "22 memories" },
-      ];
-
-      const matchedAlbums = (backendRes?.albums || []).length > 0
-        ? backendRes.albums
-        : mockAlbums.filter(a => a.title.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q));
-
-      const combinedMemories = [
-        ...(backendRes?.memories || []),
-        ...matchedLocalMemories.map(m => ({
-          id: m._id || m.id,
-          title: m.title,
-          description: m.description,
-          type: m.type || "voice",
-          date: m.date || "2024"
-        }))
-      ].filter((item, index, self) => index === self.findIndex((t) => (t.id || t.title) === (item.id || item.title)));
-
-      setSearchResults({
-        memories: combinedMemories.slice(0, 5),
-        albums: matchedAlbums.slice(0, 3),
-        people: matchedPeople.slice(0, 3)
-      });
-
-      setIsSearching(false);
-    }, 200);
-
-    return () => clearTimeout(handler);
-  }, [searchQuery, getToken]);
-
-  const handleInputChange = (e) => {
-    const val = e.target.value;
-    setSearchQuery(val);
-    if (onSearchChange) onSearchChange(val);
-  };
-
   const handleSignOut = async () => {
     try {
       await logout();
@@ -322,189 +240,45 @@ export default function DashboardHeader({ onSearchChange }) {
     }
   };
 
-  const handleSearchKeyPress = (e) => {
-    if (e.key === "Enter") {
-      const val = searchQuery.trim();
-      if (val) {
-        setShowSearchDropdown(false);
-        router.push(`/search?query=${encodeURIComponent(val)}`);
-      }
-    }
-  };
-
-  const totalResultsCount =
-    searchResults.memories.length + searchResults.albums.length + searchResults.people.length;
-
   return (
-    <div className="mb-8 flex w-full items-center justify-between gap-4 border-b border-ink-900/[0.06] pb-5">
-      {/* Search bar with live auto-complete popover */}
-      <div className="relative flex items-center flex-1 max-w-[220px] xs:max-w-xs sm:max-w-md" ref={searchRef}>
-        <Search className="pointer-events-none absolute left-4 text-ink-400" size={16} />
-        <input 
-          type="text" 
-          value={searchQuery}
-          placeholder="Search memories, albums, people..." 
-          onChange={handleInputChange}
-          onFocus={() => searchQuery.trim() && setShowSearchDropdown(true)}
-          onKeyDown={handleSearchKeyPress}
-          className="h-11 pl-11 pr-9 w-full rounded-full border border-ink-900/[0.08] bg-white shadow-[var(--shadow-xs)] focus:outline-none focus:border-brand-500/50 focus:shadow-[0_0_0_4px_rgba(74,58,255,0.12)] focus:ring-[var(--brand)]/20 text-sm transition-all text-ink-800 placeholder-ink-400 font-medium"
-        />
-
-        {searchQuery && (
-          <button 
-            onClick={() => { setSearchQuery(""); setShowSearchDropdown(false); if (onSearchChange) onSearchChange(""); }}
-            className="absolute right-3 text-ink-400 hover:text-ink-600 transition"
-          >
-            <X size={14} />
-          </button>
-        )}
-
-        {/* Live Auto-complete Dropdown Popover */}
-        {showSearchDropdown && searchQuery.trim().length > 0 && (
-          <div className="absolute top-full left-0 right-0 mt-2.5 dropdown-menu animate-scale-up z-50 overflow-hidden max-h-[420px] overflow-y-auto">
-            {isSearching ? (
-              <div className="flex items-center justify-center p-6 gap-2 text-ink-400 text-xs font-semibold">
-                <Loader2 size={16} className="animate-spin text-[#4A3AFF]" />
-                <span>Searching your Odyssey...</span>
-              </div>
-            ) : totalResultsCount === 0 ? (
-              <div className="p-6 text-center text-ink-400 text-xs font-semibold">
-                No matching memories, albums, or people found for &quot;{searchQuery}&quot;
-              </div>
-            ) : (
-              <div className="py-2 divide-y divide-ink-100 dark:divide-ink-800/60">
-                {/* 1. People / Family Section */}
-                {searchResults.people.length > 0 && (
-                  <div className="p-2">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-ink-400 dark:text-ink-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <User size={12} className="text-brand-500" />
-                      <span>People & Family</span>
-                    </div>
-                    {searchResults.people.map((person) => (
-                      <div
-                        key={person.id || person.email}
-                        onClick={() => {
-                          setShowSearchDropdown(false);
-                          router.push(`/people/${person.id || "p1"}`);
-                        }}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-ink-900/[0.04] dark:hover:bg-ink-800/60 transition cursor-pointer"
-                      >
-                        <img 
-                          src={person.avatar || person.photoURL || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150"} 
-                          alt={person.name} 
-                          className="w-8 h-8 rounded-full object-cover border border-[#DADDE9]/60" 
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="font-bold text-[13px] text-ink-800 dark:text-white truncate leading-tight">
-                            <HighlightText text={person.name} query={searchQuery} />
-                          </p>
-                          <p className="text-[11px] text-ink-400 dark:text-ink-500 truncate">
-                            <HighlightText text={person.role || person.profession || person.location || "Family Member"} query={searchQuery} />
-                          </p>
-                        </div>
-                        <ChevronRight size={14} className="text-ink-300" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* 2. Memories Section */}
-                {searchResults.memories.length > 0 && (
-                  <div className="p-2">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-ink-400 dark:text-ink-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <BookOpen size={12} className="text-[#4A3AFF]" />
-                      <span>Memories & Timeline</span>
-                    </div>
-                    {searchResults.memories.map((mem) => (
-                      <div
-                        key={mem.id || mem.title}
-                        onClick={() => {
-                          setShowSearchDropdown(false);
-                          if (mem.id) {
-                            router.push(`/discover?memoryId=${mem.id}`);
-                          } else {
-                            router.push(`/discover?query=${encodeURIComponent(searchQuery)}`);
-                          }
-                        }}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-ink-900/[0.04] dark:hover:bg-ink-800/60 transition cursor-pointer"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-[#F3F2FF] dark:bg-ink-800 flex items-center justify-center text-[#4A3AFF] shrink-0 font-bold text-xs">
-                          {mem.type === "voice" ? "🎙️" : mem.type === "photo" ? "📸" : "📝"}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="font-bold text-[13px] text-ink-800 dark:text-white truncate leading-tight">
-                            <HighlightText text={mem.title} query={searchQuery} />
-                          </p>
-                          <div className="flex items-center gap-1.5 mt-0.5">
-                            {mem.date && (
-                              <>
-                                <CalendarDays size={10} className="text-ink-400" />
-                                <span className="text-[10px] text-ink-400 dark:text-ink-500">
-                                  {formatSearchDate(mem.date)}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                          <p className="text-[11px] text-ink-400 dark:text-ink-500 truncate mt-0.5">
-                            <HighlightText text={mem.description || "Memory"} query={searchQuery} />
-                          </p>
-                        </div>
-                        <ChevronRight size={14} className="text-ink-300" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* 3. Albums Section */}
-                {searchResults.albums.length > 0 && (
-                  <div className="p-2">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-ink-400 dark:text-ink-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <ImageIcon size={12} className="text-[#f59e0b]" />
-                      <span>Albums</span>
-                    </div>
-                    {searchResults.albums.map((album) => (
-                      <div
-                        key={album.id || album.title}
-                        onClick={() => {
-                          setShowSearchDropdown(false);
-                          if (album.id) {
-                            router.push(`/albums/${album.id}`);
-                          } else {
-                            router.push(`/albums?query=${encodeURIComponent(searchQuery)}`);
-                          }
-                        }}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-ink-900/[0.04] dark:hover:bg-ink-800/60 transition cursor-pointer"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-[#FEF3C7] dark:bg-amber-950/40 flex items-center justify-center text-[#f59e0b] shrink-0 font-bold text-xs">
-                          📁
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="font-bold text-[13px] text-ink-800 dark:text-white truncate leading-tight">
-                            <HighlightText text={album.title} query={searchQuery} />
-                          </p>
-                          <p className="text-[11px] text-ink-400 dark:text-ink-500 truncate">
-                            <HighlightText text={album.subtitle || "Album Collection"} query={searchQuery} />
-                          </p>
-                        </div>
-                        <ChevronRight size={14} className="text-ink-300" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* View All Link */}
-                <Link
-                  href={`/search?query=${encodeURIComponent(searchQuery)}`}
-                  onClick={() => setShowSearchDropdown(false)}
-                  className="block w-full py-2.5 text-center text-xs font-bold text-[#4A3AFF] hover:bg-[#F3F2FF]/50 dark:hover:bg-ink-800 transition cursor-pointer"
-                >
-                  View all results for &quot;{searchQuery}&quot; &rarr;
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
+    <div className="flex h-16 w-full items-center justify-between gap-3">
+      {/* Left: brand mark (phone) / menu button (tablet) + current page */}
+      <div className="flex min-w-0 items-center gap-2.5 sm:max-w-[38%] sm:shrink-0 lg:max-w-none">
+        <Link href="/home" className="shrink-0 md:hidden" aria-label="Spoken Odyssey home">
+          <img src="/brand/odyssey-mark.png" alt="" className="h-8 w-8 object-contain" />
+        </Link>
+        <button
+          type="button"
+          onClick={openSidebarDrawer}
+          aria-label="Open menu"
+          className="-ml-2 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-700 transition hover:bg-ink-900/[0.05] md:flex lg:hidden"
+        >
+          <Menu size={20} />
+        </button>
+        <p className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink-900 md:text-[16px]">{pageTitle}</p>
       </div>
+
+      {/* Centre: quick search trigger (opens the ⌘K palette) */}
+      <button
+        type="button"
+        onClick={openCommandPalette}
+        className="group mx-auto hidden h-10 w-full max-w-md items-center gap-2.5 rounded-full border border-ink-900/[0.08] bg-white/80 pl-4 pr-2 text-left text-[14px] text-ink-500 shadow-[var(--shadow-xs)] transition hover:border-ink-900/15 hover:bg-white sm:flex"
+      >
+        <Search size={16} className="shrink-0 text-ink-500" aria-hidden="true" />
+        <span className="flex-1 truncate">Search memories, people, albums…</span>
+        <kbd className="hidden rounded-md border border-ink-900/[0.1] bg-ink-50 px-1.5 py-0.5 font-sans text-[11px] font-medium text-ink-500 lg:inline">{shortcutLabel}</kbd>
+      </button>
+
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        {/* Phone: search icon */}
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          aria-label="Search"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-ink-700 transition hover:bg-ink-900/[0.05] sm:hidden"
+        >
+          <Search size={19} />
+        </button>
 
       {/* Right Controls: Notifications & Profile */}
       <div className="flex items-center gap-3">
@@ -517,7 +291,7 @@ export default function DashboardHeader({ onSearchChange }) {
           >
             <Bell size={18} strokeWidth={1.8} className="text-ink-700" />
             {unreadCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-semibold text-white ring-2 ring-white">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-semibold text-white ring-2 ring-white">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
@@ -525,11 +299,11 @@ export default function DashboardHeader({ onSearchChange }) {
           
           {showNotifications && (
             <div className="absolute right-0 z-50 mt-2.5 w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden dropdown-menu animate-scale-up origin-top-right">
-              <div className="p-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
+              <div className="p-4 border-b border-ink-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-ink-900 dark:text-white text-[15px]">Notifications</h3>
+                  <h3 className="font-bold text-ink-900 text-[15px]">Notifications</h3>
                   {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#4A3AFF] text-white text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-500 text-white text-[11px] font-bold">
                       {unreadCount} new
                     </span>
                   )}
@@ -537,13 +311,13 @@ export default function DashboardHeader({ onSearchChange }) {
                 {unreadCount > 0 && (
                   <button 
                     onClick={handleHeaderMarkAllRead}
-                    className="text-xs text-[#4A3AFF] dark:text-brand-400 font-bold hover:underline cursor-pointer"
+                    className="text-xs text-brand-500 font-bold hover:underline cursor-pointer"
                   >
                     Mark all read
                   </button>
                 )}
               </div>
-              <div className="max-h-[320px] overflow-y-auto divide-y divide-ink-100 dark:divide-ink-800/60">
+              <div className="max-h-[320px] overflow-y-auto divide-y divide-ink-100">
                 {notifications.length === 0 ? (
                   <div className="p-6 text-center text-xs font-medium text-ink-500">
                     No recent notifications
@@ -553,23 +327,23 @@ export default function DashboardHeader({ onSearchChange }) {
                     <div 
                       key={notif.id} 
                       onClick={() => handleNotificationItemClick(notif)}
-                      className={`flex gap-3 p-4 hover:bg-ink-50/80 dark:hover:bg-ink-800/60 transition cursor-pointer ${
-                        !notif.isRead ? 'bg-[#F3F2FF]/40 dark:bg-ink-800/40' : ''
+                      className={`flex gap-3 p-4 hover:bg-ink-50/80 transition cursor-pointer ${
+                        !notif.isRead ? 'bg-brand-50/40' : ''
                       }`}
                     >
                       <div className="pt-1.5 shrink-0">
-                        <div className={`h-2 w-2 rounded-full ${!notif.isRead ? 'bg-[#4A3AFF]' : 'bg-transparent'}`} />
+                        <div className={`h-2 w-2 rounded-full ${!notif.isRead ? 'bg-brand-500' : 'bg-transparent'}`} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className={`text-[13px] leading-snug ${!notif.isRead ? 'text-ink-900 dark:text-white font-bold' : 'text-ink-700 dark:text-ink-300 font-medium'}`}>
+                        <p className={`text-[13px] leading-snug ${!notif.isRead ? 'text-ink-900 font-bold' : 'text-ink-700 font-medium'}`}>
                           {notif.title}
                         </p>
                         {notif.message && (
-                          <p className="text-[11px] text-ink-500 dark:text-ink-400 truncate mt-0.5">
+                          <p className="text-[11px] text-ink-500 truncate mt-0.5">
                             {notif.message}
                           </p>
                         )}
-                        <p className="text-[10px] font-semibold text-ink-400 mt-1">
+                        <p className="text-[11px] font-semibold text-ink-500 mt-1">
                           {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
@@ -580,7 +354,7 @@ export default function DashboardHeader({ onSearchChange }) {
               <Link 
                 href="/notifications" 
                 onClick={() => setShowNotifications(false)}
-                className="block w-full py-3 text-center text-xs font-bold text-[#4A3AFF] hover:text-[#3A2AE6] dark:text-brand-400 hover:bg-[#F3F2FF]/40 dark:hover:bg-ink-800 border-t border-ink-100 dark:border-ink-800 transition cursor-pointer"
+                className="block w-full py-3 text-center text-xs font-bold text-brand-500 hover:text-brand-600 hover:bg-brand-50/40 border-t border-ink-100 transition cursor-pointer"
               >
                 View all notifications &rarr;
               </Link>
@@ -602,33 +376,35 @@ export default function DashboardHeader({ onSearchChange }) {
               }}
               className="h-9 w-9 shrink-0 rounded-full object-cover" 
             />
-            <span className="text-sm font-semibold text-ink-700 dark:text-ink-200 hidden sm:block truncate max-w-[120px]">{displayName}</span>
-            <ChevronRight size={14} className="text-ink-400 rotate-90 ml-0.5" />
+            <span className="hidden max-w-[120px] truncate text-sm font-semibold text-ink-700 lg:block">{displayName}</span>
+            <ChevronRight size={14} className="text-ink-500 rotate-90 ml-0.5" />
           </button>
 
           {showProfileMenu && (
             <div className="absolute right-0 z-50 mt-2.5 w-60 overflow-hidden py-1.5 dropdown-menu animate-scale-up origin-top-right">
-              <div className="px-4 py-3 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
+              <div className="px-4 py-3 border-b border-ink-100 flex items-center gap-3">
                 <img 
                   src={userAvatar} 
                   alt={displayName} 
                   onError={(e) => {
                     e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=4A3AFF&color=fff`;
                   }}
-                  className="h-9 w-9 rounded-full object-cover border border-[#DADDE9] shrink-0" 
+                  className="h-9 w-9 rounded-full object-cover border border-ink-200 shrink-0" 
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-sm text-ink-900 dark:text-white truncate leading-tight">{displayName}</p>
-                  {displayEmail && <p className="text-xs text-ink-400 dark:text-ink-500 truncate mt-0.5">{displayEmail}</p>}
+                  <p className="font-bold text-sm text-ink-900 truncate leading-tight">{displayName}</p>
+                  {displayEmail && <p className="text-xs text-ink-500 truncate mt-0.5">{displayEmail}</p>}
                 </div>
               </div>
-              <Link href="/profile" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition font-medium">View Profile</Link>
-              <Link href="/settings" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition border-t border-ink-100 dark:border-ink-800/80 font-medium">Settings</Link>
-              <Link href="/support" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition border-t border-ink-100 dark:border-ink-800/80 font-medium">Help</Link>
-              <button onClick={handleSignOut} className="w-full text-left flex items-center px-4 py-2.5 text-[14px] text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition border-t border-ink-100 dark:border-ink-800/80 font-medium cursor-pointer">Sign Out</button>
+              <Link href="/profile" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 hover:bg-ink-50 transition font-medium">View Profile</Link>
+              <Link href="/settings" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 hover:bg-ink-50 transition border-t border-ink-100 font-medium">Settings</Link>
+              <Link href="/support" onClick={() => setShowProfileMenu(false)} className="flex items-center px-4 py-2.5 text-[14px] text-ink-700 hover:bg-ink-50 transition border-t border-ink-100 font-medium">Help</Link>
+              <button onClick={handleSignOut} className="w-full text-left flex items-center px-4 py-2.5 text-[14px] text-red-500 hover:bg-red-50 transition border-t border-ink-100 font-medium cursor-pointer">Sign Out</button>
             </div>
           )}
         </div>
+      </div>
+
       </div>
 
       {/* Floating Live Real-Time Toast Banner (Facebook-style) */}
@@ -637,22 +413,22 @@ export default function DashboardHeader({ onSearchChange }) {
           onClick={() => handleNotificationItemClick(liveToast)}
           className="fixed top-5 right-5 z-[60] flex items-center gap-3 p-4 bg-ink-950/95 text-white backdrop-blur-xl border border-white/10 rounded-2xl shadow-[var(--shadow-lg)] animate-fade-in max-w-sm cursor-pointer hover:bg-ink-900 transition-all active:scale-95"
         >
-          <div className="w-10 h-10 rounded-full bg-[#4A3AFF] flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          <div className="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
             <Sparkles size={18} className="text-white animate-pulse" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-extrabold text-xs text-[#818cf8] uppercase tracking-wider">{liveToast.title}</p>
-              <span className="text-[10px] text-ink-400 font-semibold">Just now</span>
+              <p className="font-extrabold text-xs text-brand-300 uppercase tracking-wider">{liveToast.title}</p>
+              <span className="text-[11px] text-ink-500 font-semibold">Just now</span>
             </div>
             <p className="font-semibold text-xs text-white leading-snug mt-0.5 truncate">{liveToast.message}</p>
           </div>
-          <button 
+          <button aria-label="Close" 
             onClick={(e) => {
               e.stopPropagation();
               setLiveToast(null);
             }}
-            className="text-ink-400 hover:text-white transition p-1 rounded-full hover:bg-ink-800 shrink-0 cursor-pointer"
+            className="text-ink-500 hover:text-white transition p-1 rounded-full hover:bg-ink-800 shrink-0 cursor-pointer"
           >
             <X size={16} />
           </button>

@@ -30,14 +30,14 @@ export default function UserAvatar({
     <div className={`relative inline-block shrink-0 ${selectedSize} ${className}`}>
       {/* Avatar Image */}
       <img
-        src={src || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80"}
+        src={src || "/placeholders/avatar.svg"}
         alt={alt}
-        className="h-full w-full rounded-full object-cover border border-ink-200/80 dark:border-ink-700/80 shadow-sm"
+        className="h-full w-full rounded-full object-cover border border-ink-200/80 shadow-sm"
       />
 
       {/* Pulsing Active status green dot */}
       {isActive && (
-        <span className={`absolute rounded-full bg-emerald-500 border-[var(--surface)] dark:border-ink-900 ${selectedDotSize}`}>
+        <span className={`absolute rounded-full bg-emerald-500 border-[var(--surface)] ${selectedDotSize}`}>
           {/* Inner pulse animation ring */}
           <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
         </span>

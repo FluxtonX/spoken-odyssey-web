@@ -141,13 +141,13 @@ export default function MfaVerificationModal() {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-md bg-white border border-[#DADDE9] rounded-[24px] shadow-2xl overflow-hidden p-6 md:p-8">
+      <div className="relative w-full max-w-md bg-white border border-ink-200 rounded-[24px] shadow-2xl overflow-hidden p-6 md:p-8">
         
         {/* Close Button */}
         {!isSuccess && (
-          <button
+          <button aria-label="Close"
             onClick={clearMfaPending}
-            className="absolute top-6 right-6 p-2 rounded-xl text-ink-400 hover:text-ink-700 transition-colors"
+            className="absolute top-6 right-6 p-2 rounded-xl text-ink-500 hover:text-ink-700 transition-colors"
           >
             <X size={20} />
           </button>
@@ -167,7 +167,7 @@ export default function MfaVerificationModal() {
           <>
             {/* Header */}
             <div className="text-center space-y-2 mb-6">
-              <div className="w-14 h-14 rounded-2xl bg-[#4A3AFF]/10 text-[#4A3AFF] flex items-center justify-center mx-auto mb-3 shadow-inner">
+              <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mx-auto mb-3 shadow-inner">
                 <ShieldCheck size={28} />
               </div>
               <h2 className="text-[22px] font-extrabold text-ink-900 tracking-tight">Two-Factor Authentication</h2>
@@ -185,13 +185,13 @@ export default function MfaVerificationModal() {
             )}
 
             {/* Verification Method Tabs */}
-            <div className="flex gap-1.5 p-1.5 bg-[#F7F8FB] border border-[#DADDE9] rounded-xl mb-6">
+            <div className="flex gap-1.5 p-1.5 bg-ink-50 border border-ink-200 rounded-xl mb-6">
               {availableMethods.includes("totp") && (
                 <button
                   onClick={() => { setActiveTab("totp"); setError(null); }}
                   className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                     activeTab === "totp"
-                      ? "bg-[#4A3AFF] text-white shadow-sm"
+                      ? "bg-brand-500 text-white shadow-sm"
                       : "text-ink-600 hover:text-ink-900"
                   }`}
                 >
@@ -205,7 +205,7 @@ export default function MfaVerificationModal() {
                   onClick={() => { setActiveTab("passkey"); setError(null); }}
                   className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                     activeTab === "passkey"
-                      ? "bg-[#4A3AFF] text-white shadow-sm"
+                      ? "bg-brand-500 text-white shadow-sm"
                       : "text-ink-600 hover:text-ink-900"
                   }`}
                 >
@@ -218,7 +218,7 @@ export default function MfaVerificationModal() {
                 onClick={() => { setActiveTab("recovery"); setError(null); }}
                 className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                   activeTab === "recovery"
-                    ? "bg-[#4A3AFF] text-white shadow-sm"
+                    ? "bg-brand-500 text-white shadow-sm"
                     : "text-ink-600 hover:text-ink-900"
                 }`}
               >
@@ -241,7 +241,7 @@ export default function MfaVerificationModal() {
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                     placeholder="000000"
-                    className="w-full text-center tracking-[0.5em] text-2xl font-black py-3.5 px-4 rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-ink-900 focus:outline-none focus:ring-2 focus:ring-[#4A3AFF] transition-all"
+                    className="w-full text-center tracking-[0.5em] text-2xl font-black py-3.5 px-4 rounded-xl bg-ink-50 border border-ink-200 text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"
                     autoFocus
                   />
                 </div>
@@ -249,7 +249,7 @@ export default function MfaVerificationModal() {
                 <button
                   type="submit"
                   disabled={loading || code.length !== 6}
-                  className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />}
                   <span>{loading ? "Verifying..." : "Verify & Sign In"}</span>
@@ -267,7 +267,7 @@ export default function MfaVerificationModal() {
                 <button
                   onClick={handleVerifyPasskey}
                   disabled={loading}
-                  className="w-full py-4 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? <Loader2 size={18} className="animate-spin" /> : <Fingerprint size={20} />}
                   <span>{loading ? "Waiting for Passkey..." : "Authenticate with Passkey"}</span>
@@ -287,7 +287,7 @@ export default function MfaVerificationModal() {
                     value={recoveryCode}
                     onChange={(e) => setRecoveryCode(e.target.value.toUpperCase())}
                     placeholder="XXXX-XXXX"
-                    className="w-full text-center text-lg font-black py-3.5 px-4 rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-ink-900 focus:outline-none focus:ring-2 focus:ring-[#4A3AFF] transition-all uppercase"
+                    className="w-full text-center text-lg font-black py-3.5 px-4 rounded-xl bg-ink-50 border border-ink-200 text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all uppercase"
                     autoFocus
                   />
                 </div>
@@ -295,7 +295,7 @@ export default function MfaVerificationModal() {
                 <button
                   type="submit"
                   disabled={loading || recoveryCode.length < 8}
-                  className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? <Loader2 size={18} className="animate-spin" /> : <LifeBuoy size={18} />}
                   <span>{loading ? "Verifying..." : "Use Recovery Code"}</span>

@@ -319,29 +319,29 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
     return (
       <article 
         onClick={() => onClickDetail && onClickDetail(memory)}
-        className={`overflow-hidden rounded-[1.25rem] border border-[#d2d5ff] bg-white dark:bg-[#181C33] shadow-sm mb-4 transition ${onClickDetail ? 'cursor-pointer hover:border-[#4A3AFF] hover:shadow-md' : ''}`}
+        className={`overflow-hidden rounded-[1.25rem] border border-brand-200 bg-white shadow-sm mb-4 transition ${onClickDetail ? 'cursor-pointer hover:border-brand-500 hover:shadow-md' : ''}`}
       >
         {/* Header: Tag + Date */}
         <div className="flex items-center justify-between px-5 pt-5 pb-3">
-          <span className="rounded-md bg-[#4A3AFF] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+          <span className="rounded-md bg-brand-500 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
             {mainCategory}
           </span>
           <div className="flex items-center gap-1.5 text-ink-500">
             <Calendar size={12} strokeWidth={2.5} />
-            <span className="text-[10px] font-bold">{dateStr}</span>
+            <span className="text-[11px] font-bold">{dateStr}</span>
           </div>
         </div>
 
         {/* Content */}
         <div className="px-5 pb-3 text-left">
           <div className="flex items-start justify-between gap-2 mb-2">
-            <h4 className="text-lg font-black text-ink-800 dark:text-white leading-tight">
+            <h4 className="text-lg font-black text-ink-800 leading-tight">
               {memory.title}
             </h4>
             <TaggedMembersBadge memory={memory} />
           </div>
           {!isTextPreset && memory.description && (
-            <p className="text-sm font-semibold text-ink-600 dark:text-ink-300 leading-relaxed">
+            <p className="text-sm font-semibold text-ink-600 leading-relaxed">
               {memory.description}
             </p>
           )}
@@ -378,7 +378,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
         {tags.length > 0 && (
           <div className="px-5 pb-4 flex flex-wrap gap-2">
             {tags.map(tag => (
-              <span key={tag} className="rounded-md bg-[#F3F2FF] dark:bg-[#25284b] px-2.5 py-1 text-[10px] font-bold text-[#4A3AFF] dark:text-[#8f83ff]">
+              <span key={tag} className="rounded-md bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
                 {tag}
               </span>
             ))}
@@ -386,7 +386,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
         )}
 
         {/* Footer */}
-        <div className="border-t border-[#d2d5ff] dark:border-[#383c66]/40 px-5 py-3 flex items-center justify-between relative">
+        <div className="border-t border-brand-200 px-5 py-3 flex items-center justify-between relative">
           {reactionPickerOpen && (
             <div className="absolute bottom-full left-4 z-20 mb-2 flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl animate-scale-up">
               {reactions.map((item) => (
@@ -402,14 +402,14 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
             </div>
           )}
 
-          <div className="flex items-center gap-5 text-ink-500 dark:text-ink-400">
+          <div className="flex items-center gap-5 text-ink-500">
             <button 
               onMouseDown={startReactionHold}
               onMouseUp={quickReact}
               onMouseLeave={clearHoldTimer}
               onTouchStart={startReactionHold}
               onTouchEnd={quickReact}
-              className={`flex items-center gap-1.5 transition cursor-pointer ${reaction ? selectedReaction?.color : "hover:text-[#4A3AFF]"}`}
+              className={`flex items-center gap-1.5 transition cursor-pointer ${reaction ? selectedReaction?.color : "hover:text-brand-500"}`}
             >
               {reaction && selectedReaction?.id !== "heart" ? (
                 <span className="text-lg leading-none -mt-0.5">{selectedReaction.icon}</span>
@@ -418,18 +418,18 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
               )}
               <span className="text-[11px] font-bold">{reactionCount}</span>
             </button>
-            <button className="flex items-center gap-1.5 hover:text-[#4A3AFF] transition cursor-pointer" onClick={toggleComments}>
+            <button className="flex items-center gap-1.5 hover:text-brand-500 transition cursor-pointer" onClick={toggleComments}>
               <MessageCircle size={16} strokeWidth={2} />
               <span className="text-[11px] font-bold">{commentsCount}</span>
             </button>
           </div>
-          <div className="text-[#4A3AFF] dark:text-[#8f83ff]">
+          <div className="text-brand-500">
             {displayAudience === "Public" ? <Globe size={14} strokeWidth={2.5} /> : <Users size={14} strokeWidth={2.5} />}
           </div>
         </div>
         
         {commentsOpen && (
-          <div className="border-t border-[#d2d5ff] dark:border-[#383c66]/40">
+          <div className="border-t border-brand-200">
             <CommentsSection
               memoryId={memory.id}
               initialComments={[]}
@@ -447,8 +447,8 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
         <Link href={owner.id === "alexander" ? "/profile" : `/people/${owner.id}`} className="flex min-w-0 items-center gap-3">
           <img src={owner.avatar} alt={owner.name} className="h-10 w-10 rounded-lg object-cover border border-ink-200" />
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-extrabold leading-tight text-[var(--ink)] dark:text-white">{owner.name}</h3>
-            <span className="text-[10px] font-semibold text-ink-400">{displayDateStr}</span>
+            <h3 className="truncate text-sm font-extrabold leading-tight text-[var(--ink)]">{owner.name}</h3>
+            <span className="text-[11px] font-semibold text-ink-500">{displayDateStr}</span>
           </div>
         </Link>
         
@@ -459,7 +459,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
               {onEdit && (
                 <button
                   onClick={() => onEdit(memory)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-ink-400 hover:text-[var(--brand)] hover:bg-ink-50 transition cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-ink-500 hover:text-[var(--brand)] hover:bg-ink-50 transition cursor-pointer"
                   title="Edit Memory"
                 >
                   <Edit2 size={13} />
@@ -468,7 +468,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
               {onDelete && (
                 <button
                   onClick={() => onDelete(memory.id)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-ink-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-ink-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                   title="Delete Memory"
                 >
                   <Trash2 size={13} />
@@ -476,7 +476,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
               )}
             </div>
           ) : (
-            <button className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-400 transition hover:bg-ink-50 hover:text-ink-700">
+            <button aria-label="More options" className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-500 transition hover:bg-ink-50 hover:text-ink-700">
               <MoreHorizontal size={18} />
             </button>
           )}
@@ -486,16 +486,16 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
       {/* Card Text Content */}
       <div className="px-5 pt-4 pb-3 text-left">
         <div className="mb-2 flex flex-wrap gap-2">
-          <span className="rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-[var(--brand)] border border-[var(--brand)]/10">
+          <span className="rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--brand)] border border-[var(--brand)]/10">
             {memory.type}
           </span>
-          <span className="rounded-full bg-[var(--background)] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-ink-600 border border-ink-200/50 dark:border-ink-700/50">
+          <span className="rounded-full bg-[var(--background)] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-ink-600 border border-ink-200/50">
             {displayAudience}
           </span>
         </div>
         
         <div className="flex items-start justify-between gap-2 mb-1">
-          <h4 className="text-base font-extrabold text-[var(--ink)] dark:text-white leading-snug">{memory.title}</h4>
+          <h4 className="text-base font-extrabold text-[var(--ink)] leading-snug">{memory.title}</h4>
           <TaggedMembersBadge memory={memory} />
         </div>
         {!isTextPreset && (
@@ -536,8 +536,8 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
       </div>
 
       {/* Action Buttons & Comments */}
-      <div className="border-t border-ink-100 dark:border-ink-800/60 px-5 py-3.5">
-        <div className="mb-3 flex items-center justify-between px-1 text-[10px] font-bold text-ink-400">
+      <div className="border-t border-ink-100 px-5 py-3.5">
+        <div className="mb-3 flex items-center justify-between px-1 text-[11px] font-bold text-ink-500">
           <span className="flex items-center gap-1 select-none">
             {reaction && <span className={selectedReaction?.color}>{selectedReaction?.icon}</span>}
             {reactionCount} reactions &nbsp;·&nbsp; {sharesCount} shares
@@ -547,7 +547,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
           </button>
         </div>
 
-        <div className="relative flex items-center justify-between gap-1.5 border-t border-ink-100 dark:border-ink-800/60 pt-2">
+        <div className="relative flex items-center justify-between gap-1.5 border-t border-ink-100 pt-2">
           {reactionPickerOpen && (
             <div className="absolute bottom-full left-0 z-20 mb-2 flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl animate-scale-up">
               {reactions.map((item) => (
@@ -569,7 +569,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
             onMouseLeave={clearHoldTimer}
             onTouchStart={startReactionHold}
             onTouchEnd={quickReact}
-            className={`group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold transition hover:bg-ink-50 dark:hover:bg-ink-800/50 cursor-pointer ${
+            className={`group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold transition hover:bg-ink-50 cursor-pointer ${
               reaction ? selectedReaction?.color : "text-ink-600 hover:text-[var(--brand)]"
             }`}
           >
@@ -579,7 +579,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
           
           <button
             onClick={toggleComments}
-            className="group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold text-ink-600 transition hover:bg-ink-50 dark:hover:bg-ink-800/50 hover:text-[var(--brand)] cursor-pointer"
+            className="group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold text-ink-600 transition hover:bg-ink-50 hover:text-[var(--brand)] cursor-pointer"
           >
             <MessageCircle size={18} className="transition-transform group-active:scale-90" />
             <span className="text-xs">Comment</span>
@@ -587,7 +587,7 @@ export default function FeedCard({ memory, onEdit, onDelete, isProfileView = fal
           
           <button
             onClick={shareMemory}
-            className="group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold text-ink-600 transition hover:bg-ink-50 dark:hover:bg-ink-800/50 hover:text-[var(--brand)] cursor-pointer"
+            className="group flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 font-bold text-ink-600 transition hover:bg-ink-50 hover:text-[var(--brand)] cursor-pointer"
           >
             <Share2 size={18} className="transition-transform group-active:scale-90" />
             <span className="text-xs">{shareNotice || "Share"}</span>
