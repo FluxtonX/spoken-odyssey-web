@@ -1,17 +1,21 @@
 "use client";
 
+import useEscapeKey from "@/hooks/useEscapeKey";
+
 import { X, KeyRound } from "lucide-react";
 import { useState } from "react";
 
 // Modal wrapper
 function ModalWrapper({ isOpen, onClose, title, children }) {
+  useEscapeKey(isOpen, onClose);
+
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/55 backdrop-blur-sm p-4 animation-fade-in">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-start overflow-y-auto justify-center bg-ink-950/55 backdrop-blur-sm p-4 animate-fade-in">
+      <div className="my-auto w-full max-w-md rounded-2xl bg-white shadow-2xl flex flex-col max-h-[90vh]">
         <div className="flex items-center justify-between p-5 border-b border-ink-100">
-          <h2 className="text-xl font-black text-[var(--ink)]">{title}</h2>
-          <button onClick={onClose} className="p-2 text-ink-400 hover:text-ink-800 transition-colors rounded-full hover:bg-ink-100">
+          <h2 className="text-xl font-semibold text-[var(--ink)]">{title}</h2>
+          <button aria-label="Close" onClick={onClose} className="p-2 text-ink-500 hover:text-ink-800 transition-colors rounded-full hover:bg-ink-100">
             <X size={20} />
           </button>
         </div>
@@ -31,15 +35,15 @@ export function AddMemberModal({ isOpen, onClose, onSave }) {
     <ModalWrapper isOpen={isOpen} onClose={onClose} title="Add Family Member">
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-1">Full Name <span className="text-red-500">*</span></label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-1">Full Name <span className="text-red-500">*</span></label>
           <input type="text" placeholder="e.g., Emma Mitchell" className="w-full h-11 px-4 border border-[var(--border)] rounded-xl outline-none focus:border-[var(--brand)] transition-colors" />
         </div>
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-1">Email Address <span className="text-red-500">*</span></label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-1">Email Address <span className="text-red-500">*</span></label>
           <input type="email" placeholder="their@email.com" className="w-full h-11 px-4 border border-[var(--border)] rounded-xl outline-none focus:border-[var(--brand)] transition-colors" />
         </div>
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-1">Relationship <span className="text-red-500">*</span></label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-1">Relationship <span className="text-red-500">*</span></label>
           <select className="w-full h-11 px-4 border border-[var(--border)] rounded-xl outline-none focus:border-[var(--brand)] transition-colors appearance-none bg-white">
             <option>Select Relationship...</option>
             <option>Parent</option>
@@ -50,7 +54,7 @@ export function AddMemberModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div className="pt-2">
-          <label className="block text-sm font-bold text-[var(--ink)] mb-2">Access Level</label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-2">Access Level</label>
           <div className="space-y-2">
             <AccessOption
               id="legacy"
@@ -83,8 +87,8 @@ export function AddMemberModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div className="flex gap-3 pt-4">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
-          <button onClick={() => { onSave("Invitation sent successfully"); onClose(); }} className="flex-1 h-11 rounded-xl bg-ink-100 font-bold text-ink-600 hover:bg-ink-200 transition-colors">Send Invitation</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-full border border-[var(--border)] font-semibold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
+          <button onClick={() => { onSave("Invitation sent successfully"); onClose(); }} className="flex-1 h-11 rounded-full bg-ink-100 font-semibold text-ink-600 hover:bg-ink-200 transition-colors">Send Invitation</button>
         </div>
       </div>
     </ModalWrapper>
@@ -100,7 +104,7 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
       <div className="space-y-5">
         <div className="bg-[#1c1c1c] rounded-2xl p-5 text-white shadow-xl">
           <div className="flex items-center gap-2 mb-2">
-            <KeyRound size={18} className="text-ink-400" />
+            <KeyRound size={18} className="text-ink-500" />
             <h3 className="font-serif text-lg">Your Digital Legacy</h3>
           </div>
           <p className="text-sm text-ink-300 leading-relaxed">
@@ -109,7 +113,7 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-1">Trusted Custodian</label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-1">Trusted Custodian</label>
           <select className="w-full h-11 px-4 border border-[var(--border)] rounded-xl outline-none focus:border-[var(--brand)] transition-colors appearance-none bg-white">
             <option>Robert Mitchell</option>
             <option>Emily Mitchell</option>
@@ -118,12 +122,12 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-1">Legacy Message (Optional)</label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-1">Legacy Message (Optional)</label>
           <textarea rows={4} placeholder="Write a personal message to be revealed to your family after your passing..." className="w-full p-4 border border-[var(--border)] rounded-xl outline-none focus:border-[var(--brand)] transition-colors resize-none"></textarea>
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-2">What to preserve</label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-2">What to preserve</label>
           <div className="space-y-2">
             <RadioOption id="all" title="All memories (public, family & private)" selected={preserve === "all"} onClick={() => setPreserve("all")} />
             <RadioOption id="family" title="Family and public memories only" selected={preserve === "family"} onClick={() => setPreserve("family")} />
@@ -132,8 +136,8 @@ export function ConfigureLegacyModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
-          <button onClick={() => { onSave("Legacy configuration saved"); onClose(); }} className="flex-1 h-11 rounded-xl bg-[var(--brand)] font-bold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-full border border-[var(--border)] font-semibold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
+          <button onClick={() => { onSave("Legacy configuration saved"); onClose(); }} className="flex-1 h-11 rounded-full bg-[var(--brand)] font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
         </div>
       </div>
     </ModalWrapper>
@@ -149,14 +153,14 @@ export function LegacyAccessModal({ isOpen, onClose, onSave }) {
     <ModalWrapper isOpen={isOpen} onClose={onClose} title="Legacy Access Settings">
       <div className="space-y-5">
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex gap-3">
-          <span className="text-amber-600 font-bold mt-0.5">!</span>
+          <span className="text-amber-600 font-semibold mt-0.5">!</span>
           <p className="text-sm font-medium text-amber-800 leading-relaxed">
             These settings determine who can access your memories after your passing. Review carefully and update regularly.
           </p>
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-1">Trusted Custodian <span className="text-red-500">*</span></label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-1">Trusted Custodian <span className="text-red-500">*</span></label>
           <select className="w-full h-11 px-4 border border-[var(--border)] rounded-xl outline-none focus:border-[var(--brand)] transition-colors appearance-none bg-white">
             <option>Robert Mitchell</option>
             <option>Emily Mitchell</option>
@@ -165,7 +169,7 @@ export function LegacyAccessModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-2">Activation Condition</label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-2">Activation Condition</label>
           <div className="space-y-2">
             <RadioOption id="death" title="After Death Verified" desc="Access unlocked after official verification of passing" selected={activation === "death"} onClick={() => setActivation("death")} />
             <RadioOption id="inactivity" title="Extended Inactivity" desc="After 365 days of inactivity on the platform" selected={activation === "inactivity"} onClick={() => setActivation("inactivity")} />
@@ -175,7 +179,7 @@ export function LegacyAccessModal({ isOpen, onClose, onSave }) {
 
         <div className="flex items-center justify-between p-4 bg-ink-100 rounded-xl">
           <div>
-            <h4 className="font-bold text-sm text-[var(--ink)]">Inactivity Notifications</h4>
+            <h4 className="font-semibold text-sm text-[var(--ink)]">Inactivity Notifications</h4>
             <p className="text-xs text-ink-500">Notify me if I haven't logged in for 30 days</p>
           </div>
           <button onClick={() => setNotify(!notify)} className={`w-12 h-6 rounded-full transition-colors relative ${notify ? 'bg-[var(--brand)]' : 'bg-ink-300'}`}>
@@ -184,8 +188,8 @@ export function LegacyAccessModal({ isOpen, onClose, onSave }) {
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
-          <button onClick={() => { onSave("Access settings updated"); onClose(); }} className="flex-1 h-11 rounded-xl bg-[var(--brand)] font-bold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-full border border-[var(--border)] font-semibold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
+          <button onClick={() => { onSave("Access settings updated"); onClose(); }} className="flex-1 h-11 rounded-full bg-[var(--brand)] font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
         </div>
       </div>
     </ModalWrapper>
@@ -200,15 +204,15 @@ export function ManageMemberModal({ isOpen, onClose, member, onSave }) {
     <ModalWrapper isOpen={isOpen} onClose={onClose} title={`Manage Access — ${member?.name.split(" ")[0]}`}>
       <div className="space-y-5">
         <div className="bg-ink-100 rounded-2xl p-4 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white font-bold flex items-center justify-center text-lg">{member?.initials}</div>
+          <div className="w-12 h-12 rounded-full bg-[var(--brand)] text-white font-semibold flex items-center justify-center text-lg">{member?.initials}</div>
           <div>
-            <h3 className="font-black text-[var(--ink)]">{member?.name}</h3>
+            <h3 className="font-semibold text-[var(--ink)]">{member?.name}</h3>
             <p className="text-xs text-ink-500">{member?.relationship} · {member?.email}</p>
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-[var(--ink)] mb-2">Access Level</label>
+          <label className="block text-sm font-semibold text-[var(--ink)] mb-2">Access Level</label>
           <div className="space-y-2">
             <AccessOption
               id="legacy"
@@ -241,14 +245,14 @@ export function ManageMemberModal({ isOpen, onClose, member, onSave }) {
         </div>
 
         <div className="bg-red-50 border border-red-100 rounded-2xl p-4">
-          <h4 className="font-bold text-red-700 text-sm mb-1">Remove from Family Circle</h4>
+          <h4 className="font-semibold text-red-700 text-sm mb-1">Remove from Family Circle</h4>
           <p className="text-xs text-red-600 mb-3">This will revoke all access and remove them from your circle.</p>
-          <button className="px-4 py-2 bg-red-600 text-white font-bold rounded-lg text-sm hover:bg-red-700 transition-colors">Remove Member</button>
+          <button className="px-4 py-2 bg-red-600 text-white font-semibold rounded-lg text-sm hover:bg-red-700 transition-colors">Remove Member</button>
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 h-11 rounded-xl border border-[var(--border)] font-bold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
-          <button onClick={() => { onSave("Member access updated"); onClose(); }} className="flex-1 h-11 rounded-xl bg-[var(--brand)] font-bold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
+          <button onClick={onClose} className="flex-1 h-11 rounded-full border border-[var(--border)] font-semibold text-ink-600 hover:bg-ink-50 transition-colors">Cancel</button>
+          <button onClick={() => { onSave("Member access updated"); onClose(); }} className="flex-1 h-11 rounded-full bg-[var(--brand)] font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">Save Settings</button>
         </div>
       </div>
     </ModalWrapper>
@@ -265,10 +269,10 @@ export function SharedMemoriesModal({ isOpen, onClose, member, memories }) {
           {memories?.map(memory => (
             <div key={memory.id} className="bg-ink-100 rounded-xl p-4 hover:bg-ink-200 transition-colors cursor-pointer group">
               <div className="flex justify-between items-start mb-2">
-                <h4 className="font-serif font-bold text-[var(--ink)]">{memory.title}</h4>
-                <ChevronRightIcon className="text-ink-400 group-hover:text-ink-600 transition-colors" />
+                <h4 className="font-serif font-semibold text-[var(--ink)]">{memory.title}</h4>
+                <ChevronRightIcon className="text-ink-500 group-hover:text-ink-600 transition-colors" />
               </div>
-              <p className="text-[10px] uppercase font-bold text-ink-400 mb-2">by {memory.authorName} &nbsp;·&nbsp; {memory.dateLabel}</p>
+              <p className="text-[11px] uppercase font-semibold text-ink-500 mb-2">by {memory.authorName} &nbsp;·&nbsp; {memory.dateLabel}</p>
               <p className="text-sm text-ink-600 leading-relaxed">{memory.snippet}</p>
             </div>
           ))}
@@ -290,7 +294,7 @@ function AccessOption({ id, title, desc, selected, onClick, iconColor, bg }) {
         {id === "legacy" ? <KeyRound size={16} /> : id === "family" ? <UsersIcon /> : <GlobeIcon />}
       </div>
       <div className="flex-1 min-w-0">
-        <h4 className="font-bold text-[var(--ink)] text-sm">{title}</h4>
+        <h4 className="font-semibold text-[var(--ink)] text-sm">{title}</h4>
         <p className="text-xs text-ink-500 leading-relaxed mt-0.5">{desc}</p>
       </div>
       {selected && <div className="shrink-0 text-[var(--brand)]"><CheckIcon /></div>}
@@ -303,7 +307,7 @@ function RadioOption({ id, title, desc, selected, onClick }) {
     <div onClick={onClick} className={`p-4 rounded-xl border transition-all cursor-pointer ${selected ? "border-[var(--brand)] bg-brand-50/50 ring-1 ring-[var(--brand)]" : "border-[var(--border)] bg-white hover:border-ink-300"}`}>
       <div className="flex items-center gap-3">
         {id === "all" ? <FileIcon /> : id === "family" ? <UsersIcon /> : <GlobeIcon />}
-        <h4 className="font-bold text-[var(--ink)] text-sm">{title}</h4>
+        <h4 className="font-semibold text-[var(--ink)] text-sm">{title}</h4>
         {selected && <div className="ml-auto text-[var(--brand)]"><CheckIcon /></div>}
       </div>
       {desc && <p className="text-xs text-ink-500 leading-relaxed mt-2">{desc}</p>}

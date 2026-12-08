@@ -35,20 +35,20 @@ export default function FamilyTreePage() {
       {/* Header */}
       <header className="mb-10 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-ink-900 dark:text-white font-serif">
+          <h1 className="text-3xl font-semibold tracking-tight text-ink-900 font-serif">
             Family Tree Canvas
           </h1>
-          <p className="mt-1 text-sm font-medium leading-relaxed text-ink-500 dark:text-ink-400">
+          <p className="mt-1 text-sm font-medium leading-relaxed text-ink-500">
             Explore generational layers and connect family memories across generations.
           </p>
         </div>
-        <Link href="/family" className="h-10 w-10 flex items-center justify-center rounded-full bg-ink-100 dark:bg-ink-800 hover:bg-ink-200 dark:hover:bg-ink-700 transition-colors text-ink-600 dark:text-ink-300">
+        <Link href="/family" className="h-10 w-10 flex items-center justify-center rounded-full bg-ink-100 hover:bg-ink-200 transition-colors text-ink-600">
           <ArrowLeft size={20} />
         </Link>
       </header>
 
       {/* Main Tree Card */}
-      <section className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-6 md:p-10 shadow-sm relative overflow-hidden">
+      <section className="bg-white border border-ink-200 rounded-3xl p-6 md:p-10 shadow-sm relative overflow-hidden">
         <FamilyTreeCanvas
           circleId={currentCircleId}
           userToken={userToken}

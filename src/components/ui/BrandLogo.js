@@ -9,8 +9,8 @@
 export default function BrandLogo({ tone = "dark", size = "md", showWordmark = true, className = "" }) {
   const sizes = {
     sm: { mark: "h-7 w-7", top: "text-[7.5px] tracking-[0.5em]", bottom: "text-[14px]" },
-    md: { mark: "h-9 w-9", top: "text-[8.5px] tracking-[0.52em]", bottom: "text-[16.5px]" },
-    lg: { mark: "h-11 w-11", top: "text-[10px] tracking-[0.5em]", bottom: "text-[19px]" },
+    md: { mark: "h-9 w-9", top: "text-[11px] tracking-[0.52em]", bottom: "text-[16.5px]" },
+    lg: { mark: "h-11 w-11", top: "text-[11px] tracking-[0.5em]", bottom: "text-[19px]" },
   }[size];
 
   const textColor = tone === "light" ? "text-white" : "text-ink-900";

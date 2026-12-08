@@ -303,7 +303,7 @@ function MemoryVisual({ item, feature = false }) {
         <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-amber-600 shadow-[0_10px_30px_-10px_rgba(180,83,9,0.45)]">
           <Award size={26} strokeWidth={1.7} aria-hidden="true" />
         </span>
-        <span className="relative mt-3 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-amber-800/80">
+        <span className="relative mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-800/80">
           Life milestone
         </span>
       </div>
@@ -311,7 +311,7 @@ function MemoryVisual({ item, feature = false }) {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-50 to-[#EEF0FF] text-brand-500">
+    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-50 to-brand-50 text-brand-500">
       <ImageIcon size={24} strokeWidth={1.6} className="opacity-70" />
     </div>
   );
@@ -413,7 +413,7 @@ function MemoryRow({ item, onOpen }) {
           {item.title || "Untitled moment"}
         </p>
         <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-ink-500">
-          <KindIcon size={12} strokeWidth={2} className="text-ink-400" />
+          <KindIcon size={12} strokeWidth={2} className="text-ink-500" />
           {kind.label}
           <span className="text-ink-300">·</span>
           {formatRelativeTime(item.occurredAt || item.createdAt)}
@@ -679,7 +679,7 @@ export default function Home() {
               label: item.title || item.label || "Family milestone",
               image:
                 getMemoryCover(item) ||
-                "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=300&q=80",
+                "/placeholders/cover.svg",
               raw: item,
             };
           });
@@ -995,10 +995,10 @@ export default function Home() {
       </motion.header>
 
       {/* ── 2. CAPTURE + FAMILY SPACE ─────────────────────────── */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <motion.section
           {...reveal(0.05)}
-          className="relative overflow-hidden rounded-[24px] bg-ink-900 p-6 text-white shadow-[var(--shadow-lg)] sm:p-8 lg:col-span-8"
+          className="relative overflow-hidden rounded-[24px] bg-ink-900 p-6 text-white shadow-[var(--shadow-lg)] sm:p-8 xl:col-span-8"
         >
           <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-violet/30 blur-[90px]" />
           <div className="pointer-events-none absolute -bottom-40 left-10 h-80 w-96 rounded-full bg-brand-500/35 blur-[100px]" />
@@ -1065,14 +1065,14 @@ export default function Home() {
 
         <motion.section
           {...reveal(0.1)}
-          className="surface-card flex flex-col p-6 lg:col-span-4"
+          className="surface-card flex flex-col p-6 xl:col-span-4"
         >
           <div className="flex items-center justify-between">
             <span className="eyebrow">Family space</span>
             <Link
               href="/family"
               aria-label="Manage family space"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-ink-400 transition hover:bg-ink-900/[0.04] hover:text-ink-900"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-ink-500 transition hover:bg-ink-900/[0.04] hover:text-ink-900"
             >
               <Settings size={16} />
             </Link>
@@ -1175,9 +1175,9 @@ export default function Home() {
       </motion.section>
 
       {/* ── 4. MAIN GRID ──────────────────────────────────────── */}
-      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* LEFT */}
-        <div className="space-y-5 lg:col-span-8">
+        <div className="space-y-5 xl:col-span-8">
           {/* Recent memories */}
           <motion.section {...reveal(0.2)} className="surface-card p-5 sm:p-6">
             <SectionHeader
@@ -1342,7 +1342,7 @@ export default function Home() {
         </div>
 
         {/* RIGHT */}
-        <div className="space-y-5 lg:col-span-4">
+        <div className="space-y-5 xl:col-span-4">
           {/* Timeline */}
           <motion.section {...reveal(0.3)} className="surface-card p-5 sm:p-6">
             <SectionHeader title="Life timeline" href="/timeline" linkLabel="Open" />
@@ -1375,7 +1375,7 @@ export default function Home() {
                         <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-ink-500">
                           <span className="tabular-nums">{mile.year}</span>
                           {mile.isUpcoming && (
-                            <span className="rounded-full bg-amber/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-700">
+                            <span className="rounded-full bg-amber/15 px-1.5 py-px text-[11px] font-semibold text-amber-700">
                               Upcoming
                             </span>
                           )}
@@ -1432,7 +1432,7 @@ export default function Home() {
                               </>
                             ) : null}
                           </span>
-                          <span className="mt-0.5 flex items-center gap-1 text-[11.5px] text-ink-400">
+                          <span className="mt-0.5 flex items-center gap-1 text-[11.5px] text-ink-500">
                             <Clock size={11} /> {timeAgo}
                           </span>
                         </span>
@@ -1450,7 +1450,7 @@ export default function Home() {
               </ul>
             ) : (
               <div className="flex flex-col items-center rounded-2xl bg-ink-900/[0.03] px-4 py-8 text-center">
-                <Bell size={18} className="text-ink-400" />
+                <Bell size={18} className="text-ink-500" />
                 <p className="mt-2 text-[13px] font-medium text-ink-700">All quiet for now</p>
                 <p className="mt-0.5 text-[12.5px] text-ink-500">
                   New memories and answers from your family will show up here.
@@ -1481,7 +1481,7 @@ export default function Home() {
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (
-                          <span className="flex h-full w-full items-center justify-center text-ink-400">
+                          <span className="flex h-full w-full items-center justify-center text-ink-500">
                             <FolderArchive size={20} />
                           </span>
                         )}
@@ -1499,7 +1499,7 @@ export default function Home() {
       </div>
 
       {/* ── 5. FOOTNOTE ───────────────────────────────────────── */}
-      <p className="mt-10 flex items-center justify-center gap-2 text-[12.5px] text-ink-400">
+      <p className="mt-10 flex items-center justify-center gap-2 text-[12.5px] text-ink-500">
         <Lock size={12} /> Your family space is private, encrypted and always yours.
       </p>
     </div>

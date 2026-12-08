@@ -1,19 +1,22 @@
 "use client";
 
+import { confirmAction } from "@/components/ui/ConfirmDialog";
+
 import { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
+import Button from "@/components/ui/Button";
+import Tabs from "@/components/ui/Tabs";
+import EmptyState from "@/components/ui/EmptyState";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthProvider";
-import DashboardHeader from "@/components/layout/DashboardHeader";
 import WavesBackground from "@/components/layout/WavesBackground";
-import { UserPlus, Heart, Lock, Check, TreePine, X, ShieldCheck, Clock, Mic, FileText, Image as ImageIcon, Film, Play, Link2, Unlink, FolderHeart, Plus, Square, Radio, Trash2, Loader2, Sparkles, BookOpen } from "lucide-react";
+import { UserPlus, Heart, Lock, Check, TreePine, X, ShieldCheck, Clock, Mic, FileText, Image as ImageIcon, Film, Play, Link2, Unlink, FolderHeart, Plus, Square, Radio, Trash2, Loader2, Sparkles, BookOpen, Users, Mail, MessageCircleQuestion } from "lucide-react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp, fadeIn } from "@/lib/animations";
 import InviteMemberModal from "./components/InviteMemberModal";
 import LinkMemoryModal from "./components/LinkMemoryModal";
 import CreateFamilyAlbumModal from "./components/CreateFamilyAlbumModal";
 import FamilyTreeCanvas from "./components/FamilyTreeCanvas";
-import FamilyMissionsWidget from "./components/FamilyMissionsWidget";
 import VoicePlayer from "@/components/ui/VoicePlayer";
 import CardMediaSlider from "@/components/ui/CardMediaSlider";
 import TimeCapsuleCountdown from "@/components/ui/TimeCapsuleCountdown";
@@ -49,49 +52,8 @@ import {
   getFamilyCircleVaults,
   getFamilyCircleAlbumsFromBackend
 } from "@/services/backend";
-
-const MOCK_MEMBERS = [
-  {
-    id: "m1",
-    name: "Sarah Murphy",
-    role: "Partner",
-    isAdmin: true,
-    sharedCount: 234,
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80"
-  },
-  {
-    id: "m2",
-    name: "Ciarán Murphy",
-    role: "Son",
-    isAdmin: false,
-    sharedCount: 56,
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80"
-  },
-  {
-    id: "m3",
-    name: "Aoife Murphy",
-    role: "Daughter",
-    isAdmin: false,
-    sharedCount: 43,
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
-  },
-  {
-    id: "m4",
-    name: "Declan O'Brien",
-    role: "Father",
-    isAdmin: false,
-    sharedCount: 18,
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80"
-  },
-  {
-    id: "m5",
-    name: "Brigid O'Brien",
-    role: "Sister",
-    isAdmin: false,
-    sharedCount: 67,
-    avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=150&q=80"
-  }
-];
+import { toast, showToastMessage } from "@/components/ui/Toast";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 
 const INITIAL_PERMISSIONS = [
   { id: "p1", label: "Members can view shared memories", enabled: true },
@@ -135,20 +97,6 @@ const LEGACY_SETTINGS_DATA = [
   }
 ];
 
-const FAMILY_TREE_DATA = {
-  me: {
-    name: "Seán",
-    role: "You",
-    avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=150&q=80"
-  },
-  members: [
-    { name: "Sarah", role: "Partner", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" },
-    { name: "Ciarán", role: "Son", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" },
-    { name: "Aoife", role: "Daughter", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" },
-    { name: "Declan", role: "Father", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" }
-  ]
-};
-
 function FamilyCircleContent() {
   const auth = useAuth() || {};
   const currentProfile = auth.profile;
@@ -186,7 +134,9 @@ function FamilyCircleContent() {
   });
   const [editingSetting, setEditingSetting] = useState(null);
   const [selectedOption, setSelectedOption] = useState("");
-  const [toastMessage, setToastMessage] = useState("");
+  // In-page messages now go to the shared toast system; the old banner below no longer renders.
+  const toastMessage = null;
+  const setToastMessage = showToastMessage;
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const [isCreateAlbumModalOpen, setIsCreateAlbumModalOpen] = useState(false);
@@ -254,7 +204,7 @@ function FamilyCircleContent() {
       qTimerRef.current = setInterval(() => setQuestionRecordSecs(s => s + 1), 1000);
     } catch (err) {
       console.error("Mic access error:", err);
-      alert("Could not access microphone.");
+      toast.error("Could not access microphone.");
     }
   };
 
@@ -297,7 +247,7 @@ function FamilyCircleContent() {
       rTimerRef.current = setInterval(() => setReplyRecordSecs(s => s + 1), 1000);
     } catch (err) {
       console.error("Mic access error:", err);
-      alert("Could not access microphone.");
+      toast.error("Could not access microphone.");
     }
   };
 
@@ -883,7 +833,7 @@ function FamilyCircleContent() {
   };
 
   const handleRemoveMember = async (userId) => {
-    if (!confirm("Are you sure you want to remove this member from the family circle?")) return;
+    if (!(await confirmAction("They will lose access to everything shared with your family circle. You can invite them again later.", { title: "Remove this member?", confirmLabel: "Remove member", destructive: true }))) return;
     
     try {
       const token = localStorage.getItem("spokenOdysseyToken") || localStorage.getItem("token");
@@ -916,7 +866,7 @@ function FamilyCircleContent() {
           role: invitation.relationship || "Family Member",
           isAdmin: false,
           sharedCount: 12,
-          avatar: invitation.sender.avatar || invitation.sender.photoURL || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+          avatar: invitation.sender.avatar || invitation.sender.photoURL || "/placeholders/avatar.svg"
         },
         ...prev
       ]);
@@ -945,75 +895,47 @@ function FamilyCircleContent() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="w-full relative pb-24 min-h-screen"
+        className="relative w-full"
       >
-        <DashboardHeader />
 
-        <div className="w-full mt-2 md:mt-6">
+        <div className="w-full">
           
           {/* Header section */}
-          <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+          <motion.div variants={fadeInUp} className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="text-[32px] md:text-[36px] font-bold text-ink-900 dark:text-white tracking-tight leading-tight">Family Circle</h1>
-              <p className="text-ink-500 dark:text-ink-400 font-medium text-[15px] mt-1">{membersList.length} members · Private space</p>
+              <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-900 sm:text-[36px]">Family</h1>
+              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-500">{membersList.length} members · Your private family circle</p>
             </div>
             
-            <div className="flex items-center gap-3">
-              <button 
-                onClick={() => setIsLinkModalOpen(true)}
-                className="bg-white hover:bg-ink-50 dark:bg-ink-800 dark:hover:bg-ink-700 text-[#4A3AFF] dark:text-brand-300 border border-[#4A3AFF]/30 dark:border-brand-500/30 px-4 py-2.5 rounded-[12px] font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95 text-[14px]"
-              >
-                <Link2 size={18} strokeWidth={2.5} />
-                <span>Link Memory</span>
-              </button>
-
-              <button 
-                onClick={() => setIsInviteModalOpen(true)}
-                className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-5 py-2.5 rounded-[12px] font-bold transition-all shadow-md flex items-center justify-center gap-2 max-w-max cursor-pointer active:scale-95 text-[14px]"
-              >
-                <UserPlus size={18} strokeWidth={2.5} />
-                <span>Invite member</span>
-              </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Button variant="secondary" icon={Sparkles} href="/family-historian">
+                AI Historian
+              </Button>
+              <Button variant="secondary" icon={Link2} onClick={() => setIsLinkModalOpen(true)}>
+                Link memory
+              </Button>
+              <Button variant="primary" icon={UserPlus} onClick={() => setIsInviteModalOpen(true)}>
+                Invite member
+              </Button>
             </div>
           </motion.div>
 
-          {/* Tab Bar - Exact Figma match with dynamic badge count */}
-          <motion.div variants={fadeInUp} className="bg-white/80 dark:bg-ink-900/80 border border-[#DADDE9]/70 dark:border-ink-800 p-1.5 rounded-[20px] inline-flex items-center gap-1.5 mb-8 overflow-x-auto max-w-full shadow-xs">
-            {[
-              { id: "Members", label: "Members" },
-              { id: "Invitations", label: "Invitations", badge: invitationsList.length + pendingApprovals.length },
-              { id: "Shared Memories", label: "Shared Memories" },
-              { id: "Family Albums", label: "Family Albums" },
-              { id: "Ask Family", label: "Ask Family" },
-              { id: "Family Tree", label: "Family Tree" },
-              { id: "Legacy Access", label: "Legacy Access" },
-              { id: "AI Historian", label: "✨ AI Historian", href: "/family-historian" }
-            ].map(tab => (
-              <button 
-                key={tab.id}
-                onClick={() => {
-                  if (tab.href) {
-                    router.push(tab.href);
-                  } else {
-                    setActiveTab(tab.id);
-                  }
-                }}
-                className={`px-5 py-2.5 rounded-[14px] text-[14px] font-bold transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
-                  activeTab === tab.id 
-                  ? "bg-[#4A3AFF] text-white shadow-md" 
-                  : "text-[#3F436E] dark:text-ink-300 hover:text-ink-900 dark:hover:text-white hover:bg-[#F3F2FF] dark:hover:bg-ink-800"
-                }`}
-              >
-                <span>{tab.label}</span>
-                {tab.badge !== undefined && tab.badge > 0 && (
-                  <span className={`w-5 h-5 rounded-full text-[11px] font-extrabold flex items-center justify-center ${
-                    activeTab === tab.id ? "bg-white text-[#4A3AFF]" : "bg-[#4A3AFF] text-white"
-                  }`}>
-                    {tab.badge}
-                  </span>
-                )}
-              </button>
-            ))}
+          {/* Section tabs — scroll sideways on phones */}
+          <motion.div variants={fadeInUp} className="mb-8">
+            <Tabs
+              ariaLabel="Family sections"
+              value={activeTab}
+              onChange={setActiveTab}
+              items={[
+                { id: "Members", label: "Members", icon: Users },
+                { id: "Invitations", label: "Invitations", icon: Mail, badge: invitationsList.length + pendingApprovals.length },
+                { id: "Shared Memories", label: "Shared memories", icon: Heart },
+                { id: "Family Albums", label: "Albums", icon: FolderHeart },
+                { id: "Ask Family", label: "Ask family", icon: MessageCircleQuestion },
+                { id: "Family Tree", label: "Family tree", icon: TreePine },
+                { id: "Legacy Access", label: "Legacy access", icon: ShieldCheck },
+              ]}
+            />
           </motion.div>
 
           {/* Active Tab Content: Members */}
@@ -1041,45 +963,45 @@ function FamilyCircleContent() {
                       variants={fadeInUp}
                       key={member.id} 
                       className={`figma-card p-6 flex items-center justify-between transition-all duration-300 ${
-                        member.isAdmin ? "ring-2 ring-[#4A3AFF]" : ""
+                        member.isAdmin ? "ring-2 ring-brand-500" : ""
                       }`}
                     >
                       <div className="flex items-center gap-4">
                         <div className="relative shrink-0">
                           {hasRealPhoto ? (
-                            <img src={realPhoto} alt={nameToDisplay} className="w-14 h-14 rounded-full object-cover border border-[#DADDE9]/50 shadow-xs" />
+                            <img src={realPhoto} alt={nameToDisplay} className="w-14 h-14 rounded-full object-cover border border-ink-200/50 shadow-xs" />
                           ) : (
-                            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#4A3AFF] to-[#6C5DD3] text-white font-black text-lg flex items-center justify-center border-2 border-white dark:border-ink-800 shadow-xs">
+                            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-brand-500 to-brand-500 text-white font-semibold text-lg flex items-center justify-center border-2 border-white shadow-xs">
                               {initials}
                             </div>
                           )}
                           {member.isAdmin && (
-                            <div className="absolute -bottom-1 -right-1 bg-[#4A3AFF] text-white w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#EEEDFF]">
+                            <div className="absolute -bottom-1 -right-1 bg-brand-500 text-white w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-50">
                               <ShieldCheck size={10} strokeWidth={3} />
                             </div>
                           )}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-[17px] text-ink-900 dark:text-white leading-tight">{nameToDisplay}</h3>
+                            <h3 className="font-semibold text-[17px] text-ink-900 leading-tight">{nameToDisplay}</h3>
                           </div>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[13px] font-medium text-ink-600 dark:text-ink-400">{relationshipToDisplay}</span>
+                            <span className="text-[13px] font-medium text-ink-600">{relationshipToDisplay}</span>
                             {member.role === "ADMIN" || member.isAdmin ? (
-                              <span className="bg-[#4A3AFF] text-white text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Admin</span>
+                              <span className="bg-brand-500 text-white text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Admin</span>
                             ) : member.role === "ADULT_MEMBER" ? (
-                              <span className="bg-[#F3F2FF] text-[#4A3AFF] dark:bg-brand-900 dark:text-brand-300 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Adult Member</span>
+                              <span className="bg-brand-50 text-brand-500 text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Adult Member</span>
                             ) : member.role === "CONTRIBUTOR" ? (
-                              <span className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Contributor</span>
+                              <span className="bg-emerald-50 text-emerald-700 text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Contributor</span>
                             ) : member.role === "RESTRICTED_MINOR" ? (
-                              <span className="bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Minor</span>
+                              <span className="bg-amber-50 text-amber-700 text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Minor</span>
                             ) : member.role === "GUEST" ? (
-                              <span className="bg-ink-100 text-ink-600 dark:bg-ink-800 dark:text-ink-300 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Guest</span>
+                              <span className="bg-ink-100 text-ink-600 text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Guest</span>
                             ) : (
-                              <span className="bg-[#F3F2FF] text-[#4A3AFF] text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Member</span>
+                              <span className="bg-brand-50 text-brand-500 text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[6px]">Member</span>
                             )}
                           </div>
-                          <p className="text-[12px] font-medium text-ink-500 dark:text-ink-400 mt-1">{member.sharedCount || 0} shared memories</p>
+                          <p className="text-[12px] font-medium text-ink-500 mt-1">{member.sharedCount || 0} shared memories</p>
                         </div>
                       </div>
                       
@@ -1091,15 +1013,15 @@ function FamilyCircleContent() {
                 <motion.button 
                   onClick={() => setIsInviteModalOpen(true)}
                   variants={fadeInUp} 
-                  className="relative w-full rounded-[20px] p-6 bg-[#4A3AFF] hover:bg-[#3A2AE6] transition-all flex flex-col justify-center text-left shadow-md group cursor-pointer"
+                  className="relative w-full rounded-[20px] p-6 bg-brand-500 hover:bg-brand-600 transition-all flex flex-col justify-center text-left shadow-md group cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-white text-[#4A3AFF] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-white text-brand-500 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-sm">
                       <UserPlus size={20} strokeWidth={2.5} />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[18px] text-white mb-0.5">Invite a family member</h3>
-                      <span className="bg-[#F3F2FF] text-[#4A3AFF] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[6px]">Admin only</span>
+                      <h3 className="font-semibold text-[18px] text-white mb-0.5">Invite a family member</h3>
+                      <span className="bg-brand-50 text-brand-500 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-[6px]">Admin only</span>
                     </div>
                   </div>
                 </motion.button>
@@ -1108,17 +1030,17 @@ function FamilyCircleContent() {
               {/* Permissions & Security Section */}
               <motion.div variants={fadeInUp} className="flex flex-col lg:flex-row gap-6 lg:gap-8">
                 <div className="p-6 pb-2">
-                  <h2 className="font-bold text-[18px] text-ink-900 dark:text-white">Circle permissions</h2>
+                  <h2 className="font-semibold text-[18px] text-ink-900">Circle permissions</h2>
                 </div>
                 <div className="flex flex-col flex-1">
                   {permissions.map((perm, index) => (
-                    <div key={perm.id} className={`flex items-center justify-between p-6 ${index !== permissions.length - 1 ? "border-b border-ink-100 dark:border-ink-800" : ""}`}>
-                      <span className="text-[15px] font-medium text-ink-600 dark:text-ink-300">{perm.label}</span>
+                    <div key={perm.id} className={`flex items-center justify-between p-6 ${index !== permissions.length - 1 ? "border-b border-ink-100" : ""}`}>
+                      <span className="text-[15px] font-medium text-ink-600">{perm.label}</span>
                       
                       {/* Custom Toggle Switch */}
                       <button 
                         onClick={() => togglePermission(perm.id)}
-                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${perm.enabled ? "bg-[#4A3AFF]" : "bg-ink-200 dark:bg-ink-700"}`}
+                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${perm.enabled ? "bg-brand-500" : "bg-ink-200"}`}
                       >
                         <span className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${perm.enabled ? "translate-x-6 shadow-sm" : "translate-x-1"}`} />
                       </button>
@@ -1129,18 +1051,18 @@ function FamilyCircleContent() {
 
               {/* Admin Pending Approvals Portal Card (Visible when Admin has pending requests across family circle) */}
               {adminPendingVaultRequests.length > 0 && (
-                <motion.div variants={fadeInUp} className="figma-card p-6 md:p-8 bg-gradient-to-r from-amber-500/10 via-orange-50/40 to-amber-50/20 dark:from-amber-950/40 dark:to-ink-900 border border-amber-300 dark:border-amber-700/60 shadow-md">
+                <motion.div variants={fadeInUp} className="figma-card p-6 md:p-8 bg-gradient-to-r from-amber-500/10 via-orange-50/40 to-amber-50/20 border border-amber-300 shadow-md">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shadow-xs">
+                      <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-semibold shadow-xs">
                         <Clock size={20} />
                       </div>
                       <div>
-                        <h2 className="font-bold text-lg text-ink-900 dark:text-white flex items-center gap-2">
+                        <h2 className="font-semibold text-lg text-ink-900 flex items-center gap-2">
                           <span>Family Circle Admin Release Requests</span>
-                          <span className="bg-amber-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">{adminPendingVaultRequests.length}</span>
+                          <span className="bg-amber-600 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">{adminPendingVaultRequests.length}</span>
                         </h2>
-                        <p className="text-xs text-ink-600 dark:text-ink-300 font-medium">
+                        <p className="text-xs text-ink-600 font-medium">
                           Review and verify digital legacy vault release requests submitted by connected family members.
                         </p>
                       </div>
@@ -1149,32 +1071,32 @@ function FamilyCircleContent() {
 
                   <div className="space-y-3 pt-2">
                     {adminPendingVaultRequests.map((req) => (
-                      <div key={req.id} className="p-4 bg-white dark:bg-ink-800 rounded-2xl border border-amber-200 dark:border-ink-700 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+                      <div key={req.id} className="p-4 bg-white rounded-2xl border border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-ink-900 dark:text-white">
+                            <span className="font-semibold text-sm text-ink-900">
                               Target Vault: {req.targetUser?.name || req.targetUser?.displayName || "Family Member"}
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase bg-amber-100 text-amber-800 border border-amber-200">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase bg-amber-100 text-amber-800 border border-amber-200">
                               PENDING APPROVAL
                             </span>
                           </div>
-                          <p className="text-xs text-ink-600 dark:text-ink-300 font-medium mt-1">
-                            Requested by: <span className="font-bold text-ink-800 dark:text-ink-200">{req.requester?.name || req.requester?.displayName || "Administrator"}</span>
+                          <p className="text-xs text-ink-600 font-medium mt-1">
+                            Requested by: <span className="font-semibold text-ink-800">{req.requester?.name || req.requester?.displayName || "Administrator"}</span>
                           </p>
-                          <p className="text-xs text-ink-500 dark:text-ink-400 italic mt-0.5">"{req.reason}"</p>
+                          <p className="text-xs text-ink-500 italic mt-0.5">"{req.reason}"</p>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
                           <button
                             onClick={() => handleRejectVaultRelease(req.id)}
-                            className="px-3.5 py-2 border border-ink-300 dark:border-ink-600 text-ink-700 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-700 rounded-xl text-xs font-bold transition cursor-pointer"
+                            className="px-3.5 py-2 border border-ink-300 text-ink-700 hover:bg-ink-100 rounded-full text-xs font-semibold transition cursor-pointer"
                           >
                             Reject
                           </button>
                           <button
                             onClick={() => handleApproveVaultRelease(req.id)}
-                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer flex items-center gap-1.5"
+                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-semibold shadow-md transition cursor-pointer flex items-center gap-1.5"
                           >
                             <ShieldCheck size={15} />
                             <span>Approve & Release Archive</span>
@@ -1190,38 +1112,38 @@ function FamilyCircleContent() {
               {(isAdmin || currentProfile?.role === "ADMIN") && guardianMinorsList.length > 0 && (
                 <motion.div variants={fadeInUp} className="mt-8 figma-card p-6 md:p-8">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-semibold">
                       <ShieldCheck size={20} />
                     </div>
                     <div>
-                      <h2 className="font-bold text-[18px] text-ink-900 dark:text-white">Guardian & Minor Safety Controls</h2>
-                      <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Manage posting privileges and consent for minor accounts.</p>
+                      <h2 className="font-semibold text-[18px] text-ink-900">Guardian & Minor Safety Controls</h2>
+                      <p className="text-xs text-ink-500 font-medium">Manage posting privileges and consent for minor accounts.</p>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     {guardianMinorsList.map(({ user, consent }) => (
-                      <div key={user?.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-ink-50 dark:bg-ink-800/60 rounded-2xl border border-ink-200/60 dark:border-ink-700/60 gap-4">
+                      <div key={user?.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-ink-50 rounded-2xl border border-ink-200/60 gap-4">
                         <div className="flex items-center gap-3">
                           <img
-                            src={user?.photoURL || "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80"}
+                            src={user?.photoURL || "/placeholders/avatar.svg"}
                             alt={user?.displayName || "Minor User"}
-                            className="w-11 h-11 rounded-full object-cover border border-[#DADDE9]"
+                            className="w-11 h-11 rounded-full object-cover border border-ink-200"
                           />
                           <div>
-                            <h4 className="font-bold text-sm text-ink-900 dark:text-white">{user?.displayName || user?.name || "Minor Member"}</h4>
-                            <p className="text-xs text-ink-500 dark:text-ink-400">{user?.email}</p>
+                            <h4 className="font-semibold text-sm text-ink-900">{user?.displayName || user?.name || "Minor Member"}</h4>
+                            <p className="text-xs text-ink-500">{user?.email}</p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-4 shrink-0">
-                          <span className="text-xs font-medium text-ink-600 dark:text-ink-300">
+                          <span className="text-xs font-medium text-ink-600">
                             Allow publishing without approval:
                           </span>
                           <button
                             onClick={() => handleToggleConsentPost(user?.id, consent?.canPostWithoutApproval)}
                             className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${
-                              consent?.canPostWithoutApproval ? "bg-emerald-500" : "bg-ink-300 dark:bg-ink-700"
+                              consent?.canPostWithoutApproval ? "bg-emerald-500" : "bg-ink-300"
                             }`}
                           >
                             <span
@@ -1243,21 +1165,13 @@ function FamilyCircleContent() {
           {activeTab === "Invitations" && (
             <motion.div variants={staggerContainer} initial="hidden" animate="show">
               {invitationsList.length === 0 && pendingApprovals.length === 0 ? (
-                <motion.div variants={fadeInUp} className="figma-card p-12 text-center flex flex-col items-center justify-center max-w-xl mx-auto my-8">
-                  <div className="w-16 h-16 rounded-full bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-4 shadow-xs">
-                    <UserPlus size={28} />
-                  </div>
-                  <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-2">No Pending Invitations</h2>
-                  <p className="text-sm font-medium text-ink-500 dark:text-ink-400 mb-6">
-                    You're all caught up! New family circle invitations and member join requests will appear here.
-                  </p>
-                  <button 
-                    onClick={() => setIsInviteModalOpen(true)}
-                    className="px-6 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95"
-                  >
-                    <UserPlus size={16} />
-                    <span>Invite Family Member</span>
-                  </button>
+                <motion.div variants={fadeInUp}>
+                  <EmptyState
+                    icon={UserPlus}
+                    title="No pending invitations"
+                    description="You're all caught up. New invitations and requests to join your family circle will appear here."
+                    action={<Button icon={UserPlus} onClick={() => setIsInviteModalOpen(true)}>Invite a family member</Button>}
+                  />
                 </motion.div>
               ) : (
                 <div className="space-y-6 max-w-4xl mx-auto my-4">
@@ -1266,17 +1180,17 @@ function FamilyCircleContent() {
                     <div className="space-y-4">
                       <div className="p-2 mb-1 flex items-center justify-between">
                         <div>
-                          <h2 className="font-bold text-xl text-ink-900 dark:text-white mb-0.5 flex items-center gap-2">
+                          <h2 className="font-semibold text-xl text-ink-900 mb-0.5 flex items-center gap-2">
                             <span>Member Join Requests</span>
-                            <span className="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">{pendingApprovals.length}</span>
+                            <span className="bg-amber-500 text-white text-xs font-semibold px-2 py-0.5 rounded-full">{pendingApprovals.length}</span>
                           </h2>
-                          <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">People who accepted your invitation link and are waiting for your approval to join.</p>
+                          <p className="text-xs text-ink-500 font-medium">People who accepted your invitation link and are waiting for your approval to join.</p>
                         </div>
                       </div>
 
                       {pendingApprovals.map((approval) => {
                         const displayName = approval.receiverName || approval.receiver?.displayName || approval.receiver?.name || approval.email || "Family Member";
-                        const avatar = approval.receiverAvatar || approval.receiver?.photoURL || approval.receiver?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80";
+                        const avatar = approval.receiverAvatar || approval.receiver?.photoURL || approval.receiver?.avatar || "/placeholders/avatar.svg";
 
                         return (
                           <motion.div 
@@ -1288,31 +1202,31 @@ function FamilyCircleContent() {
                               <img 
                                 src={avatar} 
                                 alt={displayName} 
-                                className="w-14 h-14 rounded-full object-cover border-2 border-[#DADDE9]" 
+                                className="w-14 h-14 rounded-full object-cover border-2 border-ink-200" 
                               />
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h3 className="font-bold text-[17px] text-ink-900 dark:text-white">{displayName}</h3>
-                                  <span className="px-3 py-1 bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 rounded-full text-xs font-bold border border-amber-200/80 dark:border-amber-800/50 flex items-center gap-1.5">
+                                  <h3 className="font-semibold text-[17px] text-ink-900">{displayName}</h3>
+                                  <span className="px-3 py-1 bg-amber-50 text-amber-600 rounded-full text-xs font-semibold border border-amber-200/80 flex items-center gap-1.5">
                                     <Clock size={13} className="text-amber-500" />
                                     <span>Wants to join as {approval.relationship || "Family Member"}</span>
                                   </span>
                                 </div>
-                                <p className="text-xs font-medium text-ink-500 dark:text-ink-400 mt-1">{approval.email || approval.receiver?.email || approval.phoneNumber}</p>
-                                <p className="text-[11px] text-ink-400 mt-0.5">Method: {approval.method || "LINK"} • Pending Admin Approval</p>
+                                <p className="text-xs font-medium text-ink-500 mt-1">{approval.email || approval.receiver?.email || approval.phoneNumber}</p>
+                                <p className="text-[11px] text-ink-500 mt-0.5">Method: {approval.method || "LINK"} • Pending Admin Approval</p>
                               </div>
                             </div>
 
                             <div className="flex items-center gap-3 shrink-0">
                               <button
                                 onClick={() => handleDeclineApproval(approval.id)}
-                                className="px-4 py-2.5 border border-ink-200 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800 rounded-xl text-xs font-bold transition cursor-pointer"
+                                className="px-4 py-2.5 border border-ink-200 text-ink-600 hover:bg-ink-100 rounded-full text-xs font-semibold transition cursor-pointer"
                               >
                                 Decline
                               </button>
                               <button
                                 onClick={() => handleApproveInvitation(approval.id)}
-                                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer active:scale-95 flex items-center gap-1.5"
+                                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-semibold shadow-md transition cursor-pointer active:scale-95 flex items-center gap-1.5"
                               >
                                 <Check size={16} strokeWidth={2.5} />
                                 <span>Approve</span>
@@ -1328,8 +1242,8 @@ function FamilyCircleContent() {
                   {invitationsList.length > 0 && (
                     <div className="space-y-4 pt-2">
                       <div className="p-2 mb-1">
-                        <h2 className="font-bold text-xl text-ink-900 dark:text-white mb-0.5">Incoming Invitations ({invitationsList.length})</h2>
-                        <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Review and accept invitations from family members wishing to connect.</p>
+                        <h2 className="font-semibold text-xl text-ink-900 mb-0.5">Incoming Invitations ({invitationsList.length})</h2>
+                        <p className="text-xs text-ink-500 font-medium">Review and accept invitations from family members wishing to connect.</p>
                       </div>
 
                       {invitationsList.map((inv) => (
@@ -1340,32 +1254,32 @@ function FamilyCircleContent() {
                         >
                           <div className="flex items-center gap-4">
                             <img 
-                              src={inv.sender?.avatar || inv.sender?.photoURL || "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=150&q=80"} 
+                              src={inv.sender?.avatar || inv.sender?.photoURL || "/placeholders/avatar.svg"} 
                               alt={inv.sender?.name || inv.sender?.displayName} 
-                              className="w-14 h-14 rounded-full object-cover border-2 border-[#DADDE9]" 
+                              className="w-14 h-14 rounded-full object-cover border-2 border-ink-200" 
                             />
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="font-bold text-[17px] text-ink-900 dark:text-white">{inv.sender?.displayName || inv.sender?.name || "Family Member"}</h3>
-                                <span className="px-3 py-1 bg-[#F3F2FF] dark:bg-brand-900 text-[#4A3AFF] dark:text-brand-300 rounded-full text-xs font-bold border border-[#DADDE9] dark:border-brand-800/40">
+                                <h3 className="font-semibold text-[17px] text-ink-900">{inv.sender?.displayName || inv.sender?.name || "Family Member"}</h3>
+                                <span className="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-semibold border border-ink-200">
                                   Wants to connect as {inv.relationship || "Family"}
                                 </span>
                               </div>
-                              <p className="text-xs font-medium text-ink-500 dark:text-ink-400 mt-1">{inv.sender?.email}</p>
-                              <p className="text-[11px] text-ink-400 mt-0.5">Received {inv.createdAt ? new Date(inv.createdAt).toLocaleDateString() : "recently"}</p>
+                              <p className="text-xs font-medium text-ink-500 mt-1">{inv.sender?.email}</p>
+                              <p className="text-[11px] text-ink-500 mt-0.5">Received {inv.createdAt ? new Date(inv.createdAt).toLocaleDateString() : "recently"}</p>
                             </div>
                           </div>
 
                           <div className="flex items-center gap-3 shrink-0">
                             <button
                               onClick={() => handleDeclineInvitation(inv)}
-                              className="px-4 py-2.5 border border-ink-200 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800 rounded-xl text-xs font-bold transition cursor-pointer"
+                              className="px-4 py-2.5 border border-ink-200 text-ink-600 hover:bg-ink-100 rounded-full text-xs font-semibold transition cursor-pointer"
                             >
                               Decline
                             </button>
                             <button
                               onClick={() => handleAcceptInvitation(inv)}
-                              className="px-5 py-2.5 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer active:scale-95 flex items-center gap-1.5"
+                              className="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-full text-xs font-semibold shadow-md transition cursor-pointer active:scale-95 flex items-center gap-1.5"
                             >
                               <Check size={16} strokeWidth={2.5} />
                               <span>Accept & Connect</span>
@@ -1385,8 +1299,8 @@ function FamilyCircleContent() {
             <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-8">
               {/* Question Composer Card */}
               <motion.div id="ask-family-composer" variants={fadeInUp} className="figma-card p-6 md:p-8 transition-all duration-500">
-                <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-2">Ask a Family Question</h2>
-                <p className="text-xs text-ink-500 dark:text-ink-400 font-medium mb-4">
+                <h2 className="text-xl font-semibold text-ink-900 mb-2">Ask a Family Question</h2>
+                <p className="text-xs text-ink-500 font-medium mb-4">
                   Ask a question via text or record a voice question to start a family memory discussion.
                 </p>
 
@@ -1397,23 +1311,23 @@ function FamilyCircleContent() {
                       value={newQuestionText}
                       onChange={(e) => setNewQuestionText(e.target.value)}
                       placeholder="e.g. What was grandpa's favorite memory growing up? Or record a voice question below!"
-                      className="w-full p-4 rounded-2xl border border-[#DADDE9]/70 dark:border-ink-800 bg-white dark:bg-ink-900 text-ink-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-[#4A3AFF] focus:outline-none transition resize-none"
+                      className="w-full p-4 rounded-2xl border border-ink-200/70 bg-white text-ink-900 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none transition resize-none"
                     />
                   </div>
 
                   {/* Voice Question Recording Panel */}
-                  <div className="p-3 bg-brand-50/70 dark:bg-brand-900/40 rounded-2xl border border-[#DADDE9]/80 flex flex-wrap items-center justify-between gap-3">
+                  <div className="p-3 bg-brand-50/70 rounded-2xl border border-ink-200/80 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       {isRecordingQuestion ? (
                         <div className="flex items-center gap-2">
                           <span className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
-                          <span className="text-xs font-bold text-red-600 dark:text-red-400">
+                          <span className="text-xs font-semibold text-red-600">
                             Recording ({formatSecs(questionRecordSecs)})
                           </span>
                           <button
                             type="button"
                             onClick={stopQuestionRecording}
-                            className="px-3 py-1 bg-red-600 text-white rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1 bg-red-600 text-white rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer"
                           >
                             <Square size={12} /> Stop
                           </button>
@@ -1424,7 +1338,7 @@ function FamilyCircleContent() {
                           <button
                             type="button"
                             onClick={cancelQuestionRecording}
-                            className="p-1.5 text-ink-400 hover:text-red-500 transition cursor-pointer"
+                            className="p-1.5 text-ink-500 hover:text-red-500 transition cursor-pointer"
                             title="Discard recording"
                           >
                             <Trash2 size={15} />
@@ -1434,25 +1348,25 @@ function FamilyCircleContent() {
                         <button
                           type="button"
                           onClick={startQuestionRecording}
-                          className="px-4 py-2 bg-white dark:bg-ink-800 hover:bg-ink-100 text-[#4A3AFF] dark:text-brand-300 border border-[#DADDE9] rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-xs transition"
+                          className="px-4 py-2 bg-white hover:bg-ink-100 text-brand-500 border border-ink-200 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer shadow-xs transition"
                         >
-                          <Mic size={15} className="text-[#4A3AFF]" />
+                          <Mic size={15} className="text-brand-500" />
                           <span>Record Voice Question</span>
                         </button>
                       )}
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-ink-500 dark:text-ink-400">Category:</span>
+                      <span className="text-xs font-semibold text-ink-500">Category:</span>
                       {["Heritage", "Childhood", "Traditions", "Fun"].map((cat) => (
                         <button
                           type="button"
                           key={cat}
                           onClick={() => setPromptCategory(cat)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                             promptCategory === cat
-                              ? "bg-[#4A3AFF] text-white shadow-xs"
-                              : "bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 hover:bg-ink-200"
+                              ? "bg-brand-500 text-white shadow-xs"
+                              : "bg-ink-100 text-ink-600 hover:bg-ink-200"
                           }`}
                         >
                           {cat}
@@ -1463,7 +1377,7 @@ function FamilyCircleContent() {
                     <button
                       type="submit"
                       disabled={!newQuestionText.trim() && !questionAudioBlob && !questionAudioUrl}
-                      className="px-6 py-2.5 bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer active:scale-95 ml-auto"
+                      className="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-white rounded-full text-xs font-semibold shadow-md transition cursor-pointer active:scale-95 ml-auto"
                     >
                       Post Question
                     </button>
@@ -1474,12 +1388,12 @@ function FamilyCircleContent() {
               {/* Prompts Stream */}
               <div className="space-y-6">
                 {promptsLoading ? (
-                  <div className="text-center py-12 text-ink-400 text-sm font-medium">Loading family questions...</div>
+                  <div className="text-center py-12 text-ink-500 text-sm font-medium">Loading family questions...</div>
                 ) : promptsList.length === 0 ? (
                   <div className="figma-card p-12 text-center flex flex-col items-center justify-center">
-                    <TreePine size={32} className="text-[#4A3AFF] mb-3" />
-                    <h3 className="font-bold text-base text-ink-900 dark:text-white">No family questions yet</h3>
-                    <p className="text-xs text-ink-400 max-w-sm mt-1">
+                    <TreePine size={32} className="text-brand-500 mb-3" />
+                    <h3 className="font-semibold text-base text-ink-900">No family questions yet</h3>
+                    <p className="text-xs text-ink-500 max-w-sm mt-1">
                       Be the first to post a question above to ignite family conversations!
                     </p>
                   </div>
@@ -1489,40 +1403,40 @@ function FamilyCircleContent() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <img
-                            src={prompt.createdBy?.photoURL || "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=150&q=80"}
+                            src={prompt.createdBy?.photoURL || "/placeholders/avatar.svg"}
                             alt={prompt.createdBy?.displayName || "Member"}
-                            className="w-10 h-10 rounded-full object-cover border border-[#DADDE9]"
+                            className="w-10 h-10 rounded-full object-cover border border-ink-200"
                           />
                           <div>
-                            <h4 className="font-bold text-sm text-ink-900 dark:text-white leading-tight">
+                            <h4 className="font-semibold text-sm text-ink-900 leading-tight">
                               {prompt.createdBy?.displayName || prompt.createdBy?.name || "Family Member"}
                             </h4>
-                            <p className="text-[11px] text-ink-400">
+                            <p className="text-[11px] text-ink-500">
                               Asked {new Date(prompt.createdAt).toLocaleDateString()}
                             </p>
                           </div>
                         </div>
 
-                        <span className="px-3 py-1 bg-[#F3F2FF] text-[#4A3AFF] dark:bg-brand-900 dark:text-brand-300 rounded-full text-xs font-bold border border-[#DADDE9] dark:border-brand-800/40">
+                        <span className="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-semibold border border-ink-200">
                           {prompt.category || "Heritage"}
                         </span>
                       </div>
 
                       {prompt.question && prompt.question !== "Voice Question" && (
-                        <h3 className="text-lg font-bold text-ink-900 dark:text-white leading-snug">
+                        <h3 className="text-lg font-semibold text-ink-900 leading-snug">
                           "{prompt.question}"
                         </h3>
                       )}
 
                       {prompt.question === "Voice Question" && !(prompt.audioUrl || prompt.audioKey) && (
-                        <h3 className="text-lg font-bold text-ink-900 dark:text-white leading-snug">
+                        <h3 className="text-lg font-semibold text-ink-900 leading-snug">
                           "Voice Question"
                         </h3>
                       )}
 
                       {(prompt.audioUrl || prompt.audioKey) && (
                         <div className="pt-1 space-y-2">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#4A3AFF]">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-500">
                             <Mic size={13} />
                             <span>Spoken Voice Question</span>
                           </div>
@@ -1532,33 +1446,33 @@ function FamilyCircleContent() {
 
                       {/* Responses List */}
                       {prompt.responses && prompt.responses.length > 0 && (
-                        <div className="pl-4 border-l-2 border-[#4A3AFF]/30 space-y-3 pt-2">
+                        <div className="pl-4 border-l-2 border-brand-500/30 space-y-3 pt-2">
                           {prompt.responses.map((resp) => {
                             const authorAvatar = resp.author?.photoURL || resp.author?.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(resp.author?.displayName || resp.author?.name || "Member")}&background=4A3AFF&color=fff`;
                             const authorName = resp.author?.displayName || resp.author?.name || "Family Member";
                             const hasAudio = resp.audioUrl || resp.audioKey;
 
                             return (
-                              <div key={resp.id} className="bg-ink-50/80 dark:bg-ink-800/60 p-3.5 rounded-2xl space-y-2">
+                              <div key={resp.id} className="bg-ink-50/80 p-3.5 rounded-2xl space-y-2">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
                                     <img src={authorAvatar} alt={authorName} className="w-5 h-5 rounded-full object-cover border border-white" />
-                                    <span className="font-bold text-xs text-ink-900 dark:text-white">
+                                    <span className="font-semibold text-xs text-ink-900">
                                       {authorName}
                                     </span>
-                                    <span className="text-[10px] text-ink-400">
+                                    <span className="text-[11px] text-ink-500">
                                       {new Date(resp.createdAt).toLocaleDateString()}
                                     </span>
                                   </div>
                                   {hasAudio && (
-                                    <span className="px-2 py-0.5 bg-amber-50 text-amber-600 rounded-full text-[10px] font-bold flex items-center gap-1 border border-amber-200">
+                                    <span className="px-2 py-0.5 bg-amber-50 text-amber-600 rounded-full text-[11px] font-semibold flex items-center gap-1 border border-amber-200">
                                       <Mic size={10} /> Voice Answer
                                     </span>
                                   )}
                                 </div>
 
                                 {resp.text && resp.text !== "Voice Answer" && (
-                                  <p className="text-xs text-ink-700 dark:text-ink-300 font-medium leading-relaxed">
+                                  <p className="text-xs text-ink-700 font-medium leading-relaxed">
                                     {resp.text}
                                   </p>
                                 )}
@@ -1576,24 +1490,24 @@ function FamilyCircleContent() {
 
                       {/* Reply Action */}
                       {activePromptResponseId === prompt.id ? (
-                        <div className="pt-2 flex flex-col gap-2 bg-ink-50 dark:bg-ink-800/60 p-3 rounded-2xl border border-ink-200 dark:border-ink-700">
+                        <div className="pt-2 flex flex-col gap-2 bg-ink-50 p-3 rounded-2xl border border-ink-200">
                           <div className="flex items-center gap-2">
                             <input
                               type="text"
                               value={replyInputText}
                               onChange={(e) => setReplyInputText(e.target.value)}
                               placeholder="Write or record your response..."
-                              className="flex-1 px-4 py-2 rounded-xl border border-ink-300 dark:border-ink-700 text-xs font-medium focus:ring-2 focus:ring-[#4A3AFF] focus:outline-none"
+                              className="flex-1 px-4 py-2 rounded-xl border border-ink-300 text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none"
                             />
 
                             {isRecordingReply ? (
-                              <div className="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-bold border border-red-200">
+                              <div className="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-semibold border border-red-200">
                                 <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
                                 <span>{formatSecs(replyRecordSecs)}</span>
                                 <button
                                   type="button"
                                   onClick={stopReplyRecording}
-                                  className="px-2 py-0.5 bg-red-600 text-white rounded text-[10px] font-bold"
+                                  className="px-2 py-0.5 bg-red-600 text-white rounded text-[11px] font-semibold"
                                 >
                                   Stop
                                 </button>
@@ -1601,10 +1515,10 @@ function FamilyCircleContent() {
                             ) : replyAudioUrl ? (
                               <div className="flex items-center gap-1">
                                 <audio src={replyAudioUrl} controls className="h-7 max-w-[140px]" />
-                                <button
+                                <button aria-label="Delete"
                                   type="button"
                                   onClick={cancelReplyRecording}
-                                  className="p-1 text-ink-400 hover:text-red-500"
+                                  className="p-1 text-ink-500 hover:text-red-500"
                                 >
                                   <Trash2 size={13} />
                                 </button>
@@ -1613,7 +1527,7 @@ function FamilyCircleContent() {
                               <button
                                 type="button"
                                 onClick={startReplyRecording}
-                                className="px-3 py-2 bg-brand-50 text-[#4A3AFF] hover:bg-brand-100 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer border border-[#DADDE9]"
+                                className="px-3 py-2 bg-brand-50 text-brand-500 hover:bg-brand-100 rounded-full text-xs font-semibold flex items-center gap-1 cursor-pointer border border-ink-200"
                                 title="Record Voice Answer"
                               >
                                 <Mic size={14} />
@@ -1624,7 +1538,7 @@ function FamilyCircleContent() {
                             <button
                               onClick={() => handleRespondToPrompt(prompt.id)}
                               disabled={!replyInputText.trim() && !replyAudioBlob && !replyAudioUrl}
-                              className="px-4 py-2 bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-xs transition cursor-pointer"
+                              className="px-4 py-2 bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-white rounded-full text-xs font-semibold shadow-xs transition cursor-pointer"
                             >
                               Send
                             </button>
@@ -1633,7 +1547,7 @@ function FamilyCircleContent() {
                                 setActivePromptResponseId(null);
                                 cancelReplyRecording();
                               }}
-                              className="px-2 py-2 text-ink-400 hover:text-ink-600 text-xs font-bold"
+                              className="px-2 py-2 text-ink-500 hover:text-ink-600 text-xs font-semibold"
                             >
                               Cancel
                             </button>
@@ -1646,7 +1560,7 @@ function FamilyCircleContent() {
                             setReplyInputText("");
                             cancelReplyRecording();
                           }}
-                          className="text-xs font-bold text-[#4A3AFF] hover:underline cursor-pointer pt-1 flex items-center gap-1"
+                          className="text-xs font-semibold text-brand-500 hover:underline cursor-pointer pt-1 flex items-center gap-1"
                         >
                           <Plus size={13} /> Add your response
                         </button>
@@ -1663,26 +1577,26 @@ function FamilyCircleContent() {
             <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-8">
               
               {/* Vault Status Banner */}
-              <motion.div variants={fadeInUp} className="figma-card p-6 md:p-8 bg-gradient-to-r from-[#4A3AFF]/10 via-brand-50/50 to-purple-50/30 dark:from-brand-900/40 dark:to-ink-900 border border-[#DADDE9]">
+              <motion.div variants={fadeInUp} className="figma-card p-6 md:p-8 bg-gradient-to-r from-brand-500/10 via-brand-50/50 to-purple-50/30 border border-ink-200">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
                     <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-md ${
-                      isVaultReleased ? "bg-emerald-600" : "bg-[#4A3AFF]"
+                      isVaultReleased ? "bg-emerald-600" : "bg-brand-500"
                     }`}>
                       {isVaultReleased ? <ShieldCheck size={28} /> : <Lock size={28} />}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h2 className="font-bold text-xl text-ink-900 dark:text-white">
+                        <h2 className="font-semibold text-xl text-ink-900">
                           Family Vault Status: {isVaultReleased ? "RELEASED & UNLOCKED" : "SECURED & LOCKED"}
                         </h2>
                         {isVaultReleased ? (
-                          <span className="bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Full Archive Access</span>
+                          <span className="bg-emerald-100 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase">Full Archive Access</span>
                         ) : (
-                          <span className="bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Private & Protected</span>
+                          <span className="bg-amber-100 text-amber-800 text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase">Private & Protected</span>
                         )}
                       </div>
-                      <p className="text-xs text-ink-500 dark:text-ink-400 font-medium mt-1">
+                      <p className="text-xs text-ink-500 font-medium mt-1">
                         {isVaultReleased 
                           ? "Your digital legacy vault has been verified and released to connected family members." 
                           : `Trusted Administrator (${legacySettings.administrator || "Sarah Murphy"}) holds release authorization.`
@@ -1694,7 +1608,7 @@ function FamilyCircleContent() {
                   {!isVaultReleased && (
                     <button
                       onClick={() => setIsVaultReleaseModalOpen(true)}
-                      className="px-5 py-2.5 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl font-bold text-xs shadow-md transition shrink-0 cursor-pointer active:scale-95 flex items-center gap-2"
+                      className="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-full font-semibold text-xs shadow-md transition shrink-0 cursor-pointer active:scale-95 flex items-center gap-2"
                     >
                       <Clock size={15} />
                       <span>Request Vault Release</span>
@@ -1704,30 +1618,30 @@ function FamilyCircleContent() {
 
                 {/* Pending Vault Release Requests (for Circle Admins) */}
                 {vaultReleaseRequests.length > 0 && (
-                  <div className="mt-6 pt-6 border-t border-brand-100 dark:border-ink-800 space-y-3">
-                    <h3 className="font-bold text-xs uppercase tracking-wider text-ink-600 dark:text-ink-300">
+                  <div className="mt-6 pt-6 border-t border-brand-100 space-y-3">
+                    <h3 className="font-semibold text-xs uppercase tracking-wider text-ink-600">
                       Pending Release Requests ({vaultReleaseRequests.filter(r => r.status === "PENDING").length})
                     </h3>
                     {vaultReleaseRequests.map((req) => (
-                      <div key={req.id} className="p-4 bg-white dark:bg-ink-800 rounded-2xl border border-ink-200 dark:border-ink-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                      <div key={req.id} className="p-4 bg-white rounded-2xl border border-ink-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-ink-900 dark:text-white">
+                            <span className="font-semibold text-sm text-ink-900">
                               Request by {req.requester?.displayName || req.requester?.name || "Administrator"}
                             </span>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase ${
                               req.status === "APPROVED" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"
                             }`}>
                               {req.status}
                             </span>
                           </div>
-                          <p className="text-xs text-ink-500 dark:text-ink-400 mt-0.5">"{req.reason}"</p>
+                          <p className="text-xs text-ink-500 mt-0.5">"{req.reason}"</p>
                         </div>
 
                         {req.status === "PENDING" && (isAdmin || currentProfile?.role === "ADMIN") && (
                           <button
                             onClick={() => handleApproveVaultRelease(req.id)}
-                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition shrink-0 cursor-pointer"
+                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-semibold shadow-sm transition shrink-0 cursor-pointer"
                           >
                             Approve & Release Vault
                           </button>
@@ -1742,29 +1656,29 @@ function FamilyCircleContent() {
               <motion.div variants={fadeInUp} className="figma-card p-6 md:p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="font-bold text-lg text-ink-900 dark:text-white flex items-center gap-2">
-                      <Lock size={18} className="text-[#4A3AFF]" />
+                    <h2 className="font-semibold text-lg text-ink-900 flex items-center gap-2">
+                      <Lock size={18} className="text-brand-500" />
                       <span>Time-Capsule Memories & Vault Archives</span>
-                      <span className="bg-[#4A3AFF] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">{vaultMemories.length}</span>
+                      <span className="bg-brand-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">{vaultMemories.length}</span>
                     </h2>
-                    <p className="text-xs text-ink-500 dark:text-ink-400 font-medium mt-0.5">
+                    <p className="text-xs text-ink-500 font-medium mt-0.5">
                       Memories sealed until future dates or unlocked via legacy release rules.
                     </p>
                   </div>
                 </div>
 
                 {loadingVaultMemories ? (
-                  <div className="py-12 text-center text-ink-400 text-xs font-medium">Loading time-capsules...</div>
+                  <div className="py-12 text-center text-ink-500 text-xs font-medium">Loading time-capsules...</div>
                 ) : vaultMemories.length === 0 ? (
-                  <div className="py-12 text-center text-ink-400 text-xs font-medium">
+                  <div className="py-12 text-center text-ink-500 text-xs font-medium">
                     No time-capsule memories created yet. When creating a memory, set an unlock date to seal it in your Vault!
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {vaultMemories.map((vm) => (
-                      <div key={vm.id} className="p-4 rounded-2xl border border-ink-200 dark:border-ink-800 bg-ink-50/70 dark:bg-ink-800/60 space-y-3">
+                      <div key={vm.id} className="p-4 rounded-2xl border border-ink-200 bg-ink-50/70 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                          <span className="font-bold text-sm text-ink-900 dark:text-white flex items-center gap-1.5">
+                          <span className="font-semibold text-sm text-ink-900 flex items-center gap-1.5">
                             {vm.isLocked ? <Lock size={14} className="text-amber-500" /> : <ShieldCheck size={14} className="text-emerald-500" />}
                             {vm.title}
                           </span>
@@ -1772,7 +1686,7 @@ function FamilyCircleContent() {
                             <TimeCapsuleCountdown unlockAt={vm.unlockAt} />
                           )}
                         </div>
-                        <p className="text-xs text-ink-600 dark:text-ink-300 font-medium">{vm.description}</p>
+                        <p className="text-xs text-ink-600 font-medium">{vm.description}</p>
                       </div>
                     ))}
                   </div>
@@ -1782,18 +1696,18 @@ function FamilyCircleContent() {
               {/* Family Circle Member Vaults & Administrator Portal */}
               <motion.div variants={fadeInUp} className="figma-card p-6 md:p-8 space-y-6">
                 <div>
-                  <h2 className="font-bold text-lg text-ink-900 dark:text-white flex items-center gap-2">
-                    <ShieldCheck size={20} className="text-[#4A3AFF]" />
+                  <h2 className="font-semibold text-lg text-ink-900 flex items-center gap-2">
+                    <ShieldCheck size={20} className="text-brand-500" />
                     <span>Family Circle Members' Vaults & Release Portal</span>
-                    <span className="bg-[#4A3AFF] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">{familyVaultsList.length}</span>
+                    <span className="bg-brand-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">{familyVaultsList.length}</span>
                   </h2>
-                  <p className="text-xs text-ink-500 dark:text-ink-400 font-medium mt-0.5">
+                  <p className="text-xs text-ink-500 font-medium mt-0.5">
                     View digital legacy vault status across connected family members and manage release authorizations.
                   </p>
                 </div>
 
                 {familyVaultsList.length === 0 ? (
-                  <div className="py-8 text-center text-ink-400 text-xs font-medium">
+                  <div className="py-8 text-center text-ink-500 text-xs font-medium">
                     No connected family circle member vaults found.
                   </div>
                 ) : (
@@ -1805,28 +1719,28 @@ function FamilyCircleContent() {
                       const pendingRequest = (legacy.releaseRequests || []).find(r => r.status === "PENDING");
 
                       return (
-                        <div key={member.id} className="p-4 rounded-2xl border border-ink-200 dark:border-ink-800 bg-ink-50/60 dark:bg-ink-800/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div key={member.id} className="p-4 rounded-2xl border border-ink-200 bg-ink-50/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
                           <div className="flex items-center gap-3">
                             {member.avatar ? (
-                              <img src={member.avatar} alt={member.name} className="w-10 h-10 rounded-full object-cover border border-[#DADDE9]" />
+                              <img src={member.avatar} alt={member.name} className="w-10 h-10 rounded-full object-cover border border-ink-200" />
                             ) : (
-                              <div className="w-10 h-10 rounded-full bg-[#4A3AFF] text-white text-xs font-bold flex items-center justify-center">
+                              <div className="w-10 h-10 rounded-full bg-brand-500 text-white text-xs font-semibold flex items-center justify-center">
                                 {member.name ? member.name[0].toUpperCase() : "M"}
                               </div>
                             )}
                             <div>
                               <div className="flex items-center gap-2">
-                                <h3 className="font-bold text-sm text-ink-900 dark:text-white">
+                                <h3 className="font-semibold text-sm text-ink-900">
                                   {member.name || member.displayName} {isMe && "(You)"}
                                 </h3>
-                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase ${
                                   legacy.isReleased ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"
                                 }`}>
                                   {legacy.isReleased ? "UNLOCKED & RELEASED" : "SECURED & LOCKED"}
                                 </span>
                               </div>
-                              <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">
-                                Trusted Admin: <span className="font-bold text-ink-700 dark:text-ink-300">{legacy.administratorName || "Sarah Murphy"}</span> • Condition: {legacy.releaseCondition}
+                              <p className="text-xs text-ink-500 font-medium">
+                                Trusted Admin: <span className="font-semibold text-ink-700">{legacy.administratorName || "Sarah Murphy"}</span> • Condition: {legacy.releaseCondition}
                               </p>
                             </div>
                           </div>
@@ -1835,12 +1749,12 @@ function FamilyCircleContent() {
                             {pendingRequest && (isAdmin || currentProfile?.role === "ADMIN") ? (
                               <button
                                 onClick={() => handleApproveVaultRelease(pendingRequest.id)}
-                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer"
+                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-full shadow-xs transition cursor-pointer"
                               >
                                 Approve Release Request
                               </button>
                             ) : pendingRequest ? (
-                              <span className="px-3 py-1.5 bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold text-xs rounded-xl border border-amber-200">
+                              <span className="px-3 py-1.5 bg-amber-50 text-amber-700 font-semibold text-xs rounded-xl border border-amber-200">
                                 Release Request Pending
                               </span>
                             ) : !legacy.isReleased && !isMe ? (
@@ -1849,7 +1763,7 @@ function FamilyCircleContent() {
                                   setTargetLegacyUserId(member.id);
                                   setIsVaultReleaseModalOpen(true);
                                 }}
-                                className="px-4 py-2 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer"
+                                className="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs rounded-full shadow-xs transition cursor-pointer"
                               >
                                 Request Release
                               </button>
@@ -1867,31 +1781,31 @@ function FamilyCircleContent() {
                 
                 {/* Card Header */}
                 <div className="mb-8">
-                  <h2 className="font-bold text-[24px] md:text-[26px] text-ink-900 dark:text-white tracking-tight mb-2">
+                  <h2 className="font-semibold text-[24px] md:text-[26px] text-ink-900 tracking-tight mb-2">
                     Legacy Release Settings
                   </h2>
-                  <p className="text-[14px] md:text-[15px] font-medium text-[#73789E] dark:text-ink-400 leading-relaxed max-w-3xl">
+                  <p className="text-[14px] md:text-[15px] font-medium text-[#73789E] leading-relaxed max-w-3xl">
                     Configure who receives access to your archive, and when. These settings are private and can be updated at any time.
                   </p>
                 </div>
 
                 {/* Settings Rows with Thin Dividers */}
-                <div className="space-y-0 divide-y divide-[#D9E0FF] dark:divide-ink-700/60">
+                <div className="space-y-0 divide-y divide-[#D9E0FF]">
                   {LEGACY_SETTINGS_DATA.map((setting) => {
                     const currentVal = legacySettings[setting.key] || setting.defaultVal;
                     return (
                       <div key={setting.id} className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 first:pt-0 last:pb-0">
                         <div>
-                          <h3 className="font-bold text-[16px] text-ink-900 dark:text-white mb-0.5">{setting.title}</h3>
-                          <p className="text-[13px] font-medium text-ink-400 dark:text-ink-500">{setting.description}</p>
+                          <h3 className="font-semibold text-[16px] text-ink-900 mb-0.5">{setting.title}</h3>
+                          <p className="text-[13px] font-medium text-ink-500">{setting.description}</p>
                         </div>
                         <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-                          <span className="px-4 py-2 bg-[#F3F2FF] dark:bg-brand-900/60 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[13px] font-bold border border-[#DADDE9] dark:border-brand-800/40 shadow-xs">
+                          <span className="px-4 py-2 bg-brand-50 text-brand-500 rounded-full text-[13px] font-semibold border border-ink-200 shadow-xs">
                             {currentVal}
                           </span>
                           <button 
                             onClick={() => handleOpenEdit(setting)}
-                            className="px-5 py-2 border border-[#4A3AFF] text-[#4A3AFF] dark:text-brand-300 dark:border-brand-400 rounded-[10px] text-[13px] font-bold hover:bg-[#4A3AFF] hover:text-white dark:hover:bg-brand-600 dark:hover:text-white transition-all cursor-pointer shadow-xs active:scale-95"
+                            className="px-5 py-2 border border-brand-500 text-brand-500 rounded-full text-[13px] font-semibold hover:bg-brand-500 hover:text-white transition-all cursor-pointer shadow-xs active:scale-95"
                           >
                             Edit
                           </button>
@@ -1912,11 +1826,11 @@ function FamilyCircleContent() {
                 
                 {/* Header */}
                 <div className="text-center mb-8">
-                  <div className="mx-auto text-[#4A3AFF] mb-3 flex justify-center">
+                  <div className="mx-auto text-brand-500 mb-3 flex justify-center">
                     <TreePine size={40} strokeWidth={2.5} />
                   </div>
-                  <h2 className="font-bold text-[24px] text-ink-900 dark:text-white mb-1">Family Tree</h2>
-                  <p className="text-[15px] font-medium text-ink-600 dark:text-ink-400 max-w-sm mx-auto">
+                  <h2 className="font-semibold text-[24px] text-ink-900 mb-1">Family Tree</h2>
+                  <p className="text-[15px] font-medium text-ink-600 max-w-sm mx-auto">
                     Explore generational layers and connect family memories.
                   </p>
                 </div>
@@ -1938,69 +1852,61 @@ function FamilyCircleContent() {
             <motion.div variants={staggerContainer} initial="hidden" animate="show" className="w-full">
               {loadingFamilyAlbums ? (
                 <motion.div variants={fadeInUp} className="figma-card py-20 flex flex-col items-center justify-center">
-                  <div className="w-12 h-12 border-4 border-[#4A3AFF] border-t-transparent rounded-full animate-spin mb-4"></div>
-                  <p className="text-ink-500 dark:text-ink-400 font-bold text-sm">Loading family albums...</p>
+                  <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                  <p className="text-ink-500 font-semibold text-sm">Loading family albums...</p>
                 </motion.div>
               ) : familyAlbums.length === 0 ? (
-                <motion.div variants={fadeInUp} className="figma-card p-12 flex flex-col items-center justify-center text-center my-6">
-                  <div className="w-16 h-16 rounded-full bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-4 shadow-sm">
-                    <FolderHeart size={32} strokeWidth={2.5} />
-                  </div>
-                  <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-2">No Family Albums Created Yet</h2>
-                  <p className="text-ink-500 dark:text-ink-400 max-w-md text-sm leading-relaxed mb-6">
-                    Create a shared Family Album to start curating memories, photo stories, and voice notes together across generations.
-                  </p>
-                  <button 
-                    onClick={() => setIsCreateAlbumModalOpen(true)} 
-                    className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition flex items-center gap-2 cursor-pointer active:scale-95"
-                  >
-                    <Plus size={16} />
-                    <span>Create Family Album</span>
-                  </button>
+                <motion.div variants={fadeInUp}>
+                  <EmptyState
+                    icon={FolderHeart}
+                    title="No family albums yet"
+                    description="Create a shared album to collect photos, stories and voice notes together across generations."
+                    action={<Button icon={Plus} onClick={() => setIsCreateAlbumModalOpen(true)}>Create a family album</Button>}
+                  />
                 </motion.div>
               ) : (
                 <div className="space-y-6 w-full my-4">
                   <div className="flex items-center justify-between p-2 mb-2">
                     <div>
-                      <h2 className="font-bold text-xl text-ink-900 dark:text-white mb-0.5 flex items-center gap-2">
+                      <h2 className="font-semibold text-xl text-ink-900 mb-0.5 flex items-center gap-2">
                         <span>Family Space Albums</span>
-                        <span className="bg-[#4A3AFF] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">{familyAlbums.length}</span>
+                        <span className="bg-brand-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">{familyAlbums.length}</span>
                       </h2>
-                      <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Collaborative memory collections curated by your connected family members.</p>
+                      <p className="text-xs text-ink-500 font-medium">Collaborative memory collections curated by your connected family members.</p>
                     </div>
                     <button 
                       onClick={() => setIsCreateAlbumModalOpen(true)} 
-                      className="bg-[#4A3AFF] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xs hover:bg-[#3A2AE6] transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                      className="bg-brand-500 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xs hover:bg-brand-600 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                     >
                       <Plus size={14} />
                       <span>New Album</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 w-full">
                     {familyAlbums.map((album) => (
                       <Link key={album.id} href={`/family/albums/${album.id}`} className="group cursor-pointer block h-full">
                         <div className="relative w-full overflow-hidden figma-card flex flex-col h-full cursor-pointer">
-                          <div className="relative w-full aspect-[4/2.4] overflow-hidden bg-ink-200 dark:bg-ink-700 shrink-0">
-                            <img src={album.coverImageUrl || "https://images.unsplash.com/photo-1517971071642-34a2d3ecc9cd"} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                          <div className="relative w-full aspect-[4/2.4] overflow-hidden bg-ink-200 shrink-0">
+                            <img src={album.coverImageUrl || "/placeholders/cover.svg"} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent opacity-95" />
                             <div className="absolute bottom-3 left-4 right-4 text-white z-10">
-                              <h3 className="font-bold text-[16px] truncate">{album.title}</h3>
+                              <h3 className="font-semibold text-[16px] truncate">{album.title}</h3>
                             </div>
                           </div>
-                          <div className="p-4 flex flex-col justify-between flex-1 bg-[#E8E9FF]/90 dark:bg-ink-800/90">
-                            <p className="text-ink-700 dark:text-ink-300 text-xs font-medium line-clamp-2 mb-3">
+                          <div className="p-4 flex flex-col justify-between flex-1 bg-brand-100/90">
+                            <p className="text-ink-700 text-xs font-medium line-clamp-2 mb-3">
                               {album.subtitle || "No description provided."}
                             </p>
                             {album.contributors && album.contributors.length > 0 && (
-                              <div className="flex items-center justify-between border-t pt-2 border-brand-100/60 dark:border-ink-700/60">
+                              <div className="flex items-center justify-between border-t pt-2 border-brand-100/60">
                                 <div className="flex items-center gap-2">
                                   <div className="flex -space-x-2 overflow-hidden">
                                     {album.contributors.slice(0, 4).map((c, i) => (
                                       c.avatar ? (
-                                        <img key={i} src={c.avatar} alt={c.name || "Contributor"} title={`${c.name || "Family Member"} (${c.role || "Contributor"})`} className="h-6 w-6 rounded-full border-2 border-white dark:border-ink-800 object-cover shadow-xs" />
+                                        <img key={i} src={c.avatar} alt={c.name || "Contributor"} title={`${c.name || "Family Member"} (${c.role || "Contributor"})`} className="h-6 w-6 rounded-full border-2 border-white object-cover shadow-xs" />
                                       ) : (
-                                        <div key={i} title={`${c.name || "Family Member"} (${c.role || "Contributor"})`} className="h-6 w-6 rounded-full bg-[#4A3AFF] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white dark:border-ink-800 shadow-xs">
+                                        <div key={i} title={`${c.name || "Family Member"} (${c.role || "Contributor"})`} className="h-6 w-6 rounded-full bg-brand-500 text-white text-[11px] font-semibold flex items-center justify-center border-2 border-white shadow-xs">
                                           {c.name ? c.name[0].toUpperCase() : "M"}
                                         </div>
                                       )
@@ -2011,7 +1917,7 @@ function FamilyCircleContent() {
                                   </span>
                                 </div>
 
-                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-50 dark:bg-ink-700 text-[#4A3AFF] dark:text-brand-300">
+                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-500">
                                   {album.memoryCount ?? album.entries ?? 0} {(album.memoryCount ?? album.entries ?? 0) === 1 ? "memory" : "memories"}
                                 </span>
                               </div>
@@ -2028,13 +1934,13 @@ function FamilyCircleContent() {
 
           {/* Active Tab Content: AI Historian */}
           {activeTab === "AI Historian" && (
-            <motion.div variants={fadeInUp} className="figma-card p-8 bg-gradient-to-r from-[#4A3AFF]/10 via-brand-50/50 to-purple-50/30 dark:from-brand-900/40 dark:to-ink-900 border border-[#DADDE9] text-center space-y-6">
-              <div className="w-16 h-16 rounded-2xl bg-[#4A3AFF] text-white flex items-center justify-center mx-auto shadow-xl shadow-[#4A3AFF]/20">
+            <motion.div variants={fadeInUp} className="figma-card p-8 bg-gradient-to-r from-brand-500/10 via-brand-50/50 to-purple-50/30 border border-ink-200 text-center space-y-6">
+              <div className="w-16 h-16 rounded-2xl bg-brand-500 text-white flex items-center justify-center mx-auto shadow-xl shadow-brand-500/20">
                 <Sparkles size={32} className="animate-pulse" />
               </div>
               <div className="max-w-xl mx-auto space-y-2">
-                <h2 className="text-2xl font-black text-ink-900 dark:text-white">AI Family Historian Engine</h2>
-                <p className="text-sm text-ink-600 dark:text-ink-300 font-medium leading-relaxed">
+                <h2 className="text-2xl font-semibold text-ink-900">AI Family Historian Engine</h2>
+                <p className="text-sm text-ink-600 font-medium leading-relaxed">
                   Ask natural-language questions about preserved family stories, voice notes, and heritage. Grounded strictly in authorized family memories.
                 </p>
               </div>
@@ -2042,7 +1948,7 @@ function FamilyCircleContent() {
               <div className="flex flex-wrap justify-center gap-4 pt-2">
                 <Link
                   href="/family-historian"
-                  className="px-6 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-xl font-bold text-sm shadow-md flex items-center gap-2 transition cursor-pointer active:scale-95"
+                  className="px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-full font-semibold text-sm shadow-md flex items-center gap-2 transition cursor-pointer active:scale-95"
                 >
                   <Sparkles size={18} />
                   <span>Launch AI Family Historian Page →</span>
@@ -2056,42 +1962,40 @@ function FamilyCircleContent() {
             <motion.div variants={staggerContainer} initial="hidden" animate="show" className="w-full">
               {loadingMemories ? (
                 <motion.div variants={fadeInUp} className="figma-card py-20 flex flex-col items-center justify-center">
-                  <div className="w-12 h-12 border-4 border-[#4A3AFF] border-t-transparent rounded-full animate-spin mb-4"></div>
-                  <p className="text-ink-500 dark:text-ink-400">Loading shared memories...</p>
+                  <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                  <p className="text-ink-500">Loading shared memories...</p>
                 </motion.div>
               ) : sharedMemories.length === 0 ? (
-                <motion.div variants={fadeInUp} className="figma-card p-12 flex flex-col items-center justify-center text-center my-6">
-                  <div className="w-16 h-16 rounded-full bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center mb-4 shadow-sm">
-                    <Heart size={32} strokeWidth={2.5} />
-                  </div>
-                  <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-2">No Shared Family Memories Yet</h2>
-                  <p className="text-ink-500 dark:text-ink-400 max-w-md text-sm leading-relaxed">
-                    When connected family members publish memories with family or public privacy, they will automatically appear here.
-                  </p>
+                <motion.div variants={fadeInUp}>
+                  <EmptyState
+                    icon={Heart}
+                    title="No shared memories yet"
+                    description="When family members publish memories shared with family or the public, they'll appear here automatically."
+                  />
                 </motion.div>
               ) : (
                 <div className="space-y-6 w-full my-4">
                   <div className="flex items-center justify-between p-2 mb-2">
                     <div>
-                      <h2 className="font-bold text-xl text-ink-900 dark:text-white mb-0.5 flex items-center gap-2">
+                      <h2 className="font-semibold text-xl text-ink-900 mb-0.5 flex items-center gap-2">
                         <span>Shared Family Memories</span>
-                        <span className="bg-[#4A3AFF] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">{sharedMemories.length}</span>
+                        <span className="bg-brand-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">{sharedMemories.length}</span>
                       </h2>
-                      <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Stories, voices, and photos shared across your connected family circle.</p>
+                      <p className="text-xs text-ink-500 font-medium">Stories, voices, and photos shared across your connected family circle.</p>
                     </div>
                   </div>
 
                   {/* Interactive Timeline Controls Bar */}
-                  <div className="figma-card p-4 mb-6 space-y-4 bg-white/90 dark:bg-ink-900/90 border border-[#DADDE9]/70">
+                  <div className="figma-card p-4 mb-6 space-y-4 bg-white/90 border border-ink-200/70">
                     {/* Row 1: Member Filter Pills */}
                     <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full [&::-webkit-scrollbar]:hidden">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-ink-400 shrink-0 mr-1">Member:</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-500 shrink-0 mr-1">Member:</span>
                       <button
                         onClick={() => setSelectedMemberFilter("ALL")}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                           selectedMemberFilter === "ALL"
-                            ? "bg-[#4A3AFF] text-white shadow-xs"
-                            : "bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 hover:bg-ink-200"
+                            ? "bg-brand-500 text-white shadow-xs"
+                            : "bg-ink-100 text-ink-600 hover:bg-ink-200"
                         }`}
                       >
                         All Members
@@ -2104,28 +2008,28 @@ function FamilyCircleContent() {
                           <button
                             key={m.id || m.userId}
                             onClick={() => setSelectedMemberFilter(m.userId || m.id)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
                               isSelected
-                                ? "bg-[#4A3AFF] text-white shadow-xs"
-                                : "bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 hover:bg-ink-200"
+                                ? "bg-brand-500 text-white shadow-xs"
+                                : "bg-ink-100 text-ink-600 hover:bg-ink-200"
                             }`}
                           >
                             {m.avatar ? (
                               <img src={m.avatar} alt="" className="w-4 h-4 rounded-full object-cover" />
                             ) : (
-                              <span className="w-4 h-4 rounded-full bg-white/30 font-extrabold text-[9px] flex items-center justify-center">
+                              <span className="w-4 h-4 rounded-full bg-white/30 font-semibold text-[11px] flex items-center justify-center">
                                 {initial}
                               </span>
                             )}
                             <span>{m.name || m.displayName}</span>
-                            <span className="text-[10px] opacity-75 font-semibold">({m.relationship || m.role})</span>
+                            <span className="text-[11px] opacity-75 font-semibold">({m.relationship || m.role})</span>
                           </button>
                         );
                       })}
                     </div>
 
                     {/* Row 2: Media Type Chips & Search */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-ink-200/60 dark:border-ink-800/60">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-ink-200/60">
                       {/* Media Type Chips */}
                       <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
                         {[
@@ -2138,10 +2042,10 @@ function FamilyCircleContent() {
                           <button
                             key={typeChip.id}
                             onClick={() => setSelectedTypeFilter(typeChip.id)}
-                            className={`px-3 py-1 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
+                            className={`px-3 py-1 rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                               selectedTypeFilter === typeChip.id
-                                ? "bg-ink-900 text-white dark:bg-white dark:text-ink-900 shadow-xs"
-                                : "bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-400 hover:bg-ink-200"
+                                ? "bg-ink-900 text-white shadow-xs"
+                                : "bg-ink-100 text-ink-600 hover:bg-ink-200"
                             }`}
                           >
                             {typeChip.label}
@@ -2157,13 +2061,13 @@ function FamilyCircleContent() {
                             placeholder="Search stories..."
                             value={timelineSearch}
                             onChange={(e) => setTimelineSearch(e.target.value)}
-                            className="w-full pl-3 pr-3 py-1.5 text-xs font-semibold rounded-xl bg-ink-100 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 outline-none focus:border-[#4A3AFF]"
+                            className="w-full pl-3 pr-3 py-1.5 text-xs font-semibold rounded-xl bg-ink-100 border border-ink-200 outline-none focus:border-brand-500"
                           />
                         </div>
                         <select
                           value={timelineSort}
                           onChange={(e) => setTimelineSort(e.target.value)}
-                          className="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-ink-100 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 text-ink-700 dark:text-ink-300 outline-none cursor-pointer"
+                          className="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-ink-100 border border-ink-200 text-ink-700 outline-none cursor-pointer"
                         >
                           <option value="newest">Newest First</option>
                           <option value="oldest">Oldest First</option>
@@ -2223,21 +2127,21 @@ function FamilyCircleContent() {
                           className="figma-card overflow-hidden group break-inside-avoid cursor-pointer flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full mb-6"
                         >
                           {/* Author Info Header */}
-                          <div className="p-4 pb-2 flex items-center justify-between gap-3 border-b border-ink-100 dark:border-ink-800">
+                          <div className="p-4 pb-2 flex items-center justify-between gap-3 border-b border-ink-100">
                             <div className="flex items-center gap-3">
                               {ownerAvatar && typeof ownerAvatar === "string" && ownerAvatar.startsWith("http") ? (
-                                <img src={ownerAvatar} alt={ownerName} className="w-10 h-10 rounded-full object-cover border border-[#DADDE9]/60" />
+                                <img src={ownerAvatar} alt={ownerName} className="w-10 h-10 rounded-full object-cover border border-ink-200/60" />
                               ) : (
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4A3AFF] to-[#6C5DD3] text-white font-bold text-xs flex items-center justify-center border-2 border-white dark:border-ink-800 shadow-xs">
+                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-brand-500 text-white font-semibold text-xs flex items-center justify-center border-2 border-white shadow-xs">
                                   {ownerInitials}
                                 </div>
                               )}
                               <div>
-                                <h4 className="font-bold text-[14px] text-ink-900 dark:text-white leading-tight">{ownerName}</h4>
-                                <span className="text-[11px] font-semibold text-[#4A3AFF] dark:text-brand-400">{ownerRel}</span>
+                                <h4 className="font-semibold text-[14px] text-ink-900 leading-tight">{ownerName}</h4>
+                                <span className="text-[11px] font-semibold text-brand-500">{ownerRel}</span>
                               </div>
                             </div>
-                            <span className="text-[11px] font-medium text-ink-400">{dateStr}</span>
+                            <span className="text-[11px] font-medium text-ink-500">{dateStr}</span>
                           </div>
 
                           {/* Card Content by Type */}
@@ -2251,24 +2155,24 @@ function FamilyCircleContent() {
                             <div className="flex items-center gap-2 mb-2">
                               {isVoice ? (
                                 <>
-                                  <Mic size={14} strokeWidth={2.5} className="text-[#f59e0b]" />
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#f59e0b]">VOICE MEMORY</span>
+                                  <Mic size={14} strokeWidth={2.5} className="text-amber-500" />
+                                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-500">VOICE MEMORY</span>
                                 </>
                               ) : isVideo ? (
                                 <>
-                                  <Film size={14} strokeWidth={2.5} className="text-[#ec4899]" />
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#ec4899]">VIDEO</span>
+                                  <Film size={14} strokeWidth={2.5} className="text-pink-500" />
+                                  <span className="text-[11px] font-semibold uppercase tracking-wider text-pink-500">VIDEO</span>
                                 </>
                               ) : (
                                 <>
-                                  <FileText size={14} strokeWidth={2.5} className="text-[#10b981]" />
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#10b981]">{hasMedia ? "PHOTO MEMORY" : "WRITTEN STORY"}</span>
+                                  <FileText size={14} strokeWidth={2.5} className="text-emerald-500" />
+                                  <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-500">{hasMedia ? "PHOTO MEMORY" : "WRITTEN STORY"}</span>
                                 </>
                               )}
                             </div>
 
-                            <h3 className="text-[18px] font-bold mb-2 text-ink-900 dark:text-white group-hover:text-[#4A3AFF] transition-colors leading-snug">{memory.title}</h3>
-                            {memory.description && <p className="text-ink-500 dark:text-ink-400 text-xs line-clamp-3 leading-relaxed mb-4">{memory.description}</p>}
+                            <h3 className="text-[18px] font-semibold mb-2 text-ink-900 group-hover:text-brand-500 transition-colors leading-snug">{memory.title}</h3>
+                            {memory.description && <p className="text-ink-500 text-xs line-clamp-3 leading-relaxed mb-4">{memory.description}</p>}
 
                             {isVoice && (
                               <div className="my-2 w-full" onClick={(e) => e.stopPropagation()}>
@@ -2280,7 +2184,7 @@ function FamilyCircleContent() {
                           {/* Tags footer */}
                           <div className="p-4 pt-0 mt-auto flex flex-wrap gap-1.5">
                             {(memory.tags && memory.tags.length > 0 ? memory.tags : ['family']).map((tag) => (
-                              <span key={tag} className="px-2.5 py-0.5 bg-[#F3F2FF] dark:bg-ink-800 text-[#4A3AFF] dark:text-brand-300 rounded-full text-[10px] font-bold">
+                              <span key={tag} className="px-2.5 py-0.5 bg-brand-50 text-brand-500 rounded-full text-[11px] font-semibold">
                                 #{tag}
                               </span>
                             ))}
@@ -2299,22 +2203,22 @@ function FamilyCircleContent() {
 
       {/* Edit Setting Modal */}
       {editingSetting && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
-          <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-[28px] w-full max-w-md p-6 shadow-2xl relative">
-            <button 
+        <div className="fixed inset-0 z-50 flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
+          <div className="my-auto bg-white border border-ink-200 rounded-[28px] w-full max-w-md p-6 shadow-2xl relative">
+            <button aria-label="Close" 
               onClick={() => setEditingSetting(null)}
-              className="absolute top-5 right-5 text-ink-400 hover:text-ink-700 dark:hover:text-white transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-ink-500 hover:text-ink-700 transition-colors cursor-pointer"
             >
               <X size={20} />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#F3F2FF] dark:bg-brand-900 text-[#4A3AFF] dark:text-brand-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
                 <ShieldCheck size={20} />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-ink-900 dark:text-white">{editingSetting.title}</h3>
-                <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">{editingSetting.description}</p>
+                <h3 className="font-semibold text-lg text-ink-900">{editingSetting.title}</h3>
+                <p className="text-xs text-ink-500 font-medium">{editingSetting.description}</p>
               </div>
             </div>
 
@@ -2324,14 +2228,14 @@ function FamilyCircleContent() {
                   key={opt}
                   type="button"
                   onClick={() => setSelectedOption(opt)}
-                  className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between text-xs font-bold transition-all cursor-pointer ${
+                  className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between text-xs font-semibold transition-all cursor-pointer ${
                     selectedOption === opt
-                      ? "border-[#4A3AFF] bg-[#F3F2FF] text-[#4A3AFF] dark:bg-brand-900/80 dark:text-brand-300 shadow-xs"
-                      : "border-ink-200 dark:border-ink-700 text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800"
+                      ? "border-brand-500 bg-brand-50 text-brand-500 shadow-xs"
+                      : "border-ink-200 text-ink-700 hover:bg-ink-50"
                   }`}
                 >
                   <span>{opt}</span>
-                  {selectedOption === opt && <Check size={16} className="text-[#4A3AFF] dark:text-brand-400" />}
+                  {selectedOption === opt && <Check size={16} className="text-brand-500" />}
                 </button>
               ))}
             </div>
@@ -2340,14 +2244,14 @@ function FamilyCircleContent() {
               <button
                 type="button"
                 onClick={() => setEditingSetting(null)}
-                className="flex-1 py-3 border border-ink-200 dark:border-ink-700 rounded-xl text-ink-700 dark:text-ink-300 font-extrabold text-xs hover:bg-ink-50 dark:hover:bg-ink-800 transition-all cursor-pointer"
+                className="flex-1 py-3 border border-ink-200 rounded-full text-ink-700 font-semibold text-xs hover:bg-ink-50 transition-all cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSaveSetting}
-                className="flex-1 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-extrabold rounded-xl text-xs shadow-md transition-all cursor-pointer active:scale-95"
+                className="flex-1 py-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-full text-xs shadow-md transition-all cursor-pointer active:scale-95"
               >
                 Save Setting
               </button>
@@ -2358,28 +2262,28 @@ function FamilyCircleContent() {
 
       {/* Request Vault Release Modal */}
       {isVaultReleaseModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
-          <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-[28px] w-full max-w-md p-6 shadow-2xl relative">
-            <button 
+        <div className="fixed inset-0 z-50 flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in text-left">
+          <div className="my-auto bg-white border border-ink-200 rounded-[28px] w-full max-w-md p-6 shadow-2xl relative">
+            <button aria-label="Close" 
               onClick={() => setIsVaultReleaseModalOpen(false)}
-              className="absolute top-5 right-5 text-ink-400 hover:text-ink-700 dark:hover:text-white transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-ink-500 hover:text-ink-700 transition-colors cursor-pointer"
             >
               <X size={20} />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#F3F2FF] dark:bg-brand-900 text-[#4A3AFF] dark:text-brand-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
                 <Lock size={20} />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-ink-900 dark:text-white">Request Vault Release</h3>
-                <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Submit a request to unlock family digital legacy archives.</p>
+                <h3 className="font-semibold text-lg text-ink-900">Request Vault Release</h3>
+                <p className="text-xs text-ink-500 font-medium">Submit a request to unlock family digital legacy archives.</p>
               </div>
             </div>
 
             <form onSubmit={handleRequestVaultRelease} className="space-y-4 mt-4">
               <div>
-                <label className="block text-xs font-bold text-ink-700 dark:text-ink-300 mb-1">
+                <label className="block text-xs font-semibold text-ink-700 mb-1">
                   Reason for Release Request
                 </label>
                 <textarea
@@ -2388,7 +2292,7 @@ function FamilyCircleContent() {
                   value={vaultReleaseReason}
                   onChange={(e) => setVaultReleaseReason(e.target.value)}
                   placeholder="e.g. Terms specified under legacy settings have been fulfilled."
-                  className="w-full p-3 rounded-xl border border-ink-300 dark:border-ink-700 text-xs font-medium focus:ring-2 focus:ring-[#4A3AFF] focus:outline-none resize-none"
+                  className="w-full p-3 rounded-xl border border-ink-300 text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none resize-none"
                 />
               </div>
 
@@ -2396,13 +2300,13 @@ function FamilyCircleContent() {
                 <button
                   type="button"
                   onClick={() => setIsVaultReleaseModalOpen(false)}
-                  className="flex-1 py-3 border border-ink-200 dark:border-ink-700 rounded-xl text-ink-700 dark:text-ink-300 font-extrabold text-xs hover:bg-ink-50 dark:hover:bg-ink-800 transition-all cursor-pointer"
+                  className="flex-1 py-3 border border-ink-200 rounded-full text-ink-700 font-semibold text-xs hover:bg-ink-50 transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-extrabold rounded-xl text-xs shadow-md transition-all cursor-pointer active:scale-95"
+                  className="flex-1 py-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-full text-xs shadow-md transition-all cursor-pointer active:scale-95"
                 >
                   Submit Request
                 </button>
@@ -2458,9 +2362,7 @@ function FamilyCircleContent() {
 export default function FamilyCirclePage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#F5F6FF] dark:bg-ink-950 flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-[#4A3AFF] border-t-transparent rounded-full animate-spin"></div>
-      </div>
+      <PageSkeleton label="Loading family" />
     }>
       <FamilyCircleContent />
     </Suspense>

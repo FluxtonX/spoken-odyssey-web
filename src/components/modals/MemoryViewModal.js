@@ -36,7 +36,8 @@ import {
   Bookmark, Share2, Download, Edit2, Trash2, Play, Pause, ChevronLeft, ChevronRight, 
   Sparkles, Lock, Users, Maximize2, Check, Loader2, Film, ThumbsUp, Laugh, Frown, Send, 
   AlertTriangle, MessageSquare, ChevronDown, ChevronUp, Reply, Copy, MessageCircle, 
-  Mail, ExternalLink, MoreVertical, Gauge, CornerDownRight, Award, Plus
+  Mail, ExternalLink, MoreVertical, Gauge, CornerDownRight, Award, Plus,
+  Glasses,
 } from "lucide-react";
 import clsx from "clsx";
 import { useAuth } from "@/context/AuthProvider";
@@ -58,6 +59,7 @@ import {
   getMemoryStoryLayers
 } from "@/services/backend";
 import { io } from "socket.io-client";
+import { toast } from "@/components/ui/Toast";
 
 // Facebook-style Emojis mapping
 const REACTION_EMOJIS = [
@@ -68,6 +70,10 @@ const REACTION_EMOJIS = [
   { id: "wow", label: "Wow", emoji: "😮", icon: Sparkles, color: "text-amber-400", bg: "bg-amber-50 text-amber-600" },
   { id: "angry", label: "Angry", emoji: "😡", icon: Frown, color: "text-rose-500", bg: "bg-rose-50 text-rose-600" },
 ];
+
+// Footer action buttons: 40px touch targets, icon-only on phones, labelled from tablet up.
+const FOOTER_ACTION =
+  "flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-full border border-ink-200 px-3 text-[13px] font-semibold text-ink-700 shadow-xs transition-all hover:border-ink-300 hover:bg-ink-50 active:scale-95 cursor-pointer sm:px-3.5";
 
 const isVideoLike = (url, mimeType = "", type = "") => {
   const cleanUrl = typeof url === "string" ? url.split("?")[0] : "";
@@ -95,7 +101,7 @@ const renderTextWithMentions = (text) => {
   return parts.map((part, idx) => {
     if (part.startsWith("@")) {
       return (
-        <span key={idx} className="text-[#4A3AFF] font-bold dark:text-[#8f83ff] mr-0.5">
+        <span key={idx} className="text-brand-500 font-semibold mr-0.5">
           {part}
         </span>
       );
@@ -224,7 +230,7 @@ function MemoryViewModalContent() {
       layerTimerRef.current = setInterval(() => setLayerRecordSecs(s => s + 1), 1000);
     } catch (err) {
       console.error("Mic access error:", err);
-      alert("Could not access microphone.");
+      toast.error("Could not access microphone.");
     }
   };
 
@@ -745,10 +751,10 @@ function MemoryViewModalContent() {
   const memoryDate = useMemo(() => {
     if (!memory) return "Recent";
     const rawVal = memory.date || memory.createdAt || memory.occurredAt || memory.displayDate;
-    if (!rawVal && memory.year) return `${memory.month || "August"} ${memory.year}`;
+    if (!rawVal && memory.year) return (memory.month ? `${memory.month} ${memory.year}` : String(memory.year));
     if (!rawVal) return "Recent";
     const strVal = String(rawVal).trim();
-    if (/^\d{4}$/.test(strVal)) return `${memory.month || "August"} ${strVal}`;
+    if (/^\d{4}$/.test(strVal)) return (memory.month ? `${memory.month} ${strVal}` : String(strVal));
     const d = new Date(rawVal);
     if (!isNaN(d.getTime())) return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     return strVal;
@@ -1223,7 +1229,7 @@ function MemoryViewModalContent() {
   const handleDownload = () => {
     let targetUrl = activeMedia?.url || audioSrc;
     if (!targetUrl) {
-      alert("No media file available to download.");
+      toast.error("No media file available to download.");
       return;
     }
     const a = document.createElement("a");
@@ -1307,7 +1313,7 @@ function MemoryViewModalContent() {
           backendUpdatedData = await updateMemoryOnBackend(token, memId, formData);
         } catch (err) {
           console.error("Backend memory update error:", err.message);
-          alert(`Failed to save changes to database: ${err.message}`);
+          toast.error(`Failed to save changes to database: ${err.message}`);
         }
       }
 
@@ -1327,11 +1333,14 @@ function MemoryViewModalContent() {
   return (
     <>
       <div 
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/55 animate-fade-in p-3 sm:p-6 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] flex items-end justify-center bg-ink-950/55 animate-fade-in backdrop-blur-sm sm:items-start overflow-y-auto sm:p-6"
         onClick={handleClose}
       >
-        <div 
-          className="w-full max-w-[980px] bg-white rounded-[32px] shadow-2xl flex flex-col relative overflow-hidden animate-scale-up max-h-[92vh] min-h-[580px]"
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={displayTitle || "Memory"}
+          className="my-auto relative flex max-h-[94dvh] w-full max-w-[980px] flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl animate-scale-up sm:max-h-[90dvh] sm:min-h-[min(580px,90dvh)] sm:rounded-[28px]"
           onClick={(e) => e.stopPropagation()}
         >
           
@@ -1339,7 +1348,7 @@ function MemoryViewModalContent() {
 
           {/* VOICE MEMORY HEADER */}
           {isVoice && (
-            <div className="bg-gradient-to-br from-[#4A3AFF] to-[#7b6eff] text-white p-6 sm:p-8 relative flex flex-col">
+            <div className="bg-gradient-to-br from-brand-500 to-[#7b6eff] text-white p-6 sm:p-8 relative flex flex-col">
               <button 
                 onClick={handleClose}
                 className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center bg-white/20 hover:bg-white text-white hover:text-ink-900 rounded-full transition-colors backdrop-blur-md z-20 cursor-pointer shadow-md"
@@ -1352,10 +1361,10 @@ function MemoryViewModalContent() {
                 <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-md">
                   <Mic size={16} strokeWidth={2.5} />
                 </div>
-                <span className="text-xs font-extrabold tracking-widest uppercase opacity-90">VOICE MEMORY</span>
+                <span className="text-xs font-semibold tracking-widest uppercase opacity-90">VOICE MEMORY</span>
                 {memory?.deviceSource === "AI_GLASSES" && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-extrabold tracking-wider backdrop-blur-md flex items-center gap-1 border border-white/30">
-                    👓 Glasses POV
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-semibold tracking-wider backdrop-blur-md flex items-center gap-1 border border-white/30">
+                    <Glasses size={12} aria-hidden="true" /> Glasses POV
                   </span>
                 )}
               </div>
@@ -1381,7 +1390,7 @@ function MemoryViewModalContent() {
                 <div className="flex items-center gap-4">
                   <button 
                     onClick={togglePlayAudio}
-                    className="w-12 h-12 rounded-full bg-white text-[#4A3AFF] flex items-center justify-center hover:scale-105 transition-transform shadow-lg shrink-0 cursor-pointer"
+                    className="w-12 h-12 rounded-full bg-white text-brand-500 flex items-center justify-center hover:scale-105 transition-transform shadow-lg shrink-0 cursor-pointer"
                   >
                     {isPlayingAudio ? <Pause size={20} strokeWidth={2.5} /> : <Play size={20} fill="currentColor" className="ml-0.5" />}
                   </button>
@@ -1401,7 +1410,7 @@ function MemoryViewModalContent() {
                       className="w-full h-2 bg-white/30 rounded-lg appearance-none cursor-pointer accent-white"
                     />
 
-                    <div className="flex justify-between text-xs font-bold text-white/80">
+                    <div className="flex justify-between text-xs font-semibold text-white/80">
                       <span>{Math.floor(audioCurrentTime / 60)}:{(Math.floor(audioCurrentTime) % 60).toString().padStart(2, '0')}</span>
                       <span>{memory.duration || `${Math.floor((audioDuration || 0) / 60)}:${(Math.floor(audioDuration || 0) % 60).toString().padStart(2, '0')}`}</span>
                     </div>
@@ -1412,18 +1421,18 @@ function MemoryViewModalContent() {
                     <button
                       type="button"
                       onClick={() => setIsSpeedMenuOpen(!isSpeedMenuOpen)}
-                      className="flex items-center gap-1.5 bg-black/40 hover:bg-black/60 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl border border-white/10 transition-all cursor-pointer shadow-sm"
+                      className="flex items-center gap-1.5 bg-black/40 hover:bg-black/60 text-white text-xs font-semibold px-2.5 py-1.5 rounded-full border border-white/10 transition-all cursor-pointer shadow-sm"
                       title="Adjust playback speed"
                     >
                       <Gauge size={13} className="text-amber-400" />
                       <span className="hidden sm:inline">Speed</span>
-                      <span className="text-[#A5B4FC]">{playbackSpeed}x</span>
+                      <span className="text-brand-200">{playbackSpeed}x</span>
                       <MoreVertical size={14} className="text-white/80" />
                     </button>
 
                     {isSpeedMenuOpen && (
                       <div className="absolute bottom-full right-0 mb-2 bg-ink-900 border border-ink-700/80 rounded-2xl p-1.5 shadow-2xl z-50 flex flex-col gap-1 min-w-[105px] animate-scale-up backdrop-blur-md">
-                        <div className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-ink-400 border-b border-ink-800 mb-0.5">
+                        <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-500 border-b border-ink-800 mb-0.5">
                           Speed
                         </div>
                         {[0.75, 1, 1.25, 1.5, 1.75, 2].map((spd) => (
@@ -1435,9 +1444,9 @@ function MemoryViewModalContent() {
                               setIsSpeedMenuOpen(false);
                             }}
                             className={clsx(
-                              "w-full text-left px-2.5 py-1 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer",
+                              "w-full text-left px-2.5 py-1 rounded-xl text-xs font-semibold transition-all flex items-center justify-between cursor-pointer",
                               playbackSpeed === spd
-                                ? "bg-[#4A3AFF] text-white shadow-sm"
+                                ? "bg-brand-500 text-white shadow-sm"
                                 : "text-ink-300 hover:bg-ink-800 hover:text-white"
                             )}
                           >
@@ -1497,9 +1506,9 @@ function MemoryViewModalContent() {
                     />
                   </div>
                 ) : brokenImages[activeMedia?.url] ? (
-                  <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-ink-900 to-ink-950 text-ink-400 p-6 text-center">
-                    <ImageIcon size={40} className="mb-2 opacity-50 text-[#818CF8]" />
-                    <span className="font-bold text-sm text-ink-200">{memory.title}</span>
+                  <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-ink-900 to-ink-950 text-ink-500 p-6 text-center">
+                    <ImageIcon size={40} className="mb-2 opacity-50 text-brand-300" />
+                    <span className="font-semibold text-sm text-ink-200">{memory.title}</span>
                     <span className="text-xs opacity-60 mt-1">Photo memory placeholder</span>
                   </div>
                 ) : (
@@ -1514,7 +1523,7 @@ function MemoryViewModalContent() {
                       onError={() => setBrokenImages(prev => ({ ...prev, [activeMedia?.url]: true }))}
                       className="w-full h-full object-cover opacity-95 transition-all duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/50 text-white text-[11px] font-bold flex items-center gap-1.5 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/50 text-white text-[11px] font-semibold flex items-center gap-1.5 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity z-20">
                       <Maximize2 size={12} /> Click to expand
                     </div>
                   </div>
@@ -1528,14 +1537,14 @@ function MemoryViewModalContent() {
                   <>
                     <button 
                       onClick={prevMedia}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/60 hover:bg-black/80 text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all z-20 shadow-lg cursor-pointer"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 bg-black/60 hover:bg-black/80 text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all z-20 shadow-lg cursor-pointer"
                       title="Previous media"
                     >
                       <ChevronLeft size={20} />
                     </button>
                     <button 
                       onClick={nextMedia}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/60 hover:bg-black/80 text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all z-20 shadow-lg cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 bg-black/60 hover:bg-black/80 text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all z-20 shadow-lg cursor-pointer"
                       title="Next media"
                     >
                       <ChevronRight size={20} />
@@ -1546,17 +1555,17 @@ function MemoryViewModalContent() {
                 {/* Header Overlay (Title, Date & Badge over covered image) */}
                 <div className="relative z-20 p-4 sm:p-5 pt-0 pointer-events-none">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <div className="px-2.5 py-0.5 rounded-full bg-[#3b82f6] text-white flex items-center gap-1 text-[10px] font-extrabold shadow-sm">
+                    <div className="px-2.5 py-0.5 rounded-full bg-blue-500 text-white flex items-center gap-1 text-[11px] font-semibold shadow-sm">
                       {activeMedia?.type === "video" ? <Film size={12} /> : <ImageIcon size={12} />}
                       <span>{activeMedia?.type === "video" ? "VIDEO MEMORY" : "PHOTO MEMORY"}</span>
                     </div>
                     {memory?.deviceSource === "AI_GLASSES" && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#4A3AFF] text-white text-[10px] font-extrabold shadow-sm flex items-center gap-1">
-                        👓 Glasses POV
+                      <span className="px-2.5 py-0.5 rounded-full bg-brand-500 text-white text-[11px] font-semibold shadow-sm flex items-center gap-1">
+                        <Glasses size={12} aria-hidden="true" /> Glasses POV
                       </span>
                     )}
                     {mediaList.length > 1 && activeMedia?.type !== "video" && (
-                      <span className="px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-bold backdrop-blur-md">
+                      <span className="px-2 py-0.5 rounded-full bg-black/60 text-white text-[11px] font-semibold backdrop-blur-md">
                         {activeMediaIndex + 1} of {mediaList.length}
                       </span>
                     )}
@@ -1576,8 +1585,8 @@ function MemoryViewModalContent() {
                         key={idx}
                         onClick={() => setActiveMediaIndex(idx)}
                         className={clsx(
-                          "w-12 h-12 rounded-xl overflow-hidden border-2 transition-all shrink-0 bg-ink-900 cursor-pointer",
-                          activeMediaIndex === idx ? "border-[#4A3AFF] scale-105 shadow-md" : "border-white/40 opacity-70 hover:opacity-100"
+                          "w-12 h-12 rounded-full overflow-hidden border-2 transition-all shrink-0 bg-ink-900 cursor-pointer",
+                          activeMediaIndex === idx ? "border-brand-500 scale-105 shadow-md" : "border-white/40 opacity-70 hover:opacity-100"
                         )}
                       >
                         {m.type === "video" ? (
@@ -1607,15 +1616,15 @@ function MemoryViewModalContent() {
               </button>
 
               <div className="flex items-center gap-2 mb-3 flex-wrap">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isMilestone ? 'bg-purple-100 text-purple-600' : 'bg-[#10b981]/10 text-[#10b981]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isMilestone ? 'bg-purple-100 text-purple-600' : 'bg-emerald-500/10 text-emerald-500'}`}>
                   {isMilestone ? <Award size={16} strokeWidth={2.5} /> : <FileText size={16} strokeWidth={2.5} />}
                 </div>
-                <span className={`text-xs font-extrabold tracking-widest uppercase ${isMilestone ? 'text-purple-600' : 'text-[#10b981]'}`}>
+                <span className={`text-xs font-semibold tracking-widest uppercase ${isMilestone ? 'text-purple-600' : 'text-emerald-500'}`}>
                   {isMilestone ? "MILESTONE MEMORY" : "WRITTEN JOURNAL"}
                 </span>
                 {memory?.deviceSource === "AI_GLASSES" && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[10px] font-extrabold border border-brand-200">
-                    👓 Glasses POV
+                  <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-semibold border border-brand-200">
+                    <Glasses size={12} aria-hidden="true" /> Glasses POV
                   </span>
                 )}
               </div>
@@ -1624,7 +1633,7 @@ function MemoryViewModalContent() {
                 <h2 className="font-display text-[34px] leading-[1.05] text-ink-900 sm:text-[44px]">{displayTitle}</h2>
                 <TaggedMembersBadge memory={memory} />
               </div>
-              <p className="text-ink-400 text-sm font-medium">{memoryDate}</p>
+              <p className="text-ink-500 text-sm font-medium">{memoryDate}</p>
             </div>
           )}
 
@@ -1636,30 +1645,30 @@ function MemoryViewModalContent() {
               <div>
                 {isEditing ? (
                   <div className="space-y-4 animate-fade-in">
-                    <h3 className="font-bold text-ink-900 text-base mb-2">Edit Memory Details</h3>
+                    <h3 className="font-semibold text-ink-900 text-base mb-2">Edit Memory Details</h3>
                     <div>
-                      <label className="block text-xs font-bold text-ink-600 mb-1">Title</label>
+                      <label className="block text-xs font-semibold text-ink-600 mb-1">Title</label>
                       <input 
                         type="text" 
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
-                        className="w-full border border-ink-200 rounded-xl px-3 py-2 text-sm font-medium text-ink-800 focus:outline-none focus:border-[#4A3AFF]"
+                        className="w-full border border-ink-200 rounded-xl px-3 py-2 text-sm font-medium text-ink-800 focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-ink-600 mb-1">Description / Story</label>
+                      <label className="block text-xs font-semibold text-ink-600 mb-1">Description / Story</label>
                       <textarea 
                         rows={5}
                         value={editDescription}
                         onChange={(e) => setEditDescription(e.target.value)}
-                        className="w-full border border-ink-200 rounded-xl p-3 text-sm font-medium text-ink-800 focus:outline-none focus:border-[#4A3AFF]"
+                        className="w-full border border-ink-200 rounded-xl p-3 text-sm font-medium text-ink-800 focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-ink-600 mb-1">Mood</label>
+                        <label className="block text-xs font-semibold text-ink-600 mb-1">Mood</label>
                         <select 
                           value={editMood}
                           onChange={(e) => setEditMood(e.target.value)}
@@ -1672,7 +1681,7 @@ function MemoryViewModalContent() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-ink-600 mb-1">Visibility</label>
+                        <label className="block text-xs font-semibold text-ink-600 mb-1">Visibility</label>
                         <select 
                           value={editVisibility}
                           onChange={(e) => setEditVisibility(e.target.value)}
@@ -1688,14 +1697,14 @@ function MemoryViewModalContent() {
                     <div className="flex justify-end gap-2 pt-3">
                       <button 
                         onClick={() => setIsEditing(false)}
-                        className="px-4 py-2 rounded-xl border border-ink-200 text-ink-600 font-bold text-xs hover:bg-ink-50"
+                        className="px-4 py-2 rounded-full border border-ink-200 text-ink-600 font-semibold text-xs hover:bg-ink-50"
                       >
                         Cancel
                       </button>
                       <button 
                         onClick={handleSaveEdit}
                         disabled={isSavingEdit}
-                        className="px-5 py-2 rounded-xl bg-[#4A3AFF] text-white font-bold text-xs hover:bg-[#3A2AE6] flex items-center gap-1.5 shadow-sm"
+                        className="px-5 py-2 rounded-full bg-brand-500 text-white font-semibold text-xs hover:bg-brand-600 flex items-center gap-1.5 shadow-sm"
                       >
                         {isSavingEdit ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Save Changes
                       </button>
@@ -1703,8 +1712,8 @@ function MemoryViewModalContent() {
                   </div>
                 ) : (
                   <>
-                    <h3 className="font-bold text-ink-900 flex items-center gap-2 mb-3 text-sm uppercase tracking-wider">
-                      {isMilestone ? <Award size={16} className="text-purple-600" /> : <FileText size={16} className="text-[#4A3AFF]" />} 
+                    <h3 className="font-semibold text-ink-900 flex items-center gap-2 mb-3 text-sm uppercase tracking-wider">
+                      {isMilestone ? <Award size={16} className="text-purple-600" /> : <FileText size={16} className="text-brand-500" />} 
                       {isVoice ? "Transcript & Story" : isMilestone ? "Milestone Story" : "Memory Reflection"}
                     </h3>
                     <p className="text-ink-600 leading-relaxed text-[15px] whitespace-pre-wrap mb-6">
@@ -1719,14 +1728,14 @@ function MemoryViewModalContent() {
                 <div className="flex justify-between items-center mb-4">
                   <button 
                     onClick={() => setShowCommentsSection(!showCommentsSection)}
-                    className="font-bold text-ink-800 text-sm flex items-center gap-2 hover:text-[#4A3AFF] transition-colors cursor-pointer"
+                    className="font-semibold text-ink-800 text-sm flex items-center gap-2 hover:text-brand-500 transition-colors cursor-pointer"
                   >
-                    <MessageSquare size={16} className="text-[#4A3AFF]" /> 
+                    <MessageSquare size={16} className="text-brand-500" /> 
                     <span>Comments ({totalCommentsAndRepliesCount})</span>
                     {showCommentsSection ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
 
-                  <span className="text-xs font-semibold text-ink-400">
+                  <span className="text-xs font-semibold text-ink-500">
                     {showCommentsSection ? "Click to hide" : "Click to view"}
                   </span>
                 </div>
@@ -1740,12 +1749,12 @@ function MemoryViewModalContent() {
                         value={commentInput}
                         onChange={(e) => setCommentInput(e.target.value)}
                         placeholder="Write a reflection or comment..."
-                        className="flex-1 bg-ink-50 border border-ink-200 rounded-xl px-3.5 py-2 text-xs font-medium text-ink-800 focus:outline-none focus:border-[#4A3AFF] transition-all"
+                        className="flex-1 bg-ink-50 border border-ink-200 rounded-xl px-3.5 py-2 text-xs font-medium text-ink-800 focus:outline-none focus:border-brand-500 transition-all"
                       />
                       <button 
                         type="submit" 
                         disabled={isPostingComment || !commentInput.trim()}
-                        className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1 shrink-0 cursor-pointer"
+                        className="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-full text-xs font-semibold transition-all disabled:opacity-50 flex items-center gap-1 shrink-0 cursor-pointer"
                       >
                         {isPostingComment ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />} Post
                       </button>
@@ -1754,7 +1763,7 @@ function MemoryViewModalContent() {
                     {/* Comments & Nested Replies List */}
                     <div className="space-y-4 pr-1">
                       {comments.length === 0 ? (
-                        <p className="text-xs text-ink-400 italic py-2">No comments yet. Leave the first reflection!</p>
+                        <p className="text-xs text-ink-500 italic py-2">No comments yet. Leave the first reflection!</p>
                       ) : (
                         comments.map((c) => {
                           const commentId = c.id || c._id;
@@ -1771,19 +1780,19 @@ function MemoryViewModalContent() {
                               {/* Comment Header */}
                               <div className="flex justify-between items-center">
                                 <div className="flex items-center gap-2">
-                                  <div className="w-7 h-7 rounded-full bg-[#4A3AFF]/10 text-[#4A3AFF] flex items-center justify-center font-bold text-xs">
+                                  <div className="w-7 h-7 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center font-semibold text-xs">
                                     {(c.author || c.user?.displayName || "U").charAt(0).toUpperCase()}
                                   </div>
-                                  <span className="font-bold text-xs text-ink-900">{c.author || c.user?.displayName || "Family Member"}</span>
+                                  <span className="font-semibold text-xs text-ink-900">{c.author || c.user?.displayName || "Family Member"}</span>
                                 </div>
-                                <span className="text-[10px] text-ink-400 font-medium">{c.time || "Recent"}</span>
+                                <span className="text-[11px] text-ink-500 font-medium">{c.time || "Recent"}</span>
                               </div>
 
                               {/* Comment Text with Blue Mention Highlighting */}
                               <p className="text-xs text-ink-700 font-medium leading-relaxed pl-9">{renderTextWithMentions(c.text || c.content)}</p>
 
                               {/* Comment Action Bar with Emoji Pop-over */}
-                              <div className="flex items-center gap-4 pl-9 text-[11px] font-bold text-ink-500 pt-0.5">
+                              <div className="flex items-center gap-4 pl-9 text-[11px] font-semibold text-ink-500 pt-0.5">
                                 
                                 {/* Emoji Reaction Pop-over Trigger for Comment */}
                                 <div className="relative">
@@ -1811,19 +1820,19 @@ function MemoryViewModalContent() {
                                     onMouseEnter={() => setActiveCommentPickerId(commentId)}
                                     onClick={() => setActiveCommentPickerId(activeCommentPickerId === commentId ? null : commentId)}
                                     className={clsx(
-                                      "flex items-center gap-1 hover:text-[#4A3AFF] transition-colors cursor-pointer text-[11px] font-bold",
+                                      "flex items-center gap-1 hover:text-brand-500 transition-colors cursor-pointer text-[11px] font-semibold",
                                       commentReactionMeta ? commentReactionMeta.color : "text-ink-500"
                                     )}
                                   >
                                     <span>{commentReactionMeta ? commentReactionMeta.emoji : "👍"}</span>
                                     <span>{commentReactionMeta ? commentReactionMeta.label : "React"}</span>
-                                    {totalCommentReactions > 0 && <span className="text-[10px] opacity-75">({totalCommentReactions})</span>}
+                                    {totalCommentReactions > 0 && <span className="text-[11px] opacity-75">({totalCommentReactions})</span>}
                                   </button>
                                 </div>
 
                                 <button 
                                   onClick={() => setActiveReplyId(isReplyingThis ? null : commentId)}
-                                  className="flex items-center gap-1 hover:text-[#4A3AFF] transition-colors cursor-pointer"
+                                  className="flex items-center gap-1 hover:text-brand-500 transition-colors cursor-pointer"
                                 >
                                   <Reply size={12} /> Reply
                                 </button>
@@ -1831,7 +1840,7 @@ function MemoryViewModalContent() {
                                 {hasReplies && (
                                   <button 
                                     onClick={() => toggleExpandReplies(commentId)}
-                                    className="text-[#4A3AFF] hover:underline cursor-pointer ml-auto"
+                                    className="text-brand-500 hover:underline cursor-pointer ml-auto"
                                   >
                                     {isShowReplies ? `Hide ${allReplies.length} replies` : `Show ${allReplies.length} replies`}
                                   </button>
@@ -1846,13 +1855,13 @@ function MemoryViewModalContent() {
                                     value={replyInput}
                                     onChange={(e) => setReplyInput(e.target.value)}
                                     placeholder={`Reply to ${c.author || 'comment'}...`}
-                                    className="flex-1 bg-white border border-ink-200 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-[#4A3AFF]"
+                                    className="flex-1 bg-white border border-ink-200 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-brand-500"
                                     autoFocus
                                   />
                                   <button 
                                     type="submit" 
                                     disabled={isPostingReply || !replyInput.trim()}
-                                    className="bg-[#4A3AFF] text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1 cursor-pointer"
+                                    className="bg-brand-500 text-white px-3 py-1.5 rounded-full text-xs font-semibold transition-all disabled:opacity-50 flex items-center gap-1 cursor-pointer"
                                   >
                                     {isPostingReply ? <Loader2 size={12} className="animate-spin" /> : "Reply"}
                                   </button>
@@ -1861,7 +1870,7 @@ function MemoryViewModalContent() {
 
                               {/* Nested Replies Stream (Simple, Background-Free with Indented Thread Line) */}
                               {hasReplies && isShowReplies && (
-                                <div className="mt-2 pl-6 space-y-2 border-l-2 border-[#4A3AFF]/30 ml-3">
+                                <div className="mt-2 pl-6 space-y-2 border-l-2 border-brand-500/30 ml-3">
                                   {allReplies.map((r) => {
                                     const replyId = r.id || r._id;
                                     const isReplyingReply = activeReplyId === replyId;
@@ -1874,19 +1883,19 @@ function MemoryViewModalContent() {
                                         key={replyId} 
                                         className={clsx(
                                           "flex flex-col gap-1 py-1.5 transition-all pl-2",
-                                          isSub ? "ml-3 border-l-2 border-l-[#4A3AFF]/50" : ""
+                                          isSub ? "ml-3 border-l-2 border-l-brand-500/50" : ""
                                         )}
                                       >
                                         <div className="flex justify-between items-center">
-                                          <span className="font-bold text-[11px] text-ink-900">{r.author || "User"}</span>
-                                          <span className="text-[9px] text-ink-400 font-medium">{r.time || "Recent"}</span>
+                                          <span className="font-semibold text-[11px] text-ink-900">{r.author || "User"}</span>
+                                          <span className="text-[11px] text-ink-500 font-medium">{r.time || "Recent"}</span>
                                         </div>
 
                                         {/* Reply Text with Blue Mention Highlighting */}
                                         <p className="text-[11px] text-ink-600 font-medium">{renderTextWithMentions(r.text)}</p>
 
                                         {/* Action Bar for Reply (Multi-Emoji React & Reply to Reply) */}
-                                        <div className="flex items-center gap-3 text-[10px] font-bold text-ink-500 pt-0.5">
+                                        <div className="flex items-center gap-3 text-[11px] font-semibold text-ink-500 pt-0.5">
                                           
                                           {/* Emoji Reaction Pop-over Trigger for Reply */}
                                           <div className="relative">
@@ -1914,19 +1923,19 @@ function MemoryViewModalContent() {
                                               onMouseEnter={() => setActiveCommentPickerId(replyId)}
                                               onClick={() => setActiveCommentPickerId(activeCommentPickerId === replyId ? null : replyId)}
                                               className={clsx(
-                                                "flex items-center gap-1 hover:text-[#4A3AFF] transition-colors cursor-pointer text-[10px] font-bold",
+                                                "flex items-center gap-1 hover:text-brand-500 transition-colors cursor-pointer text-[11px] font-semibold",
                                                 replyReactionMeta ? replyReactionMeta.color : "text-ink-500"
                                               )}
                                             >
                                               <span>{replyReactionMeta ? replyReactionMeta.emoji : "👍"}</span>
                                               <span>{replyReactionMeta ? replyReactionMeta.label : "React"}</span>
-                                              {totalReplyReactions > 0 && <span className="text-[9px] opacity-75">({totalReplyReactions})</span>}
+                                              {totalReplyReactions > 0 && <span className="text-[11px] opacity-75">({totalReplyReactions})</span>}
                                             </button>
                                           </div>
 
                                           <button 
                                             onClick={() => setActiveReplyId(isReplyingReply ? null : replyId)}
-                                            className="flex items-center gap-1 hover:text-[#4A3AFF] transition-colors cursor-pointer text-[#4A3AFF]"
+                                            className="flex items-center gap-1 hover:text-brand-500 transition-colors cursor-pointer text-brand-500"
                                           >
                                             <Reply size={11} /> Reply
                                           </button>
@@ -1940,13 +1949,13 @@ function MemoryViewModalContent() {
                                               value={replyInput}
                                               onChange={(e) => setReplyInput(e.target.value)}
                                               placeholder={`Reply to @${r.author || 'user'}...`}
-                                              className="flex-1 bg-ink-50 border border-ink-200 rounded-xl px-2.5 py-1 text-[11px] font-medium focus:outline-none focus:border-[#4A3AFF]"
+                                              className="flex-1 bg-ink-50 border border-ink-200 rounded-xl px-2.5 py-1 text-[11px] font-medium focus:outline-none focus:border-brand-500"
                                               autoFocus
                                             />
                                             <button 
                                               type="submit" 
                                               disabled={isPostingReply || !replyInput.trim()}
-                                              className="bg-[#4A3AFF] text-white px-3 py-1 rounded-xl text-[11px] font-bold transition-all disabled:opacity-50 flex items-center gap-1 cursor-pointer"
+                                              className="bg-brand-500 text-white px-3 py-1 rounded-full text-[11px] font-semibold transition-all disabled:opacity-50 flex items-center gap-1 cursor-pointer"
                                             >
                                               {isPostingReply ? <Loader2 size={11} className="animate-spin" /> : "Reply"}
                                             </button>
@@ -1973,55 +1982,55 @@ function MemoryViewModalContent() {
             {/* Details Sidebar (Right) */}
             <div className="w-full md:w-[320px] p-6 sm:p-8 bg-ink-50/70 flex flex-col justify-between shrink-0 border-t md:border-t-0 md:border-l border-ink-100">
               <div className="space-y-4">
-                <h4 className="text-[11px] font-extrabold tracking-widest text-ink-400 uppercase">MEMORY DETAILS</h4>
+                <h4 className="text-[11px] font-semibold tracking-widest text-ink-500 uppercase">MEMORY DETAILS</h4>
                 
                 {memory?.deviceSource === "AI_GLASSES" && (
                   <div className="p-3.5 bg-brand-50/90 border border-brand-200/80 rounded-2xl space-y-1.5 shadow-xs">
                     <div className="flex items-center gap-1.5 text-brand-700">
-                      <span className="text-sm">👓</span>
-                      <p className="text-[10px] font-extrabold uppercase tracking-wider">HARDWARE PROVENANCE</p>
+                      <Glasses size={14} aria-hidden="true" />
+                      <p className="text-[11px] font-semibold uppercase tracking-wider">HARDWARE PROVENANCE</p>
                     </div>
-                    <p className="text-xs font-bold text-ink-900">Spoken Odyssey AI Glasses</p>
+                    <p className="text-xs font-semibold text-ink-900">Spoken Odyssey AI Glasses</p>
                     {memory.deviceIdentifier && (
                       <p className="text-[11px] text-ink-500 font-mono truncate">ID: {memory.deviceIdentifier}</p>
                     )}
-                    <span className="inline-block px-2 py-0.5 text-[10px] font-semibold bg-white text-brand-700 rounded-md border border-brand-200">
+                    <span className="inline-block px-2 py-0.5 text-[11px] font-semibold bg-white text-brand-700 rounded-md border border-brand-200">
                       Hands-free POV Capture
                     </span>
                   </div>
                 )}
                 
                 <div className="flex items-center gap-3">
-                  <Calendar size={18} className="text-ink-400 shrink-0" />
+                  <Calendar size={18} className="text-ink-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] font-bold text-ink-400 uppercase tracking-wider">DATE</p>
+                    <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wider">DATE</p>
                     <p className="text-sm font-semibold text-ink-800">{memoryDate}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Smile size={18} className="text-[#f59e0b] shrink-0" />
+                  <Smile size={18} className="text-amber-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] font-bold text-ink-400 uppercase tracking-wider">MOOD</p>
+                    <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wider">MOOD</p>
                     <p className="text-sm font-semibold text-ink-800">{memory.mood || "Reflective"}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  {privacyStr === "Family" ? <Users size={18} className="text-[#3b82f6] shrink-0" /> :
-                   privacyStr === "Public" ? <Globe size={18} className="text-[#10b981] shrink-0" /> :
-                   <Lock size={18} className="text-ink-400 shrink-0" />}
+                  {privacyStr === "Family" ? <Users size={18} className="text-blue-500 shrink-0" /> :
+                   privacyStr === "Public" ? <Globe size={18} className="text-emerald-500 shrink-0" /> :
+                   <Lock size={18} className="text-ink-500 shrink-0" />}
                   <div>
-                    <p className="text-[10px] font-bold text-ink-400 uppercase tracking-wider">VISIBILITY</p>
+                    <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wider">VISIBILITY</p>
                     <p className="text-sm font-semibold text-ink-800">{privacyStr}</p>
                   </div>
                 </div>
 
                 {memory.duration && (
                   <div className="flex items-center gap-3">
-                    <Clock size={18} className="text-ink-400 shrink-0" />
+                    <Clock size={18} className="text-ink-500 shrink-0" />
                     <div>
-                      <p className="text-[10px] font-bold text-ink-400 uppercase tracking-wider">DURATION</p>
+                      <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wider">DURATION</p>
                       <p className="text-sm font-semibold text-ink-800">{memory.duration}</p>
                     </div>
                   </div>
@@ -2029,21 +2038,21 @@ function MemoryViewModalContent() {
 
                 {hasMedia && (
                   <div className="flex items-center gap-3">
-                    <ImageIcon size={18} className="text-ink-400 shrink-0" />
+                    <ImageIcon size={18} className="text-ink-500 shrink-0" />
                     <div>
-                      <p className="text-[10px] font-bold text-ink-400 uppercase tracking-wider">ATTACHED MEDIA</p>
+                      <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wider">ATTACHED MEDIA</p>
                       <p className="text-sm font-semibold text-ink-800">{mediaList.length} Photo / Video(s)</p>
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <p className="text-[10px] font-bold text-ink-400 uppercase tracking-wider mb-2 flex items-center gap-1.5"><Bookmark size={12}/> TAGS</p>
+                  <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wider mb-2 flex items-center gap-1.5"><Bookmark size={12}/> TAGS</p>
                   <div className="flex flex-wrap gap-1.5">
                     {displayTags.map((tag, idx) => {
                       const tagStr = String(tag || "").toLowerCase().replace('#', '');
                       return (
-                        <span key={idx} className="px-3 py-1 bg-[#F3F2FF] text-[#4A3AFF] rounded-full text-[11px] font-bold">
+                        <span key={idx} className="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-[11px] font-semibold">
                           #{tagStr}
                         </span>
                       );
@@ -2053,17 +2062,17 @@ function MemoryViewModalContent() {
               </div>
 
               {/* Family Story Layers (Multi-Contributor Perspectives) */}
-              <div className="mt-6 p-4 rounded-2xl border border-brand-200/80 bg-brand-50/50 dark:bg-brand-900/30 space-y-3">
+              <div className="mt-6 p-4 rounded-2xl border border-brand-200/80 bg-brand-50/50 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-[#4A3AFF] dark:text-brand-400">
+                  <div className="flex items-center gap-1.5 text-brand-500">
                     <Sparkles size={15} />
-                    <span className="text-[11px] font-extrabold tracking-widest uppercase">STORY LAYERS ({storyLayers.length})</span>
+                    <span className="text-[11px] font-semibold tracking-widest uppercase">STORY LAYERS ({storyLayers.length})</span>
                   </div>
                   
                   {!isAddingLayer && (
                     <button
                       onClick={() => setIsAddingLayer(true)}
-                      className="px-2.5 py-1 bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white rounded-lg text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 bg-brand-500 hover:bg-brand-600 text-white rounded-lg text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer"
                     >
                       <Plus size={12} />
                       <span>Add Perspective</span>
@@ -2071,31 +2080,31 @@ function MemoryViewModalContent() {
                   )}
                 </div>
 
-                <p className="text-[11px] text-ink-500 dark:text-ink-400 font-medium leading-tight">
+                <p className="text-[11px] text-ink-500 font-medium leading-tight">
                   Family members can attach voice audio or notes to share their perspective on this memory.
                 </p>
 
                 {/* Add Story Layer Form */}
                 {isAddingLayer && (
-                  <form onSubmit={handleAddStoryLayer} className="p-3 bg-white dark:bg-ink-900 rounded-xl border border-brand-200 dark:border-ink-800 space-y-2.5">
+                  <form onSubmit={handleAddStoryLayer} className="p-3 bg-white rounded-xl border border-brand-200 space-y-2.5">
                     <textarea
                       rows={2}
                       value={layerText}
                       onChange={(e) => setLayerText(e.target.value)}
                       placeholder="Share your story perspective or record voice below..."
-                      className="w-full p-2.5 rounded-lg border border-ink-200 dark:border-ink-700 text-xs font-medium focus:ring-2 focus:ring-[#4A3AFF] focus:outline-none resize-none"
+                      className="w-full p-2.5 rounded-lg border border-ink-200 text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none resize-none"
                     />
 
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
                         {isRecordingLayer ? (
-                          <div className="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-600 rounded-md text-[11px] font-bold border border-red-200">
+                          <div className="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-600 rounded-md text-[11px] font-semibold border border-red-200">
                             <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
                             <span>{Math.floor(layerRecordSecs / 60)}:{(layerRecordSecs % 60) < 10 ? '0' : ''}{layerRecordSecs % 60}</span>
                             <button
                               type="button"
                               onClick={stopLayerRecording}
-                              className="px-2 py-0.5 bg-red-600 text-white rounded text-[10px] font-bold cursor-pointer"
+                              className="px-2 py-0.5 bg-red-600 text-white rounded text-[11px] font-semibold cursor-pointer"
                             >
                               Stop
                             </button>
@@ -2103,10 +2112,10 @@ function MemoryViewModalContent() {
                         ) : layerAudioUrl ? (
                           <div className="flex items-center gap-1">
                             <audio src={layerAudioUrl} controls className="h-7 max-w-[130px]" />
-                            <button
+                            <button aria-label="Delete"
                               type="button"
                               onClick={cancelLayerRecording}
-                              className="p-1 text-ink-400 hover:text-red-500 cursor-pointer"
+                              className="p-1 text-ink-500 hover:text-red-500 cursor-pointer"
                             >
                               <Trash2 size={13} />
                             </button>
@@ -2115,7 +2124,7 @@ function MemoryViewModalContent() {
                           <button
                             type="button"
                             onClick={startLayerRecording}
-                            className="px-2.5 py-1.5 bg-brand-50 text-[#4A3AFF] hover:bg-brand-100 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer border border-[#DADDE9]"
+                            className="px-2.5 py-1.5 bg-brand-50 text-brand-500 hover:bg-brand-100 rounded-lg text-xs font-semibold flex items-center gap-1 cursor-pointer border border-ink-200"
                           >
                             <Mic size={13} />
                             <span>Voice</span>
@@ -2130,14 +2139,14 @@ function MemoryViewModalContent() {
                             setIsAddingLayer(false);
                             cancelLayerRecording();
                           }}
-                          className="px-2.5 py-1.5 text-ink-400 hover:text-ink-600 text-xs font-bold"
+                          className="px-2.5 py-1.5 text-ink-500 hover:text-ink-600 text-xs font-semibold"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
                           disabled={isSubmittingLayer || (!layerText.trim() && !layerAudioBlob && !layerAudioUrl)}
-                          className="px-3 py-1.5 bg-[#4A3AFF] hover:bg-[#3A2AE6] disabled:opacity-50 text-white rounded-lg text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1"
+                          className="px-3 py-1.5 bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-white rounded-lg text-xs font-semibold shadow-xs cursor-pointer flex items-center gap-1"
                         >
                           {isSubmittingLayer ? <Loader2 size={12} className="animate-spin" /> : "Attach"}
                         </button>
@@ -2154,17 +2163,17 @@ function MemoryViewModalContent() {
                       const authorName = layer.author?.displayName || layer.author?.name || "Family Member";
 
                       return (
-                        <div key={layer.id} className="p-2.5 bg-white dark:bg-ink-900 rounded-xl border border-ink-100 dark:border-ink-800 space-y-1.5">
+                        <div key={layer.id} className="p-2.5 bg-white rounded-xl border border-ink-100 space-y-1.5">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <img src={authorAvatar} alt={authorName} className="w-5 h-5 rounded-full object-cover border border-white" />
-                              <span className="font-bold text-[11px] text-ink-900 dark:text-white">{authorName}</span>
+                              <span className="font-semibold text-[11px] text-ink-900">{authorName}</span>
                             </div>
-                            <span className="text-[10px] text-ink-400">{new Date(layer.createdAt).toLocaleDateString()}</span>
+                            <span className="text-[11px] text-ink-500">{new Date(layer.createdAt).toLocaleDateString()}</span>
                           </div>
 
                           {layer.text && (
-                            <p className="text-[11px] text-ink-700 dark:text-ink-300 font-medium leading-snug">
+                            <p className="text-[11px] text-ink-700 font-medium leading-snug">
                               {layer.text}
                             </p>
                           )}
@@ -2182,10 +2191,10 @@ function MemoryViewModalContent() {
               </div>
 
               {/* AI Reflection Box attached directly to Details */}
-              <div className="mt-6 p-4 rounded-2xl border border-[#D5DDFF] bg-[#F3F2FF] shadow-xs">
-                <div className="flex items-center gap-2 mb-1.5 text-[#4A3AFF]">
+              <div className="mt-6 p-4 rounded-2xl border border-[#D5DDFF] bg-brand-50 shadow-xs">
+                <div className="flex items-center gap-2 mb-1.5 text-brand-500">
                   <Sparkles size={16} strokeWidth={2.5}/>
-                  <span className="text-[11px] font-extrabold tracking-widest uppercase">AI Insights</span>
+                  <span className="text-[11px] font-semibold tracking-widest uppercase">AI Insights</span>
                 </div>
                 <p className="text-xs text-ink-700 leading-relaxed font-medium">
                   This story captures meaningful moments of your personal journey preserved in your Odyssey archive.
@@ -2196,7 +2205,7 @@ function MemoryViewModalContent() {
           </div>
 
           {/* --- FOOTER SECTION WITH ACTIONS --- */}
-          <div className="p-4 sm:px-8 sm:py-4 border-t border-ink-100 bg-white flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-3 border-t border-ink-100 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-4">
             
             {/* Facebook-Style Floating Reaction Picker */}
             <div className="relative">
@@ -2225,7 +2234,7 @@ function MemoryViewModalContent() {
                 onMouseEnter={() => setIsReactionPickerOpen(true)}
                 onClick={() => setIsReactionPickerOpen(!isReactionPickerOpen)}
                 className={clsx(
-                  "flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-bold transition-all shadow-xs cursor-pointer",
+                  "flex h-10 items-center gap-2 rounded-full border px-3.5 text-[13px] font-semibold transition-all shadow-xs cursor-pointer sm:px-4",
                   activeReactionMeta 
                     ? activeReactionMeta.bg 
                     : "border-ink-200 text-ink-700 hover:bg-ink-50"
@@ -2233,49 +2242,43 @@ function MemoryViewModalContent() {
               >
                 <span className="text-sm">{activeReactionMeta ? activeReactionMeta.emoji : "❤️"}</span>
                 <span>{activeReactionMeta ? activeReactionMeta.label : "React"}</span>
-                <span className="bg-black/10 px-2 py-0.5 rounded-full text-[10px]">{totalReactionsCount}</span>
+                <span className="bg-black/10 px-2 py-0.5 rounded-full text-[11px]">{totalReactionsCount}</span>
               </button>
 
             </div>
 
             {/* Functional Action Buttons */}
-            <div className="flex items-center gap-2.5 w-full md:w-auto justify-end">
-              <button 
-                type="button"
-                onClick={handleShare}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] border border-ink-200 text-ink-700 hover:bg-ink-100 hover:text-[#4A3AFF] active:scale-95 transition-all text-xs font-bold shadow-xs cursor-pointer"
-              >
-                <Share2 size={14} className="text-[#4A3AFF]" /> Share
+            {/* Icon-only on phones, labelled from tablet up */}
+            <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+              <button type="button" onClick={handleShare} aria-label="Share memory" className={FOOTER_ACTION}>
+                <Share2 size={16} className="text-brand-500" /> <span className="hidden sm:inline">Share</span>
               </button>
 
-              <button 
-                onClick={handleDownload}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] border border-ink-200 text-ink-700 hover:bg-ink-50 transition-colors text-xs font-bold shadow-xs cursor-pointer"
-              >
-                <Download size={14} /> Download
+              <button type="button" onClick={handleDownload} aria-label="Download memory" className={FOOTER_ACTION}>
+                <Download size={16} /> <span className="hidden sm:inline">Download</span>
               </button>
 
               {isOwner && (
                 <>
-                  <button 
-                    onClick={handleStartEdit}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] border border-ink-200 text-ink-700 hover:bg-ink-50 transition-colors text-xs font-bold shadow-xs cursor-pointer"
-                  >
-                    <Edit2 size={14} /> Edit
+                  <button type="button" onClick={handleStartEdit} aria-label="Edit memory" className={FOOTER_ACTION}>
+                    <Edit2 size={16} /> <span className="hidden sm:inline">Edit</span>
                   </button>
 
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => setIsDeleteConfirmOpen(true)}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] border border-red-200 text-red-600 hover:bg-red-50 transition-colors text-xs font-bold shadow-xs cursor-pointer"
+                    aria-label="Delete memory"
+                    className={clsx(FOOTER_ACTION, "border-red-200 text-red-600 hover:border-red-300 hover:bg-red-50")}
                   >
-                    <Trash2 size={14} /> Delete
+                    <Trash2 size={16} /> <span className="hidden sm:inline">Delete</span>
                   </button>
                 </>
               )}
 
-              <button 
+              <button
+                type="button"
                 onClick={handleClose}
-                className="px-5 py-2 rounded-[12px] bg-[#4A3AFF] text-white hover:bg-[#3A2AE6] transition-colors text-xs font-bold shadow-sm cursor-pointer ml-1"
+                className="ml-1 hidden h-10 items-center rounded-full bg-ink-900 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-ink-800 md:flex"
               >
                 Close
               </button>
@@ -2296,26 +2299,26 @@ function MemoryViewModalContent() {
             className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-ink-100 flex flex-col relative animate-scale-up"
             onClick={(e) => e.stopPropagation()}
           >
-            <button 
+            <button aria-label="Close" 
               onClick={() => setIsShareModalOpen(false)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-ink-100 text-ink-500 hover:bg-ink-200 flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-5 right-5 h-10 w-10 rounded-full bg-ink-100 text-ink-500 hover:bg-ink-200 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
 
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-12 h-12 rounded-2xl bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center font-bold shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center font-semibold shrink-0">
                 <Share2 size={24} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-ink-900">Share Memory</h3>
+                <h3 className="text-lg font-semibold text-ink-900">Share Memory</h3>
                 <p className="text-xs text-ink-500 font-medium">Share "{memory.title}" with friends & family</p>
               </div>
             </div>
 
             {/* Copy Link Input */}
             <div className="mb-6">
-              <label className="block text-xs font-bold text-ink-500 uppercase tracking-wider mb-1.5">Direct Memory Link</label>
+              <label className="block text-xs font-semibold text-ink-500 uppercase tracking-wider mb-1.5">Direct Memory Link</label>
               <div className="flex items-center gap-2 bg-ink-50 border border-ink-200 rounded-2xl p-1.5 pl-3">
                 <input 
                   type="text" 
@@ -2326,8 +2329,8 @@ function MemoryViewModalContent() {
                 <button 
                   onClick={handleCopyLink}
                   className={clsx(
-                    "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs",
-                    isCopied ? "bg-emerald-500 text-white" : "bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white"
+                    "px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs",
+                    isCopied ? "bg-emerald-500 text-white" : "bg-brand-500 hover:bg-brand-600 text-white"
                   )}
                 >
                   {isCopied ? <><Check size={14} /> Copied!</> : <><Copy size={14} /> Copy Link</>}
@@ -2337,7 +2340,7 @@ function MemoryViewModalContent() {
 
             {/* External Social Share Buttons */}
             <div className="mb-4">
-              <label className="block text-xs font-bold text-ink-500 uppercase tracking-wider mb-2.5">Share Externally</label>
+              <label className="block text-xs font-semibold text-ink-500 uppercase tracking-wider mb-2.5">Share Externally</label>
               <div className="grid grid-cols-5 gap-2 text-center">
                 <button 
                   onClick={() => handleExternalShare("whatsapp")}
@@ -2345,7 +2348,7 @@ function MemoryViewModalContent() {
                   title="Share to WhatsApp"
                 >
                   <MessageCircle size={22} />
-                  <span className="text-[10px] font-bold">WhatsApp</span>
+                  <span className="text-[11px] font-semibold">WhatsApp</span>
                 </button>
 
                 <button 
@@ -2354,7 +2357,7 @@ function MemoryViewModalContent() {
                   title="Share to Facebook"
                 >
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                  <span className="text-[10px] font-bold">Facebook</span>
+                  <span className="text-[11px] font-semibold">Facebook</span>
                 </button>
 
                 <button 
@@ -2363,7 +2366,7 @@ function MemoryViewModalContent() {
                   title="Share to X / Twitter"
                 >
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  <span className="text-[10px] font-bold">Twitter</span>
+                  <span className="text-[11px] font-semibold">Twitter</span>
                 </button>
 
                 <button 
@@ -2372,7 +2375,7 @@ function MemoryViewModalContent() {
                   title="Share to LinkedIn"
                 >
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                  <span className="text-[10px] font-bold">LinkedIn</span>
+                  <span className="text-[11px] font-semibold">LinkedIn</span>
                 </button>
 
                 <button 
@@ -2381,7 +2384,7 @@ function MemoryViewModalContent() {
                   title="Share via Email"
                 >
                   <Mail size={22} />
-                  <span className="text-[10px] font-bold">Email</span>
+                  <span className="text-[11px] font-semibold">Email</span>
                 </button>
               </div>
             </div>
@@ -2390,7 +2393,7 @@ function MemoryViewModalContent() {
             {typeof navigator !== "undefined" && navigator.share && (
               <button 
                 onClick={handleNativeShare}
-                className="w-full py-3 rounded-2xl border border-ink-200 text-ink-700 font-bold text-xs hover:bg-ink-50 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                className="w-full py-3 rounded-full border border-ink-200 text-ink-700 font-semibold text-xs hover:bg-ink-50 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
               >
                 <ExternalLink size={15} /> More Sharing Options
               </button>
@@ -2414,15 +2417,15 @@ function MemoryViewModalContent() {
               <AlertTriangle size={28} strokeWidth={2.5} />
             </div>
 
-            <h3 className="text-xl font-bold text-ink-900 mb-2">Delete Memory?</h3>
+            <h3 className="text-xl font-semibold text-ink-900 mb-2">Delete Memory?</h3>
             <p className="text-ink-500 text-sm font-medium leading-relaxed mb-6">
-              Are you sure you want to delete <span className="font-bold text-ink-800">"{memory.title}"</span>? This memory will be permanently removed from your Odyssey archive.
+              Are you sure you want to delete <span className="font-semibold text-ink-800">"{memory.title}"</span>? This memory will be permanently removed from your Odyssey archive.
             </p>
 
             <div className="flex gap-3 w-full">
               <button
                 onClick={() => setIsDeleteConfirmOpen(false)}
-                className="flex-1 py-3 rounded-2xl border border-ink-200 text-ink-700 font-bold text-sm hover:bg-ink-50 transition-all cursor-pointer"
+                className="flex-1 py-3 rounded-full border border-ink-200 text-ink-700 font-semibold text-sm hover:bg-ink-50 transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -2430,7 +2433,7 @@ function MemoryViewModalContent() {
               <button
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="flex-1 py-3 rounded-2xl bg-red-600 text-white font-bold text-sm hover:bg-red-700 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                className="flex-1 py-3 rounded-full bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 {isDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
                 <span>Yes, Delete</span>
@@ -2449,7 +2452,7 @@ function MemoryViewModalContent() {
           {/* Lightbox Top Header */}
           <div className="w-full flex items-center justify-between text-white z-10">
             <div className="flex items-center gap-3">
-              <span className="font-bold text-sm">{memory.title}</span>
+              <span className="font-semibold text-sm">{memory.title}</span>
               {mediaList.length > 1 && activeMedia?.type !== "video" && (
                 <span className="text-xs bg-white/20 px-3 py-1 rounded-full backdrop-blur-md">
                   {activeMediaIndex + 1} / {mediaList.length}
@@ -2471,7 +2474,7 @@ function MemoryViewModalContent() {
             onClick={(e) => e.stopPropagation()}
           >
             {mediaList.length > 1 && activeMedia?.type !== "video" && (
-              <button 
+              <button aria-label="Previous" 
                 onClick={prevMedia}
                 className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/60 hover:bg-black text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-xl z-20 cursor-pointer"
               >
@@ -2492,9 +2495,9 @@ function MemoryViewModalContent() {
                 />
               </div>
             ) : brokenImages[activeMedia.url] ? (
-              <div className="w-80 h-80 rounded-3xl bg-ink-900 border border-ink-800 flex flex-col items-center justify-center text-ink-400 p-6 text-center shadow-2xl">
-                <ImageIcon size={54} className="mb-3 text-[#818CF8]" />
-                <span className="font-bold text-base text-ink-200">{memory.title}</span>
+              <div className="w-80 h-80 rounded-3xl bg-ink-900 border border-ink-800 flex flex-col items-center justify-center text-ink-500 p-6 text-center shadow-2xl">
+                <ImageIcon size={54} className="mb-3 text-brand-300" />
+                <span className="font-semibold text-base text-ink-200">{memory.title}</span>
                 <span className="text-xs text-ink-500 mt-1">Image preview unavailable</span>
               </div>
             ) : (
@@ -2507,7 +2510,7 @@ function MemoryViewModalContent() {
             )}
 
             {mediaList.length > 1 && activeMedia?.type !== "video" && (
-              <button 
+              <button aria-label="Next" 
                 onClick={nextMedia}
                 className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/60 hover:bg-black text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-xl z-20 cursor-pointer"
               >
@@ -2524,8 +2527,8 @@ function MemoryViewModalContent() {
                   key={idx}
                   onClick={() => { setIsPlayingVideo(false); setActiveMediaIndex(idx); }}
                   className={clsx(
-                    "w-12 h-12 rounded-xl overflow-hidden border-2 transition-all shrink-0 bg-ink-900 cursor-pointer",
-                    activeMediaIndex === idx ? "border-[#4A3AFF] scale-110" : "border-white/30 opacity-60 hover:opacity-100"
+                    "w-12 h-12 rounded-full overflow-hidden border-2 transition-all shrink-0 bg-ink-900 cursor-pointer",
+                    activeMediaIndex === idx ? "border-brand-500 scale-110" : "border-white/30 opacity-60 hover:opacity-100"
                   )}
                 >
                   {m.type === "video" ? (

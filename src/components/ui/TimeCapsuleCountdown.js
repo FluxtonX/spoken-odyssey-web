@@ -43,8 +43,8 @@ export default function TimeCapsuleCountdown({ unlockAt }) {
 
   if (timeLeft.isUnlocked) {
     return (
-      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold text-[9px] border border-emerald-200/80 dark:border-emerald-800/60 whitespace-nowrap shadow-xs">
-        <CheckCircle2 size={9} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
+      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[11px] border border-emerald-200/80 whitespace-nowrap shadow-xs">
+        <CheckCircle2 size={9} className="shrink-0 text-emerald-600" />
         <span>Unlocked</span>
       </span>
     );
@@ -53,8 +53,8 @@ export default function TimeCapsuleCountdown({ unlockAt }) {
   const timeStr = `${timeLeft.days > 0 ? `${timeLeft.days}d ` : ""}${String(timeLeft.hours).padStart(2, "0")}h ${String(timeLeft.minutes).padStart(2, "0")}m ${String(timeLeft.seconds).padStart(2, "0")}s`;
 
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold text-[9px] tracking-tight border border-emerald-200/80 dark:border-emerald-800/60 whitespace-nowrap shadow-xs">
-      <Lock size={9} className="shrink-0 animate-pulse text-emerald-600 dark:text-emerald-400" />
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[11px] tracking-tight border border-emerald-200/80 whitespace-nowrap shadow-xs">
+      <Lock size={9} className="shrink-0 animate-pulse text-emerald-600" />
       <span className="tabular-nums font-mono">{timeStr}</span>
     </span>
   );

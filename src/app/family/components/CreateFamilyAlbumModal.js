@@ -1,5 +1,7 @@
 "use client";
 
+import useEscapeKey from "@/hooks/useEscapeKey";
+
 import { useState } from "react";
 import { X, FolderHeart, FolderPlus, Image as ImageIcon, Upload, Loader2, Check } from "lucide-react";
 import { createAlbumOnBackend } from "@/services/backend";
@@ -12,6 +14,8 @@ const COVER_PRESETS = [
 ];
 
 export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId, onSuccess }) {
+  useEscapeKey(isOpen, onClose);
+
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [selectedCover, setSelectedCover] = useState(COVER_PRESETS[0]);
@@ -80,24 +84,24 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg overflow-hidden bg-white dark:bg-ink-900 rounded-3xl shadow-2xl border border-brand-100 dark:border-ink-800">
+    <div className="fixed inset-0 z-50 flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in">
+      <div className="my-auto relative w-full max-w-lg overflow-hidden bg-white rounded-3xl shadow-2xl border border-brand-100">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-ink-100 dark:border-ink-800/80 bg-gradient-to-r from-[#F3F2FF] to-white dark:from-ink-900 dark:to-ink-800">
+        <div className="flex items-center justify-between p-6 border-b border-ink-100 bg-gradient-to-r from-brand-50 to-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#4A3AFF] text-white flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-brand-500 text-white flex items-center justify-center shadow-md">
               <FolderHeart size={20} />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-ink-900 dark:text-white">Create Family Space Album</h3>
-              <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">Bound directly to your connected Family Space.</p>
+              <h3 className="text-lg font-semibold text-ink-900">Create Family Space Album</h3>
+              <p className="text-xs text-ink-500 font-medium">Bound directly to your connected Family Space.</p>
             </div>
           </div>
 
-          <button 
+          <button aria-label="Close" 
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-ink-100 dark:bg-ink-800 text-ink-500 hover:text-ink-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
+            className="h-10 w-10 rounded-full bg-ink-100 text-ink-500 hover:text-ink-900 flex items-center justify-center transition cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -106,13 +110,13 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {error && (
-            <div className="p-3 text-xs font-bold text-red-600 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/50 rounded-xl">
+            <div className="p-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl">
               {error}
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-ink-600 dark:text-ink-300">
+            <label className="text-xs font-semibold uppercase tracking-wider text-ink-600">
               Album Title <span className="text-red-500">*</span>
             </label>
             <input
@@ -120,13 +124,13 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
               placeholder="e.g. Summer Family Trip 2026"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 outline-none focus:border-[#4A3AFF] transition"
+              className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-ink-50 border border-ink-200 outline-none focus:border-brand-500 transition"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-ink-600 dark:text-ink-300">
+            <label className="text-xs font-semibold uppercase tracking-wider text-ink-600">
               Subtitle / Description
             </label>
             <textarea
@@ -134,24 +138,24 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
               rows={2}
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm font-medium rounded-2xl bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 outline-none focus:border-[#4A3AFF] transition resize-none"
+              className="w-full px-4 py-2.5 text-sm font-medium rounded-2xl bg-ink-50 border border-ink-200 outline-none focus:border-brand-500 transition resize-none"
             />
           </div>
 
           {/* Custom Cover File Upload Dropzone */}
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-ink-600 dark:text-ink-300 block">
+            <label className="text-xs font-semibold uppercase tracking-wider text-ink-600 block">
               Cover Photo
             </label>
 
             {filePreview ? (
-              <div className="relative aspect-[16/7] w-full rounded-2xl overflow-hidden border border-brand-200 dark:border-ink-700 group">
+              <div className="relative aspect-[16/7] w-full rounded-2xl overflow-hidden border border-brand-200 group">
                 <img src={filePreview} alt="Cover Preview" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <button
                     type="button"
                     onClick={handleRemoveFile}
-                    className="px-3 py-1.5 bg-red-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition"
+                    className="px-3 py-1.5 bg-red-600 text-white rounded-full text-xs font-semibold shadow-md hover:bg-red-700 transition"
                   >
                     Remove Photo
                   </button>
@@ -159,9 +163,9 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                <label className="flex items-center justify-center gap-2 p-3.5 border-2 border-dashed border-brand-200 dark:border-ink-700 rounded-2xl cursor-pointer hover:bg-brand-50/50 dark:hover:bg-ink-800/50 transition">
-                  <Upload size={18} className="text-[#4A3AFF]" />
-                  <span className="text-xs font-bold text-ink-700 dark:text-ink-300">Upload Custom Cover Photo</span>
+                <label className="flex items-center justify-center gap-2 p-3.5 border-2 border-dashed border-brand-200 rounded-2xl cursor-pointer hover:bg-brand-50/50 transition">
+                  <Upload size={18} className="text-brand-500" />
+                  <span className="text-xs font-semibold text-ink-700">Upload Custom Cover Photo</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -172,19 +176,19 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
 
                 {/* Preset Themes Selector */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-ink-500 dark:text-ink-400">Or choose a theme preset:</span>
+                  <span className="text-[11px] font-semibold text-ink-500">Or choose a theme preset:</span>
                   <div className="grid grid-cols-4 gap-2.5">
                     {COVER_PRESETS.map((presetUrl, i) => (
                       <div
                         key={i}
                         onClick={() => setSelectedCover(presetUrl)}
                         className={`relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer border-2 transition ${
-                          !coverFile && selectedCover === presetUrl ? "border-[#4A3AFF] ring-2 ring-[#4A3AFF]/30 scale-105" : "border-transparent opacity-75 hover:opacity-100"
+                          !coverFile && selectedCover === presetUrl ? "border-brand-500 ring-2 ring-brand-500/30 scale-105" : "border-transparent opacity-75 hover:opacity-100"
                         }`}
                       >
                         <img src={presetUrl} alt="" className="w-full h-full object-cover" />
                         {!coverFile && selectedCover === presetUrl && (
-                          <div className="absolute inset-0 bg-[#4A3AFF]/30 flex items-center justify-center">
+                          <div className="absolute inset-0 bg-brand-500/30 flex items-center justify-center">
                             <Check size={16} className="text-white drop-shadow-md" />
                           </div>
                         )}
@@ -197,18 +201,18 @@ export default function CreateFamilyAlbumModal({ isOpen, onClose, familyCircleId
           </div>
 
           {/* Footer Actions */}
-          <div className="flex gap-3 pt-4 border-t border-ink-100 dark:border-ink-800">
+          <div className="flex gap-3 pt-4 border-t border-ink-100">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 text-xs font-bold text-ink-600 dark:text-ink-300 bg-ink-100 dark:bg-ink-800 rounded-2xl hover:bg-ink-200 transition cursor-pointer"
+              className="flex-1 py-3 text-xs font-semibold text-ink-600 bg-ink-100 rounded-full hover:bg-ink-200 transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-3 text-xs font-bold text-white bg-[#4A3AFF] hover:bg-[#3A2AE6] rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3 text-xs font-semibold text-white bg-brand-500 hover:bg-brand-600 rounded-full shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

@@ -1,9 +1,10 @@
 "use client";
 
+import { confirmAction } from "@/components/ui/ConfirmDialog";
+
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import DashboardHeader from "@/components/layout/DashboardHeader";
 import WavesBackground from "@/components/layout/WavesBackground";
 import { useAuth } from "@/context/AuthProvider";
 import { startRegistration } from "@simplewebauthn/browser";
@@ -46,6 +47,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
+import { toast } from "@/components/ui/Toast";
 
 function formatRelativeTime(dateVal) {
   if (!dateVal) return "Active now";
@@ -146,7 +148,7 @@ export default function SecuritySettingsPage() {
         setMfaStatus((prev) => ({ ...prev, loginNotifications: res.loginNotifications }));
       }
     } catch (err) {
-      alert("Failed to update notification preferences.");
+      toast.error("Failed to update notification preferences.");
     } finally {
       setNotificationsLoading(false);
     }
@@ -154,13 +156,13 @@ export default function SecuritySettingsPage() {
 
   // Handle Revoke Session
   const handleRevokeSession = async (sessionId) => {
-    if (!confirm("Are you sure you want to revoke this active session?")) return;
+    if (!(await confirmAction("That device will be signed out immediately.", { title: "Sign out this session?", confirmLabel: "Sign out", destructive: true }))) return;
     try {
       const token = await getToken();
       await revokeSessionOnBackend(token, sessionId);
       setSessions((prev) => prev.filter((s) => s.id !== sessionId));
     } catch (err) {
-      alert(getBackendErrorMessage(err, "Failed to revoke session."));
+      toast.error(getBackendErrorMessage(err, "Failed to revoke session."));
     }
   };
 
@@ -214,7 +216,7 @@ export default function SecuritySettingsPage() {
       setTotpSetupData(setupData);
       setActiveModal("totp_setup");
     } catch (err) {
-      alert(getBackendErrorMessage(err, "Failed to start TOTP setup. Please ensure backend is running."));
+      toast.error(getBackendErrorMessage(err, "Failed to start TOTP setup. Please ensure backend is running."));
     } finally {
       setTotpSubmitting(false);
     }
@@ -268,24 +270,24 @@ export default function SecuritySettingsPage() {
       const response = await verifyPasskeyRegister(token, attResp, defaultName);
 
       if (response.success) {
-        alert("Passkey registered successfully!");
+        toast.success("Passkey registered successfully!");
         fetchMfaStatus();
       }
     } catch (err) {
-      alert(getBackendErrorMessage(err, "Passkey registration cancelled or failed."));
+      toast.error(getBackendErrorMessage(err, "Passkey registration cancelled or failed."));
     } finally {
       setPasskeyLoading(false);
     }
   };
 
   const handleDeletePasskey = async (id) => {
-    if (!confirm("Are you sure you want to remove this passkey?")) return;
+    if (!(await confirmAction("You won't be able to sign in with this passkey any more.", { title: "Remove this passkey?", confirmLabel: "Remove passkey", destructive: true }))) return;
     try {
       const token = await getToken();
       await deletePasskeyOnBackend(token, id);
       fetchMfaStatus();
     } catch (err) {
-      alert(getBackendErrorMessage(err, "Failed to delete passkey."));
+      toast.error(getBackendErrorMessage(err, "Failed to delete passkey."));
     }
   };
 
@@ -321,7 +323,7 @@ export default function SecuritySettingsPage() {
       const token = await getToken();
       const response = await disableMfaOnBackend(token, reauthPassword, reauthCode);
       if (response.success) {
-        alert("Multi-Factor Authentication disabled.");
+        toast.success("Multi-Factor Authentication disabled.");
         setActiveModal(null);
         fetchMfaStatus();
       } else {
@@ -337,7 +339,7 @@ export default function SecuritySettingsPage() {
   const copyCodesToClipboard = (codes) => {
     if (!codes) return;
     navigator.clipboard.writeText(codes.join("\n"));
-    alert("Recovery codes copied to clipboard!");
+    toast.success("Recovery codes copied to clipboard!");
   };
 
   const downloadCodesAsTxt = (codes) => {
@@ -356,28 +358,27 @@ export default function SecuritySettingsPage() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="w-full relative pb-24 min-h-screen"
+        className="relative w-full"
       >
-        <DashboardHeader />
 
         {/* Master Alignment Wrapper */}
-        <div className="w-full mt-2 md:mt-6 px-4 md:px-8 max-w-5xl mx-auto flex flex-col">
+        <div className="w-full flex flex-col">
           
           {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-400 mb-3">
-            <Link href="/home" className="hover:text-[#4A3AFF] transition-colors">Dashboard</Link>
-            <ChevronRight size={14} />
-            <Link href="/settings" className="hover:text-[#4A3AFF] transition-colors">Settings</Link>
-            <ChevronRight size={14} />
-            <span className="text-[#4A3AFF] font-bold">Security & 2FA</span>
-          </div>
+          <Link
+            href="/settings?section=security"
+            className="mb-4 inline-flex w-fit items-center gap-1.5 py-1 pr-2 text-[13px] font-medium text-ink-500 transition hover:text-ink-900"
+          >
+            <ChevronRight size={15} className="rotate-180" aria-hidden="true" />
+            Settings
+          </Link>
 
           {/* Page Header */}
           <motion.div variants={fadeInUp} className="mb-8">
-            <h1 className="text-[32px] md:text-[40px] font-extrabold text-ink-900 tracking-tight leading-tight mb-1">
-              Security & 2FA Controls
+            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-900 sm:text-[36px]">
+              Security & two-factor
             </h1>
-            <p className="text-ink-500 font-medium text-[15px]">
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-500">
               Protect your oral history archive with Authenticator Apps, Passkeys, and Emergency Recovery
             </p>
           </motion.div>
@@ -387,7 +388,7 @@ export default function SecuritySettingsPage() {
             {/* Master 2FA Status Banner */}
             <motion.div
               variants={fadeInUp}
-              className="p-6 md:p-8 rounded-[24px] bg-gradient-to-r from-[#4A3AFF] to-[#6366F1] text-white shadow-xl shadow-[#4A3AFF]/20 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+              className="p-6 md:p-8 rounded-[24px] bg-gradient-to-r from-brand-500 to-brand-400 text-white shadow-xl shadow-brand-500/20 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
             >
               <div className="flex items-start md:items-center gap-4.5 z-10">
                 <div className="w-13 h-13 rounded-2xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center shrink-0 shadow-inner">
@@ -395,8 +396,8 @@ export default function SecuritySettingsPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="font-extrabold text-[20px] tracking-tight">Two-Factor Protection</span>
-                    <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
+                    <span className="font-semibold text-[20px] tracking-tight">Two-Factor Protection</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
                       {mfaLoading ? "Checking..." : mfaStatus?.mfaEnabled ? "Active & Protected" : "Disabled"}
                     </span>
                   </div>
@@ -416,7 +417,7 @@ export default function SecuritySettingsPage() {
                     setReauthCode("");
                     setModalError(null);
                   }}
-                  className="z-10 px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-[13px] font-bold transition-all cursor-pointer shrink-0"
+                  className="z-10 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-[13px] font-semibold transition-all cursor-pointer shrink-0"
                 >
                   Disable 2FA
                 </button>
@@ -424,21 +425,21 @@ export default function SecuritySettingsPage() {
             </motion.div>
 
             {/* 1. Authenticator App Card */}
-            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
+            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#4A3AFF]/10 text-[#4A3AFF] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">
                     <Smartphone size={22} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-[16px] text-ink-900">Authenticator App (TOTP)</h3>
+                      <h3 className="font-semibold text-[16px] text-ink-900">Authenticator App (TOTP)</h3>
                       {mfaStatus?.totpEnabled ? (
-                        <span className="flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
+                        <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
                           <CheckCircle2 size={13} /> Active & Verified
                         </span>
                       ) : (
-                        <span className="text-[11px] font-bold text-ink-400 bg-ink-100 px-2 py-0.5 rounded-md">
+                        <span className="text-[11px] font-semibold text-ink-500 bg-ink-100 px-2 py-0.5 rounded-md">
                           Not Configured
                         </span>
                       )}
@@ -452,7 +453,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={handleStartTotpSetup}
                   disabled={totpSubmitting}
-                  className="bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white font-bold px-6 py-3 rounded-xl shadow-md text-[13px] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 shrink-0 self-start sm:self-center"
+                  className="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3 rounded-full shadow-md text-[13px] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 shrink-0 self-start sm:self-center"
                 >
                   {totpSubmitting ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
                   <span>{mfaStatus?.totpEnabled ? "Reconfigure" : "Enable Authenticator"}</span>
@@ -461,21 +462,21 @@ export default function SecuritySettingsPage() {
             </motion.div>
 
             {/* 2. Passkeys & Biometrics Card */}
-            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
+            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
               <div className="mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#4A3AFF]/10 text-[#4A3AFF] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">
                     <Fingerprint size={22} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-[16px] text-ink-900">Passkeys & Biometrics</h3>
+                      <h3 className="font-semibold text-[16px] text-ink-900">Passkeys & Biometrics</h3>
                       {mfaStatus?.passkeys && mfaStatus.passkeys.length > 0 ? (
-                        <span className="flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
+                        <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
                           <CheckCircle2 size={13} /> {mfaStatus.passkeys.length} Registered
                         </span>
                       ) : (
-                        <span className="text-[11px] font-bold text-ink-400 bg-ink-100 px-2 py-0.5 rounded-md">
+                        <span className="text-[11px] font-semibold text-ink-500 bg-ink-100 px-2 py-0.5 rounded-md">
                           Not Registered
                         </span>
                       )}
@@ -492,9 +493,9 @@ export default function SecuritySettingsPage() {
                   mfaStatus.passkeys.map((pk) => (
                     <div key={pk.id} className="flex items-center justify-between p-4 rounded-xl border border-ink-200/80 bg-white/90">
                       <div className="flex items-center gap-3">
-                        <Fingerprint size={18} className="text-[#4A3AFF]" />
+                        <Fingerprint size={18} className="text-brand-500" />
                         <div>
-                          <span className="font-bold text-[14px] text-ink-900 block">{pk.deviceName || "Passkey Device"}</span>
+                          <span className="font-semibold text-[14px] text-ink-900 block">{pk.deviceName || "Passkey Device"}</span>
                           <span className="text-[12px] font-medium text-ink-500 block">
                             Added: {new Date(pk.createdAt).toLocaleDateString()} • Last used: {new Date(pk.lastUsedAt).toLocaleDateString()}
                           </span>
@@ -502,7 +503,7 @@ export default function SecuritySettingsPage() {
                       </div>
                       <button
                         onClick={() => handleDeletePasskey(pk.id)}
-                        className="p-2 text-ink-400 hover:text-red-500 transition-colors cursor-pointer"
+                        className="p-2 text-ink-500 hover:text-red-500 transition-colors cursor-pointer"
                         title="Remove Passkey"
                       >
                         <Trash2 size={16} />
@@ -510,13 +511,13 @@ export default function SecuritySettingsPage() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-[13px] font-medium text-ink-400 italic py-1">No passkeys registered yet.</p>
+                  <p className="text-[13px] font-medium text-ink-500 italic py-1">No passkeys registered yet.</p>
                 )}
 
                 <button
                   onClick={handleAddPasskey}
                   disabled={passkeyLoading}
-                  className="w-full py-3 rounded-xl border border-dashed border-[#DADDE9] text-[13px] font-bold text-[#4A3AFF] hover:bg-[#4A3AFF]/5 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3 rounded-full border border-dashed border-ink-200 text-[13px] font-semibold text-brand-500 hover:bg-brand-500/5 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {passkeyLoading ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
                   <span>{passkeyLoading ? "Connecting to Device..." : "+ Add New Passkey (Touch ID / Face ID)"}</span>
@@ -525,14 +526,14 @@ export default function SecuritySettingsPage() {
             </motion.div>
 
             {/* 3. Emergency Recovery Codes Card */}
-            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
+            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
                     <LifeBuoy size={22} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-[16px] text-ink-900">Backup Recovery Codes</h3>
+                    <h3 className="font-semibold text-[16px] text-ink-900">Backup Recovery Codes</h3>
                     <p className="text-[13px] font-medium text-ink-500 mt-1 max-w-lg">
                       {mfaStatus?.remainingRecoveryCodes || 0} single-use codes remaining for emergency account recovery.
                     </p>
@@ -547,7 +548,7 @@ export default function SecuritySettingsPage() {
                     setReauthCode("");
                     setModalError(null);
                   }}
-                  className="border border-[#4A3AFF] text-[#4A3AFF] font-bold px-5 py-2.5 rounded-xl text-[13px] hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer flex items-center gap-2 shrink-0 self-start sm:self-center"
+                  className="border border-brand-500 text-brand-500 font-semibold px-5 py-2.5 rounded-full text-[13px] hover:bg-brand-500/10 transition-colors cursor-pointer flex items-center gap-2 shrink-0 self-start sm:self-center"
                 >
                   <RefreshCw size={14} />
                   <span>Regenerate Codes</span>
@@ -556,9 +557,9 @@ export default function SecuritySettingsPage() {
             </motion.div>
 
             {/* 4. Real Password Changed Timestamp & Brevo Reset Email */}
-            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
-              <h2 className="text-[18px] font-bold text-ink-900 mb-6 flex items-center gap-2">
-                <KeyRound size={18} className="text-[#4A3AFF]" />
+            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+              <h2 className="text-[18px] font-semibold text-ink-900 mb-6 flex items-center gap-2">
+                <KeyRound size={18} className="text-brand-500" />
                 Password & Authentication Security
               </h2>
 
@@ -566,15 +567,15 @@ export default function SecuritySettingsPage() {
                 {/* Real-time Password Changed Timestamp */}
                 <div className="pb-5 flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-[15px] text-ink-900">Password</h4>
+                    <h4 className="font-semibold text-[15px] text-ink-900">Password</h4>
                     <p className="text-[13px] font-medium text-ink-500 mt-0.5">
-                      Last changed: <span className="font-bold text-ink-800">{formatRelativeTime(mfaStatus?.passwordChangedAt)}</span>
+                      Last changed: <span className="font-semibold text-ink-800">{formatRelativeTime(mfaStatus?.passwordChangedAt)}</span>
                     </p>
                   </div>
                   <button
                     onClick={handleSendResetEmail}
                     disabled={isSendingEmail}
-                    className="border border-[#4A3AFF] text-[#4A3AFF] font-bold px-5 py-2 rounded-xl text-[13px] hover:bg-[#4A3AFF]/10 transition-colors cursor-pointer flex items-center gap-1.5"
+                    className="border border-brand-500 text-brand-500 font-semibold px-5 py-2 rounded-full text-[13px] hover:bg-brand-500/10 transition-colors cursor-pointer flex items-center gap-1.5"
                   >
                     {isSendingEmail ? <Loader2 size={14} className="animate-spin" /> : <Mail size={14} />}
                     <span>Reset via Email</span>
@@ -585,8 +586,8 @@ export default function SecuritySettingsPage() {
                 <div className="pt-5 flex items-center justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-[15px] text-ink-900">New Device Sign-In Alerts</h4>
-                      <span className="text-[10px] font-extrabold bg-[#4A3AFF]/10 text-[#4A3AFF] px-2 py-0.5 rounded-md">
+                      <h4 className="font-semibold text-[15px] text-ink-900">New Device Sign-In Alerts</h4>
+                      <span className="text-[11px] font-semibold bg-brand-500/10 text-brand-500 px-2 py-0.5 rounded-md">
                         Brevo SMTP
                       </span>
                     </div>
@@ -600,7 +601,7 @@ export default function SecuritySettingsPage() {
                     disabled={notificationsLoading}
                     onClick={() => handleToggleNotifications(!mfaStatus?.loginNotifications)}
                     className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      mfaStatus?.loginNotifications ? "bg-[#4A3AFF]" : "bg-ink-200"
+                      mfaStatus?.loginNotifications ? "bg-brand-500" : "bg-ink-200"
                     }`}
                   >
                     <span
@@ -613,7 +614,7 @@ export default function SecuritySettingsPage() {
               </div>
 
               {emailFeedback && (
-                <div className={`mt-5 p-4 rounded-xl flex items-center gap-3 text-[13px] font-bold border ${
+                <div className={`mt-5 p-4 rounded-xl flex items-center gap-3 text-[13px] font-semibold border ${
                   emailFeedback.type === "success" 
                     ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
                     : "bg-red-50 text-red-700 border-red-200"
@@ -625,11 +626,11 @@ export default function SecuritySettingsPage() {
             </motion.div>
 
             {/* 5. Real Active User Sessions (List & Revoke) */}
-            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-[#DADDE9]/70 bg-white/70 backdrop-blur-md shadow-sm">
+            <motion.div variants={fadeInUp} className="figma-card w-full rounded-[24px] p-6 md:p-8 border border-ink-200/70 bg-white/70 backdrop-blur-md shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-[18px] font-bold text-ink-900 flex items-center gap-2">
-                    <Laptop size={18} className="text-[#4A3AFF]" />
+                  <h2 className="text-[18px] font-semibold text-ink-900 flex items-center gap-2">
+                    <Laptop size={18} className="text-brand-500" />
                     Active Devices & Sessions
                   </h2>
                   <p className="text-[13px] font-medium text-ink-500 mt-0.5">
@@ -640,16 +641,16 @@ export default function SecuritySettingsPage() {
                 {sessions.length > 1 && (
                   <button
                     onClick={async () => {
-                      if (!confirm("Revoke all other active sessions except your current device?")) return;
+                      if (!(await confirmAction("Every other device will be signed out. This device stays signed in.", { title: "Sign out all other sessions?", confirmLabel: "Sign out others", destructive: true }))) return;
                       try {
                         const token = await getToken();
                         await revokeSessionOnBackend(token, "other");
                         fetchMfaStatus();
                       } catch (err) {
-                        alert("Failed to revoke other sessions.");
+                        toast.error("Failed to revoke other sessions.");
                       }
                     }}
-                    className="border border-red-200 text-red-600 hover:bg-red-50 font-bold px-4 py-2 rounded-xl text-[12px] transition-colors cursor-pointer shrink-0"
+                    className="border border-red-200 text-red-600 hover:bg-red-50 font-semibold px-4 py-2 rounded-full text-[12px] transition-colors cursor-pointer shrink-0"
                   >
                     Revoke Other Sessions
                   </button>
@@ -658,22 +659,22 @@ export default function SecuritySettingsPage() {
 
               <div className="divide-y divide-ink-200/60">
                 {sessionsLoading ? (
-                  <div className="py-8 text-center text-ink-400 flex items-center justify-center gap-2">
-                    <Loader2 size={18} className="animate-spin text-[#4A3AFF]" />
+                  <div className="py-8 text-center text-ink-500 flex items-center justify-center gap-2">
+                    <Loader2 size={18} className="animate-spin text-brand-500" />
                     <span className="text-[13px] font-medium">Loading active sessions...</span>
                   </div>
                 ) : sessions.length > 0 ? (
                   sessions.map((sess) => (
                     <div key={sess.id} className="py-4 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-[#F3F2FF] text-[#4A3AFF] flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center shrink-0">
                           {sess.deviceType === "mobile" ? <Smartphone size={20} /> : <Laptop size={20} />}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="font-bold text-[14px] text-ink-900">{sess.deviceName}</h4>
+                            <h4 className="font-semibold text-[14px] text-ink-900">{sess.deviceName}</h4>
                             {sess.isCurrent && (
-                              <span className="bg-emerald-100 text-emerald-700 font-extrabold px-2.5 py-0.5 rounded-full text-[10px]">
+                              <span className="bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-full text-[11px]">
                                 Current Session
                               </span>
                             )}
@@ -687,7 +688,7 @@ export default function SecuritySettingsPage() {
                       {!sess.isCurrent && (
                         <button
                           onClick={() => handleRevokeSession(sess.id)}
-                          className="border border-ink-200 text-ink-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 font-bold px-4 py-1.5 rounded-xl text-[12px] transition-colors cursor-pointer shrink-0"
+                          className="border border-ink-200 text-ink-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 font-semibold px-4 py-1.5 rounded-full text-[12px] transition-colors cursor-pointer shrink-0"
                         >
                           Revoke
                         </button>
@@ -695,7 +696,7 @@ export default function SecuritySettingsPage() {
                     </div>
                   ))
                 ) : (
-                  <div className="py-6 text-center text-ink-400 text-[13px]">No active sessions found.</div>
+                  <div className="py-6 text-center text-ink-500 text-[13px]">No active sessions found.</div>
                 )}
               </div>
             </motion.div>
@@ -707,19 +708,19 @@ export default function SecuritySettingsPage() {
 
       {/* --- MODAL 1: TOTP Setup Modal --- */}
       {activeModal === "totp_setup" && totpSetupData && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md bg-white border border-[#DADDE9] rounded-[24px] shadow-2xl p-6 md:p-8 space-y-6">
-            <button onClick={() => setActiveModal(null)} className="absolute top-6 right-6 p-2 rounded-xl text-ink-400 hover:text-ink-700">
+        <div className="fixed inset-0 z-[100] flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
+          <div className="my-auto relative w-full max-w-md bg-white border border-ink-200 rounded-[24px] shadow-2xl p-6 md:p-8 space-y-6">
+            <button aria-label="Close" onClick={() => setActiveModal(null)} className="absolute top-6 right-6 p-2 rounded-full text-ink-500 hover:text-ink-700">
               <X size={20} />
             </button>
 
             <div className="text-center">
-              <h3 className="text-[20px] font-extrabold text-ink-900">Set Up Authenticator App</h3>
+              <h3 className="text-[20px] font-semibold text-ink-900">Set Up Authenticator App</h3>
               <p className="text-[13px] font-medium text-ink-500 mt-1">Step {totpStep} of 3</p>
             </div>
 
             {modalError && (
-              <div className="p-3.5 rounded-xl bg-red-50 text-red-600 text-[13px] font-bold flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-red-50 text-red-600 text-[13px] font-semibold flex items-center gap-2">
                 <AlertCircle size={16} /> <span>{modalError}</span>
               </div>
             )}
@@ -732,10 +733,10 @@ export default function SecuritySettingsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-ink-400 block mb-1">Secret Key (Manual Entry)</span>
-                  <div className="flex items-center justify-center gap-2 bg-[#F7F8FB] border border-[#DADDE9] py-2 px-3 rounded-xl font-mono text-xs font-bold text-ink-800">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-500 block mb-1">Secret Key (Manual Entry)</span>
+                  <div className="flex items-center justify-center gap-2 bg-ink-50 border border-ink-200 py-2 px-3 rounded-xl font-mono text-xs font-semibold text-ink-800">
                     <span>{totpSetupData.secret}</span>
-                    <button onClick={() => navigator.clipboard.writeText(totpSetupData.secret)} className="p-1 hover:text-[#4A3AFF]">
+                    <button aria-label="Copy" onClick={() => navigator.clipboard.writeText(totpSetupData.secret)} className="p-1 hover:text-brand-500">
                       <Copy size={14} />
                     </button>
                   </div>
@@ -743,7 +744,7 @@ export default function SecuritySettingsPage() {
 
                 <button
                   onClick={() => setTotpStep(2)}
-                  className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-[14px] font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-[14px] font-semibold shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Next: Enter 6-Digit Code</span>
                   <ArrowRight size={16} />
@@ -754,7 +755,7 @@ export default function SecuritySettingsPage() {
             {totpStep === 2 && (
               <form onSubmit={handleVerifyTotpSetup} className="space-y-5">
                 <div>
-                  <label className="block text-[13px] font-bold text-ink-700 mb-2">
+                  <label className="block text-[13px] font-semibold text-ink-700 mb-2">
                     Enter the 6-digit code shown on your authenticator app
                   </label>
                   <input
@@ -764,7 +765,7 @@ export default function SecuritySettingsPage() {
                     value={totpCode}
                     onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ""))}
                     placeholder="000000"
-                    className="w-full text-center tracking-[0.5em] text-2xl font-black py-3 px-4 rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-ink-900 focus:outline-none focus:ring-2 focus:ring-[#4A3AFF]"
+                    className="w-full text-center tracking-[0.5em] text-2xl font-semibold py-3 px-4 rounded-xl bg-ink-50 border border-ink-200 text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     autoFocus
                   />
                 </div>
@@ -772,7 +773,7 @@ export default function SecuritySettingsPage() {
                 <button
                   type="submit"
                   disabled={totpSubmitting || totpCode.length !== 6}
-                  className="w-full py-3.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-[14px] font-semibold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {totpSubmitting ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
                   <span>Verify & Activate</span>
@@ -782,12 +783,12 @@ export default function SecuritySettingsPage() {
 
             {totpStep === 3 && newRecoveryCodes && (
               <div className="space-y-5 text-center">
-                <div className="p-4 rounded-xl bg-emerald-50 text-emerald-700 text-[13px] font-bold flex items-center gap-2">
+                <div className="p-4 rounded-xl bg-emerald-50 text-emerald-700 text-[13px] font-semibold flex items-center gap-2">
                   <CheckCircle2 size={18} />
                   <span>Authenticator App activated! Save your backup codes below.</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 bg-[#F7F8FB] p-4 rounded-xl font-mono text-xs font-extrabold tracking-widest border border-[#DADDE9]">
+                <div className="grid grid-cols-2 gap-2 bg-ink-50 p-4 rounded-xl font-mono text-xs font-semibold tracking-widest border border-ink-200">
                   {newRecoveryCodes.map((c, i) => (
                     <div key={i} className="py-1">{c}</div>
                   ))}
@@ -796,13 +797,13 @@ export default function SecuritySettingsPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => copyCodesToClipboard(newRecoveryCodes)}
-                    className="flex-1 py-2.5 rounded-xl border border-ink-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-ink-50"
+                    className="flex-1 py-2.5 rounded-full border border-ink-300 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-ink-50"
                   >
                     <Copy size={14} /> Copy
                   </button>
                   <button
                     onClick={() => downloadCodesAsTxt(newRecoveryCodes)}
-                    className="flex-1 py-2.5 rounded-xl border border-ink-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-ink-50"
+                    className="flex-1 py-2.5 rounded-full border border-ink-300 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-ink-50"
                   >
                     <Download size={14} /> Download TXT
                   </button>
@@ -810,7 +811,7 @@ export default function SecuritySettingsPage() {
 
                 <button
                   onClick={() => setActiveModal(null)}
-                  className="w-full py-3.5 rounded-xl bg-[#4A3AFF] text-white text-[14px] font-bold shadow-md cursor-pointer"
+                  className="w-full py-3.5 rounded-full bg-brand-500 text-white text-[14px] font-semibold shadow-md cursor-pointer"
                 >
                   Done
                 </button>
@@ -823,67 +824,67 @@ export default function SecuritySettingsPage() {
 
       {/* --- MODAL 2: Regenerate Recovery Codes Modal --- */}
       {activeModal === "recovery_view" && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md bg-white border border-[#DADDE9] rounded-[24px] shadow-2xl p-6 md:p-8 space-y-6">
-            <button onClick={() => setActiveModal(null)} className="absolute top-6 right-6 p-2 rounded-xl text-ink-400 hover:text-ink-700">
+        <div className="fixed inset-0 z-[100] flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
+          <div className="my-auto relative w-full max-w-md bg-white border border-ink-200 rounded-[24px] shadow-2xl p-6 md:p-8 space-y-6">
+            <button aria-label="Close" onClick={() => setActiveModal(null)} className="absolute top-6 right-6 p-2 rounded-full text-ink-500 hover:text-ink-700">
               <X size={20} />
             </button>
 
             <div className="text-center">
-              <h3 className="text-[20px] font-extrabold text-ink-900">Regenerate Recovery Codes</h3>
+              <h3 className="text-[20px] font-semibold text-ink-900">Regenerate Recovery Codes</h3>
               <p className="text-[13px] font-medium text-ink-500 mt-1">Generating new codes will invalidate all existing ones.</p>
             </div>
 
             {modalError && (
-              <div className="p-3.5 rounded-xl bg-red-50 text-red-600 text-[13px] font-bold flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-red-50 text-red-600 text-[13px] font-semibold flex items-center gap-2">
                 <AlertCircle size={16} /> <span>{modalError}</span>
               </div>
             )}
 
             {newRecoveryCodes ? (
               <div className="space-y-5 text-center">
-                <div className="grid grid-cols-2 gap-2 bg-[#F7F8FB] p-4 rounded-xl font-mono text-xs font-extrabold tracking-widest border border-[#DADDE9]">
+                <div className="grid grid-cols-2 gap-2 bg-ink-50 p-4 rounded-xl font-mono text-xs font-semibold tracking-widest border border-ink-200">
                   {newRecoveryCodes.map((c, i) => (
                     <div key={i} className="py-1">{c}</div>
                   ))}
                 </div>
 
                 <div className="flex gap-2">
-                  <button onClick={() => copyCodesToClipboard(newRecoveryCodes)} className="flex-1 py-2.5 rounded-xl border border-ink-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <button onClick={() => copyCodesToClipboard(newRecoveryCodes)} className="flex-1 py-2.5 rounded-full border border-ink-300 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
                     <Copy size={14} /> Copy
                   </button>
-                  <button onClick={() => downloadCodesAsTxt(newRecoveryCodes)} className="flex-1 py-2.5 rounded-xl border border-ink-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <button onClick={() => downloadCodesAsTxt(newRecoveryCodes)} className="flex-1 py-2.5 rounded-full border border-ink-300 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
                     <Download size={14} /> Download TXT
                   </button>
                 </div>
 
-                <button onClick={() => setActiveModal(null)} className="w-full py-3.5 rounded-xl bg-[#4A3AFF] text-white text-[14px] font-bold cursor-pointer">
+                <button onClick={() => setActiveModal(null)} className="w-full py-3.5 rounded-full bg-brand-500 text-white text-[14px] font-semibold cursor-pointer">
                   Done
                 </button>
               </div>
             ) : (
               <form onSubmit={handleRegenerateCodes} className="space-y-4">
                 <div>
-                  <label className="block text-[12px] font-bold text-ink-600 uppercase mb-1">Current Password (if set)</label>
+                  <label className="block text-[12px] font-semibold text-ink-600 uppercase mb-1">Current Password (if set)</label>
                   <input
                     type="password"
                     value={reauthPassword}
                     onChange={(e) => setReauthPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="w-full py-2.5 px-3.5 rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-xs text-ink-800"
+                    className="w-full py-2.5 px-3.5 rounded-xl bg-ink-50 border border-ink-200 text-xs text-ink-800"
                   />
                 </div>
 
                 {mfaStatus?.totpEnabled && (
                   <div>
-                    <label className="block text-[12px] font-bold text-ink-600 uppercase mb-1">6-Digit Authenticator Code</label>
+                    <label className="block text-[12px] font-semibold text-ink-600 uppercase mb-1">6-Digit Authenticator Code</label>
                     <input
                       type="text"
                       maxLength={6}
                       value={reauthCode}
                       onChange={(e) => setReauthCode(e.target.value.replace(/\D/g, ""))}
                       placeholder="000000"
-                      className="w-full py-2.5 px-3.5 text-center font-mono text-sm tracking-widest rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-ink-800"
+                      className="w-full py-2.5 px-3.5 text-center font-mono text-sm tracking-widest rounded-xl bg-ink-50 border border-ink-200 text-ink-800"
                     />
                   </div>
                 )}
@@ -891,7 +892,7 @@ export default function SecuritySettingsPage() {
                 <button
                   type="submit"
                   disabled={recoverySubmitting}
-                  className="w-full py-3.5 rounded-xl bg-[#4A3AFF] text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-full bg-brand-500 text-white text-[14px] font-semibold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {recoverySubmitting ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
                   <span>Generate New Codes</span>
@@ -905,50 +906,50 @@ export default function SecuritySettingsPage() {
 
       {/* --- MODAL 3: Disable 2FA Modal --- */}
       {activeModal === "disable_mfa" && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md bg-white border border-[#DADDE9] rounded-[24px] shadow-2xl p-6 md:p-8 space-y-6">
-            <button onClick={() => setActiveModal(null)} className="absolute top-6 right-6 p-2 rounded-xl text-ink-400 hover:text-ink-700">
+        <div className="fixed inset-0 z-[100] flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-md animate-fade-in">
+          <div className="my-auto relative w-full max-w-md bg-white border border-ink-200 rounded-[24px] shadow-2xl p-6 md:p-8 space-y-6">
+            <button aria-label="Close" onClick={() => setActiveModal(null)} className="absolute top-6 right-6 p-2 rounded-full text-ink-500 hover:text-ink-700">
               <X size={20} />
             </button>
 
             <div className="text-center">
-              <h3 className="text-[20px] font-extrabold text-red-600">Disable Two-Factor Authentication</h3>
+              <h3 className="text-[20px] font-semibold text-red-600">Disable Two-Factor Authentication</h3>
               <p className="text-[13px] font-medium text-ink-500 mt-1">Please re-authenticate to confirm deactivating 2FA protection.</p>
             </div>
 
             {modalError && (
-              <div className="p-3.5 rounded-xl bg-red-50 text-red-600 text-[13px] font-bold flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-red-50 text-red-600 text-[13px] font-semibold flex items-center gap-2">
                 <AlertCircle size={16} /> <span>{modalError}</span>
               </div>
             )}
 
             <form onSubmit={handleDisableMfa} className="space-y-4">
               <div>
-                <label className="block text-[12px] font-bold text-ink-600 uppercase mb-1">Account Password</label>
+                <label className="block text-[12px] font-semibold text-ink-600 uppercase mb-1">Account Password</label>
                 <input
                   type="password"
                   value={reauthPassword}
                   onChange={(e) => setReauthPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-xs text-ink-800"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-ink-50 border border-ink-200 text-xs text-ink-800"
                 />
               </div>
 
               <div>
-                <label className="block text-[12px] font-bold text-ink-600 uppercase mb-1">Current Authenticator or Recovery Code</label>
+                <label className="block text-[12px] font-semibold text-ink-600 uppercase mb-1">Current Authenticator or Recovery Code</label>
                 <input
                   type="text"
                   value={reauthCode}
                   onChange={(e) => setReauthCode(e.target.value.toUpperCase())}
                   placeholder="6-digit code or XXXX-XXXX"
-                  className="w-full py-2.5 px-3.5 text-center font-mono text-sm rounded-xl bg-[#F7F8FB] border border-[#DADDE9] text-ink-800"
+                  className="w-full py-2.5 px-3.5 text-center font-mono text-sm rounded-xl bg-ink-50 border border-ink-200 text-ink-800"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={recoverySubmitting}
-                className="w-full py-3.5 rounded-xl bg-red-600 text-white text-[14px] font-bold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-full bg-red-600 text-white text-[14px] font-semibold shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {recoverySubmitting ? <Loader2 size={16} className="animate-spin" /> : <ShieldAlert size={16} />}
                 <span>Confirm Disable 2FA</span>

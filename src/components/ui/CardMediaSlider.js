@@ -88,7 +88,7 @@ export default function CardMediaSlider({ mediaItems = [], title = "" }) {
       {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/80 flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all duration-200 z-10 backdrop-blur-md border border-white/20 shadow-md cursor-pointer hover:scale-110"
+        className="absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/50 text-white hover:bg-black/80 flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all duration-200 z-10 backdrop-blur-md border border-white/20 shadow-md cursor-pointer hover:scale-110"
         title="Previous media"
       >
         <ChevronLeft size={18} strokeWidth={2.5} />
@@ -96,7 +96,7 @@ export default function CardMediaSlider({ mediaItems = [], title = "" }) {
 
       <button
         onClick={nextSlide}
-        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/80 flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all duration-200 z-10 backdrop-blur-md border border-white/20 shadow-md cursor-pointer hover:scale-110"
+        className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/50 text-white hover:bg-black/80 flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all duration-200 z-10 backdrop-blur-md border border-white/20 shadow-md cursor-pointer hover:scale-110"
         title="Next media"
       >
         <ChevronRight size={18} strokeWidth={2.5} />

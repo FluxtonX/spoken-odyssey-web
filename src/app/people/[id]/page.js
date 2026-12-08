@@ -2,12 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { usePathname, useRouter, useParams } from "next/navigation";
-import DashboardHeader from "@/components/layout/DashboardHeader";
 import WavesBackground from "@/components/layout/WavesBackground";
 import { 
   UserPlus, UserCheck, Heart, Award, Star, Briefcase, Calendar, 
   Folder, Loader2, ArrowLeft, Inbox, Sparkles, BookOpen, Mic, Play,
-  FileText, Image as ImageIcon, Film, Headphones
+  FileText, Image as ImageIcon, Film, Headphones, FolderHeart, UserX
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
@@ -24,7 +23,10 @@ import {
   reactToMemory,
   normalizeMediaUrl 
 } from "@/services/backend";
-import { getFeaturedPersonData } from "@/data/featuredPeopleData";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import Tabs from "@/components/ui/Tabs";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 
 const isVideoLike = (url, mimeType = "", type = "") => {
   const cleanUrl = typeof url === "string" ? url.split("?")[0] : "";
@@ -133,9 +135,6 @@ export default function PersonDetailPage() {
           }
         } catch (_) {}
 
-        // Check if explicit mock featured person slug exists (e.g. "grace-hopper", "nelson-mandela", "maya-angelou")
-        const mockPerson = getFeaturedPersonData(id);
-
         if (dbUser && (dbUser.id || dbUser.email || dbUser.displayName)) {
           // ====================================================
           // REAL DATABASE USER FOUND -> STRICTLY RENDER REAL DB DATA
@@ -146,8 +145,8 @@ export default function PersonDetailPage() {
             id: dbUser.id,
             name: displayName,
             role: dbUser.profession || dbUser.role || dbUser.bio || "Odyssey Creator",
-            avatar: dbUser.photoURL || dbUser.photoKey || dbUser.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop",
-            cover: dbUser.coverURL || dbUser.coverKey || dbUser.cover || "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop",
+            avatar: dbUser.photoURL || dbUser.photoKey || dbUser.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=4A3AFF&color=fff&size=256`,
+            cover: dbUser.coverURL || dbUser.coverKey || dbUser.cover || null,
             bio: dbUser.bio || "Sharing stories and digital memories on Spoken Odyssey.",
             birthDate: dbUser.birthDate || "",
             location: dbUser.location || "",
@@ -195,48 +194,16 @@ export default function PersonDetailPage() {
             setAlbums(dbAlbums.map((a, idx) => ({
               id: a.id || `alb-${idx}`,
               title: a.title,
-              cover: a.coverImageUrl || a.coverImage || "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80",
+              cover: a.coverImageUrl || a.coverImage || null,
               count: a.memoriesCount || (a.memories ? a.memories.length : 0) || 0
             })));
           } else {
             setAlbums([]);
           }
 
-        } else if (mockPerson) {
-          // ====================================================
-          // FEATURED HISTORICAL FIGURE (e.g., Grace Hopper)
-          // ====================================================
-          setPerson(mockPerson);
-          setIsFollowing(mockPerson.isFollowing || false);
-          setFollowersCount(mockPerson.followersCount || 45200);
-          setStories(mockPerson.stories || []);
-          setMilestones(mockPerson.milestones || []);
-          setAlbums(mockPerson.albums || []);
-
-          const initialReactMap = {};
-          const initialCountMap = {};
-          (mockPerson.stories || []).forEach(m => {
-            initialReactMap[m.id] = null;
-            initialCountMap[m.id] = m.likes || 0;
-          });
-          setUserReactionMap(initialReactMap);
-          setReactionsCountMap(initialCountMap);
         } else {
-          // ====================================================
-          // FALLBACK DEFAULT FOR UNKNOWN ID
-          // ====================================================
-          setPerson({
-            id: id || "unknown",
-            name: "Odyssey Creator",
-            role: "Member",
-            avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop",
-            cover: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop",
-            bio: "Spoken Odyssey Member",
-            followersCount: 0,
-            storiesCount: 0,
-            milestonesCount: 0,
-            isFollowing: false
-          });
+          // No real user with this id: show "Profile not found" instead of invented data.
+          setPerson(null);
           setStories([]);
           setMilestones([]);
           setAlbums([]);
@@ -323,14 +290,21 @@ export default function PersonDetailPage() {
   if (isLoading) {
     return (
       <WavesBackground>
-        <div className="w-full relative pb-24 min-h-screen">
-          <DashboardHeader />
-          <div className="flex flex-col items-center justify-center py-32">
-            <Loader2 size={40} className="animate-spin text-[#4A3AFF] mb-4" />
-            <p className="text-ink-500 font-bold uppercase tracking-wide text-[13px]">Loading Profile...</p>
-          </div>
+        <div className="relative w-full">
+          <PageSkeleton label="Loading profile" />
         </div>
       </WavesBackground>
+    );
+  }
+
+  if (!person) {
+    return (
+      <EmptyState
+        icon={UserX}
+        title="Profile not found"
+        description="This person may have changed their privacy settings, or the link is no longer valid."
+        action={<Button variant="secondary" href="/discover">Discover people</Button>}
+      />
     );
   }
 
@@ -340,18 +314,17 @@ export default function PersonDetailPage() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="w-full relative pb-24 min-h-screen"
+        className="relative w-full"
       >
-        <DashboardHeader />
 
         {/* Master Alignment Wrapper */}
-        <div className="w-full mt-2 md:mt-6 px-4 md:px-8 max-w-6xl mx-auto flex flex-col">
+        <div className="w-full flex flex-col">
           
           {/* Back Button Bar */}
           <div className="mb-4">
             <button
               onClick={() => router.back()}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/70 backdrop-blur-md border border-white/80 rounded-full text-[14px] font-bold text-ink-700 hover:text-ink-900 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white/70 backdrop-blur-md border border-white/80 rounded-full text-[14px] font-semibold text-ink-700 hover:text-ink-900 transition-all shadow-sm"
             >
               <ArrowLeft size={16} />
               Back to Discover
@@ -373,7 +346,7 @@ export default function PersonDetailPage() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-r from-[#4A3AFF] via-[#6366F1] to-[#818CF8] opacity-90 shadow-inner" />
+                  <div className="w-full h-full bg-gradient-to-r from-brand-500 via-brand-400 to-brand-300 opacity-90 shadow-inner" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
               </div>
@@ -393,14 +366,14 @@ export default function PersonDetailPage() {
                 {/* Top Row: Name/Role + Follow Button */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h1 className="text-[26px] md:text-[34px] font-bold text-ink-900 tracking-tight leading-tight mb-1 flex items-center gap-3 flex-wrap">
+                    <h1 className="text-[26px] md:text-[34px] font-semibold text-ink-900 tracking-tight leading-tight mb-1 flex items-center gap-3 flex-wrap">
                       <span>{person.name}</span>
                       {person.isFollowerOfMe && !isFollowing ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#e0e7ff] text-[#3A2AE6] border border-[#DADDE9] rounded-full text-[12px] font-bold shadow-xs">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-brand-100 text-brand-600 border border-ink-200 rounded-full text-[12px] font-semibold shadow-xs">
                           👋 Follows you
                         </span>
                       ) : person.isMutual ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#F3F2FF] text-[#4A3AFF] border border-[#DADDE9]/60 rounded-full text-[12px] font-bold shadow-xs">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-brand-50 text-brand-500 border border-ink-200/60 rounded-full text-[12px] font-semibold shadow-xs">
                           ✨ Mutual Connection
                         </span>
                       ) : null}
@@ -421,12 +394,12 @@ export default function PersonDetailPage() {
                   <button
                     onClick={handleFollowToggle}
                     disabled={isFollowLoading}
-                    className={`px-6 py-2.5 rounded-full text-[14px] font-bold transition-all flex items-center justify-center gap-2 shadow-sm self-start sm:self-auto ${
+                    className={`px-6 py-2.5 rounded-full text-[14px] font-semibold transition-all flex items-center justify-center gap-2 shadow-sm self-start sm:self-auto ${
                       isFollowing
                         ? "bg-ink-200 text-ink-800 hover:bg-ink-300 border border-ink-300"
                         : person?.isFollowerOfMe
-                          ? "bg-gradient-to-r from-[#4A3AFF] to-[#6366F1] text-white hover:shadow-md cursor-pointer"
-                          : "bg-[#4A3AFF] text-white hover:bg-[#3b2bee] shadow-md cursor-pointer"
+                          ? "bg-gradient-to-r from-brand-500 to-brand-400 text-white hover:shadow-md cursor-pointer"
+                          : "bg-brand-500 text-white hover:bg-[#3b2bee] shadow-md cursor-pointer"
                     }`}
                   >
                     {isFollowLoading ? (
@@ -456,13 +429,13 @@ export default function PersonDetailPage() {
                 {/* Stats Line */}
                 <div className="flex flex-wrap items-center gap-6 text-[15px] text-ink-500 font-medium">
                   <div>
-                    <strong className="text-ink-900 font-bold">{followersCount.toLocaleString()}</strong> followers
+                    <strong className="text-ink-900 font-semibold">{followersCount.toLocaleString()}</strong> followers
                   </div>
                   <div>
-                    <strong className="text-ink-900 font-bold">{stories.length}</strong> stories
+                    <strong className="text-ink-900 font-semibold">{stories.length}</strong> stories
                   </div>
                   <div>
-                    <strong className="text-ink-900 font-bold">{milestones.length}</strong> milestones
+                    <strong className="text-ink-900 font-semibold">{milestones.length}</strong> milestones
                   </div>
                 </div>
 
@@ -470,42 +443,18 @@ export default function PersonDetailPage() {
             </motion.div>
           )}
 
-          {/* ====================================================
-              PALL-STYLE TABS SELECTOR (Stories, Milestones, Albums)
-              ==================================================== */}
-          <motion.div variants={fadeInUp} className="w-full mb-8">
-            <div className="w-full bg-white/70 backdrop-blur-md border border-white/80 rounded-full p-1.5 flex items-center shadow-sm">
-              <button
-                onClick={() => setActiveTab("stories")}
-                className={`flex-1 py-3 px-6 rounded-full text-[15px] font-bold transition-all text-center ${
-                  activeTab === "stories"
-                    ? "bg-[#4A3AFF] text-white shadow-md"
-                    : "bg-transparent text-ink-600 hover:text-ink-900 font-semibold"
-                }`}
-              >
-                Stories
-              </button>
-              <button
-                onClick={() => setActiveTab("milestones")}
-                className={`flex-1 py-3 px-6 rounded-full text-[15px] font-bold transition-all text-center ${
-                  activeTab === "milestones"
-                    ? "bg-[#4A3AFF] text-white shadow-md"
-                    : "bg-transparent text-ink-600 hover:text-ink-900 font-semibold"
-                }`}
-              >
-                Milestones
-              </button>
-              <button
-                onClick={() => setActiveTab("albums")}
-                className={`flex-1 py-3 px-6 rounded-full text-[15px] font-bold transition-all text-center ${
-                  activeTab === "albums"
-                    ? "bg-[#4A3AFF] text-white shadow-md"
-                    : "bg-transparent text-ink-600 hover:text-ink-900 font-semibold"
-                }`}
-              >
-                Albums
-              </button>
-            </div>
+          {/* Person sections — scroll sideways on phones */}
+          <motion.div variants={fadeInUp} className="mb-8">
+            <Tabs
+              ariaLabel="Profile sections"
+              value={activeTab}
+              onChange={setActiveTab}
+              items={[
+                { id: "stories", label: "Stories" },
+                { id: "milestones", label: "Milestones" },
+                { id: "albums", label: "Albums" },
+              ]}
+            />
           </motion.div>
 
           {/* ====================================================
@@ -515,13 +464,13 @@ export default function PersonDetailPage() {
             stories.length === 0 ? (
               <div className="w-full flex flex-col items-center justify-center py-20 bg-white/70 backdrop-blur-md rounded-[24px] border border-white/80">
                 <Inbox size={44} className="text-ink-300 mb-3" />
-                <h3 className="text-[17px] font-bold text-ink-800 mb-1">No Public Stories Yet</h3>
+                <h3 className="text-[17px] font-semibold text-ink-800 mb-1">No Public Stories Yet</h3>
                 <p className="text-ink-500 text-[14px] font-medium text-center max-w-sm">
                   This user has not published any public stories yet.
                 </p>
               </div>
             ) : (
-              <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+              <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 w-full">
                 {stories.map((story) => {
                   const mediaSources = getMemoryMediaSources(story);
                   const normType = String(story.type || "").toLowerCase();
@@ -548,13 +497,13 @@ export default function PersonDetailPage() {
                     >
                       {/* Media Header depending on type */}
                       {isVideo && (
-                        <div className="w-full h-[180px] overflow-hidden shrink-0 relative border-b border-[#DADDE9]/50 bg-ink-900" onClick={(e) => e.stopPropagation()}>
+                        <div className="w-full h-[180px] overflow-hidden shrink-0 relative border-b border-ink-200/50 bg-ink-900" onClick={(e) => e.stopPropagation()}>
                           {mediaSources.items.length > 0 ? (
                             <CardMediaSlider mediaItems={mediaSources.items} title={story.title} />
                           ) : (
                             <div className="relative w-full h-full">
                               <img 
-                                src={normalizeMediaUrl(story.mediaUrl || story.image) || "https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?q=80&w=600&auto=format&fit=crop"} 
+                                src={normalizeMediaUrl(story.mediaUrl || story.image) || "/placeholders/cover.svg"} 
                                 alt={story.title} 
                                 className="w-full h-full object-cover opacity-80" 
                               />
@@ -569,12 +518,12 @@ export default function PersonDetailPage() {
                       )}
 
                       {isPhoto && (
-                        <div className="w-full h-[190px] relative overflow-hidden bg-ink-200 border-b border-[#DADDE9]/40" onClick={(e) => e.stopPropagation()}>
+                        <div className="w-full h-[190px] relative overflow-hidden bg-ink-200 border-b border-ink-200/40" onClick={(e) => e.stopPropagation()}>
                           {mediaSources.items.length > 0 ? (
                             <CardMediaSlider mediaItems={mediaSources.items} title={story.title} />
                           ) : (
                             <img 
-                              src={normalizeMediaUrl(story.mediaUrl || story.image) || "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop"} 
+                              src={normalizeMediaUrl(story.mediaUrl || story.image) || "/placeholders/cover.svg"} 
                               alt={story.title} 
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                             />
@@ -594,10 +543,10 @@ export default function PersonDetailPage() {
                               className="w-8 h-8 rounded-full object-cover border border-ink-200"
                             />
                             <div>
-                              <h4 className="text-[13px] font-bold text-ink-800 leading-tight">
+                              <h4 className="text-[13px] font-semibold text-ink-800 leading-tight">
                                 {story.ownerDisplayName || story.authorName || person.name}
                               </h4>
-                              <p className="text-[11px] font-bold text-ink-500 tracking-wide uppercase">
+                              <p className="text-[11px] font-semibold text-ink-500 tracking-wide uppercase">
                                 {dateBadgeText}
                               </p>
                             </div>
@@ -606,13 +555,13 @@ export default function PersonDetailPage() {
                           {/* Heart Reaction Button */}
                           <button
                             onClick={(e) => handleLikeToggle(e, story)}
-                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold transition-all ${
+                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all ${
                               isLiked ? "bg-rose-50 text-rose-600 border border-rose-200" : "bg-ink-100 text-ink-500 hover:bg-rose-50 hover:text-rose-500"
                             }`}
                           >
                             <Heart
                               size={15}
-                              className={isLiked ? "fill-rose-500 text-rose-500" : "text-ink-400"}
+                              className={isLiked ? "fill-rose-500 text-rose-500" : "text-ink-500"}
                             />
                             <span>{likeCount}</span>
                           </button>
@@ -620,7 +569,7 @@ export default function PersonDetailPage() {
 
                         {/* Tagged by badge if story was created by another user */}
                         {story.ownerId && person?.id && story.ownerId !== person.id && (
-                          <div className="mb-2.5 self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3F2FF] text-[#4A3AFF] text-[11px] font-bold border border-[#DADDE9]/60">
+                          <div className="mb-2.5 self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-500 text-[11px] font-semibold border border-ink-200/60">
                             <UserCheck size={11} strokeWidth={2.5} />
                             <span>Tagged by @{story.ownerDisplayName || "Family Member"}</span>
                           </div>
@@ -628,7 +577,7 @@ export default function PersonDetailPage() {
 
                         {/* Title */}
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="text-[17px] font-bold text-ink-900 leading-snug group-hover:text-[#4A3AFF] transition-colors">
+                          <h3 className="text-[17px] font-semibold text-ink-900 leading-snug group-hover:text-brand-500 transition-colors">
                             {story.title}
                           </h3>
                           <TaggedMembersBadge memory={story} />
@@ -643,7 +592,7 @@ export default function PersonDetailPage() {
 
                         {/* Written Memory Box */}
                         {isWritten && (
-                          <div className="p-4 bg-[#F5F6FA] rounded-xl border border-[#DADDE9]/60 mb-4">
+                          <div className="p-4 bg-ink-50 rounded-xl border border-ink-200/60 mb-4">
                             <p className="text-[14px] text-ink-700 font-medium italic line-clamp-3 leading-relaxed">
                               "{story.description}"
                             </p>
@@ -658,12 +607,12 @@ export default function PersonDetailPage() {
                         )}
 
                         {/* Card Footer: Hashtags */}
-                        <div className="flex items-center justify-between pt-3 border-t border-[#DADDE9]/40 mt-auto">
+                        <div className="flex items-center justify-between pt-3 border-t border-ink-200/40 mt-auto">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {displayTags.map((tag) => (
                               <span
                                 key={tag}
-                                className="bg-[#4A3AFF] text-white font-bold text-[11px] px-2.5 py-0.5 rounded-md uppercase tracking-wider"
+                                className="bg-brand-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-md uppercase tracking-wider"
                               >
                                 #{tag.replace(/^#/, "")}
                               </span>
@@ -686,7 +635,7 @@ export default function PersonDetailPage() {
             milestones.length === 0 ? (
               <div className="w-full flex flex-col items-center justify-center py-20 bg-white/70 backdrop-blur-md rounded-[24px] border border-white/80">
                 <Award size={44} className="text-ink-300 mb-3" />
-                <h3 className="text-[17px] font-bold text-ink-800 mb-1">No Milestones Recorded</h3>
+                <h3 className="text-[17px] font-semibold text-ink-800 mb-1">No Milestones Recorded</h3>
                 <p className="text-ink-500 text-[14px] font-medium text-center max-w-sm">
                   There are no documented milestones for this profile yet.
                 </p>
@@ -695,13 +644,13 @@ export default function PersonDetailPage() {
               <motion.div variants={staggerContainer} className="w-full relative pl-10 md:pl-14 flex flex-col gap-8">
                 
                 {/* Vertical Timeline Axis Line */}
-                <div className="absolute left-[20px] md:left-[27px] top-6 bottom-6 w-[2px] bg-[#4A3AFF]/20" />
+                <div className="absolute left-[20px] md:left-[27px] top-6 bottom-6 w-[2px] bg-brand-500/20" />
 
                 {milestones.map((ms) => (
                   <motion.div variants={fadeInUp} key={ms.id} className="relative w-full">
                     
                     {/* Circular Icon Node */}
-                    <div className="absolute -left-[40px] md:-left-[54px] top-4 w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-[#4A3AFF] bg-white shadow-sm flex items-center justify-center text-[#4A3AFF] z-10">
+                    <div className="absolute -left-[40px] md:-left-[54px] top-4 w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-brand-500 bg-white shadow-sm flex items-center justify-center text-brand-500 z-10">
                       {ms.iconType === "star" ? (
                         <Star size={18} />
                       ) : ms.iconType === "briefcase" ? (
@@ -716,16 +665,16 @@ export default function PersonDetailPage() {
                       
                       {/* Top Header Line: Category Pill + Year */}
                       <div className="flex items-center justify-between mb-3">
-                        <span className="bg-[#4A3AFF]/10 text-[#4A3AFF] font-bold text-[12px] uppercase tracking-wider px-3 py-1 rounded-md">
+                        <span className="bg-brand-500/10 text-brand-500 font-semibold text-[12px] uppercase tracking-wider px-3 py-1 rounded-md">
                           {ms.category || "HONOR"}
                         </span>
-                        <span className="text-ink-400 font-bold text-[15px]">
+                        <span className="text-ink-500 font-semibold text-[15px]">
                           {ms.year}
                         </span>
                       </div>
 
                       {/* Milestone Title */}
-                      <h3 className="text-[20px] font-bold text-ink-900 mb-2 leading-snug">
+                      <h3 className="text-[20px] font-semibold text-ink-900 mb-2 leading-snug">
                         {ms.title}
                       </h3>
 
@@ -750,38 +699,44 @@ export default function PersonDetailPage() {
             albums.length === 0 ? (
               <div className="w-full flex flex-col items-center justify-center py-20 bg-white/70 backdrop-blur-md rounded-[24px] border border-white/80">
                 <Folder size={44} className="text-ink-300 mb-3" />
-                <h3 className="text-[17px] font-bold text-ink-800 mb-1">No Albums Found</h3>
+                <h3 className="text-[17px] font-semibold text-ink-800 mb-1">No Albums Found</h3>
                 <p className="text-ink-500 text-[14px] font-medium text-center max-w-sm">
                   This user has not created any public albums yet.
                 </p>
               </div>
             ) : (
-              <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+              <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 w-full">
                 {albums.map((album) => (
                   <motion.div
                     variants={fadeInUp}
                     key={album.id}
                     className="bg-white/80 backdrop-blur-md border border-white/90 rounded-[22px] overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col"
                   >
-                    <div className="w-full h-[180px] relative overflow-hidden bg-ink-200">
-                      <img
-                        src={album.coverImage || "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=800&auto=format&fit=crop"}
-                        alt={album.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                    <div className="relative h-[180px] w-full overflow-hidden bg-gradient-to-br from-brand-50 to-brand-100">
+                      {album.cover || album.coverImage ? (
+                        <img
+                          src={normalizeMediaUrl(album.cover || album.coverImage)}
+                          alt={album.title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-brand-400" aria-hidden="true">
+                          <FolderHeart size={32} strokeWidth={1.6} />
+                        </span>
+                      )}
                     </div>
 
                     <div className="p-5 flex flex-col flex-1">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="bg-[#4A3AFF]/10 text-[#4A3AFF] font-bold text-[12px] px-3 py-1 rounded-full">
+                        <span className="bg-brand-500/10 text-brand-500 font-semibold text-[12px] px-3 py-1 rounded-full">
                           {album.entries || 0} entries
                         </span>
-                        <span className="text-[12px] font-semibold text-ink-400">
+                        <span className="text-[12px] font-semibold text-ink-500">
                           {album.privacy || "Public"}
                         </span>
                       </div>
 
-                      <h3 className="text-[18px] font-bold text-ink-900 mb-1 leading-snug group-hover:text-[#4A3AFF] transition-colors">
+                      <h3 className="text-[18px] font-semibold text-ink-900 mb-1 leading-snug group-hover:text-brand-500 transition-colors">
                         {album.title}
                       </h3>
                       <p className="text-[13px] text-ink-500 font-medium">

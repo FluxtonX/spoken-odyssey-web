@@ -16,7 +16,7 @@ import React from "react";
  */
 export default function WavesBackground({ children, className = "" }) {
   return (
-    <div className={`relative min-h-screen w-full text-[var(--foreground)] ${className}`}>
+    <div className={`relative w-full text-[var(--foreground)] ${className}`}>
       {/* Content wrapper */}
       <div className="relative z-10 w-full h-full">
         {children}

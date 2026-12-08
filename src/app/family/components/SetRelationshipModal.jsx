@@ -1,5 +1,7 @@
 "use client";
 
+import useEscapeKey from "@/hooks/useEscapeKey";
+
 import { useState } from "react";
 import { X, Check, Users, UserCheck } from "lucide-react";
 import { upsertRelationshipEdge } from "@/services/backend";
@@ -53,6 +55,8 @@ export default function SetRelationshipModal({
   userToken,
   onSaved
 }) {
+  useEscapeKey(isOpen, onClose);
+
   const [selectedCode, setSelectedCode] = useState(targetMember?.relationshipCode || "");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -88,35 +92,35 @@ export default function SetRelationshipModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white dark:bg-ink-900 border border-[#DADDE9]/70 dark:border-ink-800 rounded-[28px] shadow-2xl p-6 md:p-8 max-h-[85vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-start overflow-y-auto justify-center p-4 bg-ink-950/55 backdrop-blur-sm animate-fade-in">
+      <div className="my-auto relative w-full max-w-lg bg-white border border-ink-200/70 rounded-[28px] shadow-2xl p-6 md:p-8 max-h-[85vh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-ink-100 dark:border-ink-800">
+        <div className="flex items-center justify-between pb-4 border-b border-ink-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#F3F2FF] dark:bg-brand-900 text-[#4A3AFF] dark:text-brand-300 flex items-center justify-center font-bold shrink-0">
+            <div className="w-10 h-10 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center font-semibold shrink-0">
               <Users size={20} />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-ink-900 dark:text-white leading-tight">
+              <h2 className="text-xl font-semibold text-ink-900 leading-tight">
                 What is {targetName} to you?
               </h2>
-              <p className="text-xs font-medium text-ink-500 dark:text-ink-400 mt-0.5">
+              <p className="text-xs font-medium text-ink-500 mt-0.5">
                 Set relationship for your family tree view.
               </p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-ink-100 dark:bg-ink-800 text-ink-500 hover:text-ink-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+            className="h-10 w-10 rounded-full bg-ink-100 text-ink-500 hover:text-ink-900 flex items-center justify-center transition cursor-pointer shrink-0"
           >
             <X size={18} />
           </button>
         </div>
 
         {errorMsg && (
-          <div className="mt-4 p-3 bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 rounded-xl text-xs font-semibold">
+          <div className="mt-4 p-3 bg-red-50 text-red-600 rounded-xl text-xs font-semibold">
             {errorMsg}
           </div>
         )}
@@ -126,7 +130,7 @@ export default function SetRelationshipModal({
           <div className="flex-1 overflow-y-auto py-4 space-y-4 pr-1 hide-scrollbar">
             {RELATIONSHIP_OPTIONS.map((cat) => (
               <div key={cat.category}>
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-400 dark:text-ink-500 mb-2 px-1">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-ink-500 mb-2 px-1">
                   {cat.category}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -137,14 +141,14 @@ export default function SetRelationshipModal({
                         key={item.code}
                         type="button"
                         onClick={() => setSelectedCode(item.code)}
-                        className={`flex items-center justify-between p-3 rounded-2xl border text-left text-xs font-bold transition cursor-pointer ${
+                        className={`flex items-center justify-between p-3 rounded-2xl border text-left text-xs font-semibold transition cursor-pointer ${
                           isSelected
-                            ? "bg-[#F3F2FF] dark:bg-brand-900/80 border-[#4A3AFF] text-[#4A3AFF] dark:text-brand-300 shadow-xs"
-                            : "bg-ink-50/80 dark:bg-ink-800/60 text-ink-700 dark:text-ink-300 border-ink-200/60 dark:border-ink-700/50 hover:border-[#4A3AFF]/40"
+                            ? "bg-brand-50 border-brand-500 text-brand-500 shadow-xs"
+                            : "bg-ink-50/80 text-ink-700 border-ink-200/60 hover:border-brand-500/40"
                         }`}
                       >
                         <span>{item.label}</span>
-                        {isSelected && <Check size={16} className="text-[#4A3AFF] dark:text-brand-300 shrink-0 ml-1" />}
+                        {isSelected && <Check size={16} className="text-brand-500 shrink-0 ml-1" />}
                       </button>
                     );
                   })}
@@ -154,18 +158,18 @@ export default function SetRelationshipModal({
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-ink-100 dark:border-ink-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-ink-100 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 bg-ink-100 dark:bg-ink-800 text-ink-700 dark:text-ink-200 hover:bg-ink-200 rounded-xl text-xs font-bold transition cursor-pointer"
+              className="px-5 py-2.5 bg-ink-100 text-ink-700 hover:bg-ink-200 rounded-full text-xs font-semibold transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !selectedCode}
-              className="px-6 py-2.5 rounded-xl bg-[#4A3AFF] hover:bg-[#3A2AE6] text-white text-xs font-bold shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
